@@ -72,6 +72,13 @@
 .mine a{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#0d0e18;border:2px solid var(--line);text-decoration:none;color:var(--fg)}
 .mine a img{width:32px;height:32px;image-rendering:pixelated}
 .mine a span{flex:1}
+.wbar{height:12px;background:#000;border:2px solid #000}.wbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#55ff55 0 8px,#3fbf3f 8px 16px)}
+.wlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wlist li{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:start;background:#000;border:2px solid #333;padding:10px 12px}
+.wlist li.done{border-color:#3d8a2f;background:#0e1e0b}.wlist li.done b{color:#8fd88f;text-decoration:line-through}
+.wlist input{width:22px;height:22px;accent-color:#55ff55;margin-top:2px}.wlist .wi{font-size:20px}
+.wlist b{display:block;font:700 16px var(--f-body)}.wlist small{color:#bbb;font-size:14px}
+code{font-family:var(--f-mono);background:#222;padding:1px 5px}
 </style>
 </head>
 <body>
@@ -124,6 +131,7 @@
           <div class="field"><label for="a-why">Qu'est-ce que tu cherches dans une guilde ? *</label><textarea id="a-why" maxlength="600" placeholder="Ex. Des gens pour faire des Dungeons le soir, et j'aime bien les défis…"></textarea><span class="counter" id="a-count">0 / 600</span></div>
           <div class="field"><label for="a-ref">Un membre t'a invité ? (facultatif)</label><input type="text" id="a-ref" autocomplete="off" spellcheck="false" maxlength="16" placeholder="Son pseudo Minecraft"></div>
           <label class="check"><input type="checkbox" id="a-api"><span>Mon API SkyBlock est activée (menu SkyBlock › Paramètres › API), pour que les officiers voient mon profil.</span></label>
+          <label class="check"><input type="checkbox" id="a-rules"><span>J'ai lu les <a href="regles.html" target="_blank" rel="noopener">règles de la guilde</a>.</span></label>
           <input class="hp" type="text" id="a-web" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="cta"><button class="btn go big" id="a-submit" type="submit">Envoyer ma candidature</button><p class="err" id="a-err" role="alert"></p></div>
         </div>
@@ -139,6 +147,7 @@
     </div>
     <aside class="side">
       <div class="card"><h3>On cherche</h3><ul class="checks" id="req-list"></ul></div>
+      <div class="card"><h3>📜 Les règles</h3><p>Respect, activité, pas d'arnaque… Tout tient en une page.</p><a class="btn small ghost" href="regles.html">Lire les règles</a></div>
       <div class="card"><h3>Ensuite ?</h3><p>Un officier regarde ton profil SkyCrypt et te répond <span id="delay">sous 48 h</span>. Tu vois chaque étape sur ton lien de suivi.</p><a class="btn discord" id="side-discord" target="_blank" rel="noopener" hidden>Rejoindre le Discord</a></div>
     </aside>
   </div>
@@ -157,7 +166,7 @@
     <div id="su-file" hidden></div>
   </div>
 </main>
-<footer class="wrap"><span>404 RNG not found · guilde Hypixel SkyBlock francophone</span><span>Site non affilié à Hypixel ni à Mojang.</span></footer>
+<footer class="wrap"><span>404 RNG not found · guilde Hypixel SkyBlock francophone · <a href="regles.html">Règles</a></span><span>Site non affilié à Hypixel ni à Mojang.</span></footer>
 
 <script type="module">
 import { fb, $, esc, head, sky, fmt, ts, ago, store, toast, copy, confetti, refPseudo, loadMember, mountSite, PSEUDO, DISCORD_INV, DEFAULT_RS, BLANK, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from "./commun.js";
@@ -242,6 +251,7 @@ $("apply").addEventListener("submit",async e=>{
   if(!hours){$("a-hours").focus();return err.textContent="Choisis ton temps de jeu."}
   if(why.length<10){$("a-why").focus();return err.textContent="Écris au moins une phrase."}
   if(!$("a-api").checked)return err.textContent="Active ton API SkyBlock et coche la case : sans elle, on ne voit pas ton profil.";
+  if(!$("a-rules").checked)return err.textContent="Lis les règles de la guilde et coche la case.";
   $("a-submit").disabled=true;
   try{
     const mc=await checkPseudo();
@@ -288,7 +298,26 @@ function openSuivi(){
   },e=>{console.error(e);$("su-file").innerHTML=`<div class="card"><p>Impossible d'ouvrir ce dossier.</p></div>`});
 }
 function dateTxt(x){const d=ts(x);return d?d.toLocaleString("fr-CH",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):""}
+/* ---------- Bienvenue : checklist des premiers pas (cochée sur cet appareil) ---------- */
+function welcome(a){
+  const k="rng.welcome."+a.id,done=new Set(store(k)||[]);if(hasProfile)done.add("hypass");
+  const d=discordUrl();
+  const items=[
+    ["discord","💬","Rejoindre le Discord",d?`<a class="btn small discord" href="${esc(d)}" target="_blank" rel="noopener">Ouvrir le Discord</a>`:"Demande le lien à ton officier."],
+    ["accept","✉️","Accepter l'invitation de guilde en jeu",`Tape <code>/g accept ${esc(a.byName||"")}</code> quand l'invitation arrive.`],
+    ["rules","📜","Lire les règles",`<a href="regles.html" target="_blank" rel="noopener">Les règles de la guilde</a>`],
+    ["hypass","🏆","Créer ton profil sur la page Défis",hasProfile?"✔ C'est fait !":`<a class="btn small go" href="defis.html#pass">Aller sur les Défis</a> (connexion Google, puis ton pseudo ${esc(a.pseudo)})`],
+    ["hello","👋","Te présenter sur Discord","Dis bonjour et ce que tu fais en jeu."],
+    ["sortie","🗓️","Rejoindre ta première sortie",`<a href="membres.html#sorties">Voir les sorties prévues</a>`],
+  ];
+  const n=items.filter(i=>done.has(i[0])).length;
+  return `<div class="card welcome" style="margin-top:18px"><h3>🎉 Tes premiers pas dans la guilde</h3><div class="wbar"><i style="width:${n/items.length*100}%"></i></div><p class="muted" style="margin:0">${n} / ${items.length} faits</p><ul class="wlist">${items.map(([id,ic,t,h])=>`<li class="${done.has(id)?"done":""}"><input type="checkbox" data-w="${id}" data-app="${esc(a.id)}" ${done.has(id)?"checked":""} ${id==="hypass"&&hasProfile?"disabled":""} aria-label="${esc(t)}"><span class="wi">${ic}</span><div><b>${t}</b><small>${h}</small></div></li>`).join("")}</ul></div>`;
+}
+let hasProfile=false,profileChecked="";
+async function checkProfile(a){if(profileChecked===a.pseudo)return;profileChecked=a.pseudo;try{const s=await getDoc(doc(fb.db,"pseudos",a.pseudo.toLowerCase()));hasProfile=s.exists();if(hasProfile&&lastFile)renderFile(lastFile)}catch(e){}}
+document.addEventListener("change",e=>{const c=e.target.closest("[data-w]");if(!c)return;const k="rng.welcome."+c.dataset.app,d=new Set(store(k)||[]);c.checked?d.add(c.dataset.w):d.delete(c.dataset.w);store(k,[...d]);if(lastFile)renderFile(lastFile)});
 function renderFile(a){
+  if(a.status==="accepted")checkProfile(a);
   lastFile=a;
   const final=["accepted","refused","withdrawn"].includes(a.status);
   if(a.status==="accepted")$("title").textContent="Bienvenue dans la guilde ! 🎉";
@@ -309,7 +338,7 @@ function renderFile(a){
       ${final?"":`<form id="f-reply" class="field"><label for="f-txt">${a.reply?"Modifier ta réponse":"Un mot pour les officiers ? (dispos, question…)"}</label><textarea id="f-txt" maxlength="400" style="min-height:80px"></textarea><div class="cta"><button class="btn small go" type="submit">Envoyer</button><button class="btn small red" type="button" id="f-withdraw">Retirer ma candidature</button></div><p class="err" id="f-err"></p></form>`}
     </div>
     <div class="card"><h3>Étapes</h3><ul class="timeline">${tl}</ul></div>
-  </div>`;
+  </div>${a.status==="accepted"?welcome(a):""}`;
   if(!final){
     let armed=false;
     $("f-reply").onsubmit=async e=>{e.preventDefault();const t=$("f-txt").value.trim();if(!t)return;try{await updateDoc(doc(fb.db,"applications",a.id),{reply:t,replyAt:serverTimestamp()});document.activeElement?.blur();toast("Message envoyé aux officiers")}catch(x){console.error(x);$("f-err").textContent="Envoi refusé."}};

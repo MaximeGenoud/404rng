@@ -101,6 +101,29 @@
           </form>
         </div>
         <div>
+          <div class="sec-head"><h2>Règles de la guilde</h2><p>Affichées sur la page <a href="regles.html">Règles</a>, liées depuis l'accueil et la candidature. « ## Titre » pour une section, « - » pour une liste, **gras**.</p></div>
+          <form class="card" id="ru-form">
+            <div class="grid2"><div class="field"><label for="ru-text">Texte des règles</label><textarea id="ru-text" style="min-height:320px;font-family:var(--f-mono);font-size:14px" maxlength="8000"></textarea></div>
+            <div class="field"><span class="lbl">Aperçu</span><div id="ru-prev" style="background:#e8dcb5;color:#2a1d0c;border:3px solid #000;padding:12px 16px;max-height:320px;overflow:auto"></div></div></div>
+            <div class="cta"><button class="btn go" type="submit">Enregistrer les règles</button><a class="btn small ghost" href="regles.html" target="_blank" rel="noopener">Voir la page</a></div>
+          </form>
+        </div>
+        <div>
+          <div class="sec-head"><h2>Rappels Discord automatiques</h2><p>Toutes les 10 minutes, GitHub vérifie ce qui arrive et poste un rappel dans le salon. Première mise en place : voir le guide (secret <code>DISCORD_WEBHOOK</code>).</p></div>
+          <form class="card" id="rp-form">
+            <label class="check"><input type="checkbox" id="rp-actif"><span><b>Rappels activés</b></span></label>
+            <div class="grid2">
+              <div class="field"><label for="rp-min">Prévenir combien de temps avant</label><select id="rp-min"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 heure</option></select></div>
+              <div class="field"><label for="rp-role">Rôle à mentionner (facultatif)</label><input type="text" id="rp-role" inputmode="numeric" maxlength="22" placeholder="ID du rôle, ex. 1234567890"><small>Discord › clic droit sur le rôle › Copier l'identifiant (mode développeur).</small></div>
+            </div>
+            <label class="check"><input type="checkbox" id="rp-sorties"><span>Sorties de groupe qui commencent bientôt</span></label>
+            <label class="check"><input type="checkbox" id="rp-events"><span>Grands events SkyBlock (Spooky, Jerry, Zoo, New Year, Hoppity)</span></label>
+            <label class="check"><input type="checkbox" id="rp-fire"><span>Nouvelles Fire Sales</span></label>
+            <div class="field"><span class="lbl">Jacob's Contests : prévenir quand le concours contient…</span><div class="tags" id="rp-crops"></div><small>Aucune culture cochée : pas de rappel Jacob.</small></div>
+            <div class="cta"><button class="btn go" type="submit">Enregistrer</button><p class="err" id="rp-err"></p></div>
+          </form>
+        </div>
+        <div>
           <div class="sec-head"><h2>Défis</h2><p>La gestion des défis reste sur la page Défis.</p></div>
           <div class="links">
             <a href="defis.html#staff"><b>📋 Liste des défis</b><span>Ajouter, modifier ou désactiver des défis</span></a>
@@ -116,6 +139,7 @@
 
 <script type="module">
 import { fb, $, esc, head, sky, fmt, ts, ago, toast, copy, confetti, session, onSession, mountSite, setTodoCount, announce, SITE, HOOK, DISCORD_INV, PALIERS, DEFAULT_GRADES, DEFAULT_RS, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, orderBy, limit, onSnapshot, writeBatch, increment, serverTimestamp } from "./commun.js";
+import { DEFAULT_RULES, rulesHtml } from "./regles.js";
 mountSite("staff.html");
 
 /* ================= DONNÉES (mêmes règles que la page Défis) ================= */
@@ -269,6 +293,31 @@ $("rs-form").addEventListener("submit",async e=>{
 $("hook-form").addEventListener("submit",async e=>{e.preventDefault();const url=$("hook-url").value.trim();if(url&&!HOOK.test(url))return $("hook-err").textContent="Ce n'est pas une adresse de webhook Discord.";$("hook-err").textContent="";try{await setDoc(doc(fb.db,"private","discord"),{webhook:url});toast(url?"Webhook enregistré":"Annonces désactivées")}catch(x){console.error(x);toast("Enregistrement refusé",true)}});
 $("hook-test").onclick=async()=>{const url=$("hook-url").value.trim();if(!HOOK.test(url))return $("hook-err").textContent="Colle d'abord l'adresse du webhook.";const ok=await announce(url,{title:"Test réussi",description:"Le site **404 RNG not found** est bien relié à ce salon. 🎉",color:0x6cc24a});toast(ok?"Message de test envoyé":"L'envoi a échoué",!ok)};
 
+/* ---------- Rappels Discord (lus par le script GitHub) ---------- */
+const CROPS=["Wheat","Carrot","Potato","Pumpkin","Melon","Mushroom","Cactus","Sugar Cane","Nether Wart","Cocoa Beans","Sunflower","Moonflower","Wild Rose"];
+const RP_DEF={actif:true,minutes:15,sorties:true,events:true,firesales:true,jacob:["Melon","Pumpkin"],role:""};
+let rp={...RP_DEF};
+$("rp-crops").innerHTML=CROPS.map(c=>`<label class="tag"><input type="checkbox" value="${esc(c)}"><span>${esc(c)}</span></label>`).join("");
+function fillRappels(){
+  if(document.activeElement?.closest("#rp-form"))return;
+  $("rp-actif").checked=rp.actif!==false;$("rp-min").value=String(rp.minutes||15);$("rp-role").value=rp.role||"";
+  $("rp-sorties").checked=!!rp.sorties;$("rp-events").checked=!!rp.events;$("rp-fire").checked=!!rp.firesales;
+  $("rp-crops").querySelectorAll("input").forEach(i=>i.checked=(rp.jacob||[]).includes(i.value));
+}
+$("rp-form").addEventListener("submit",async e=>{
+  e.preventDefault();const role=$("rp-role").value.trim();
+  if(role&&!/^\d{5,22}$/.test(role))return $("rp-err").textContent="L'ID du rôle ne contient que des chiffres.";
+  $("rp-err").textContent="";
+  try{await setDoc(doc(fb.db,"settings","rappels"),{actif:$("rp-actif").checked,minutes:+$("rp-min").value,role,sorties:$("rp-sorties").checked,events:$("rp-events").checked,firesales:$("rp-fire").checked,jacob:[...$("rp-crops").querySelectorAll("input:checked")].map(i=>i.value)});document.activeElement?.blur();toast("Rappels enregistrés")}
+  catch(x){console.error(x);toast("Enregistrement refusé",true)}
+});
+
+/* ---------- Règles ---------- */
+let rulesText=null;
+const ruPrev=()=>$("ru-prev").innerHTML=rulesHtml($("ru-text").value);
+$("ru-text").addEventListener("input",ruPrev);
+$("ru-form").addEventListener("submit",async e=>{e.preventDefault();try{await setDoc(doc(fb.db,"settings","rules"),{text:$("ru-text").value.trim(),updated:serverTimestamp()});document.activeElement?.blur();toast("Règles enregistrées")}catch(x){console.error(x);toast("Enregistrement refusé",true)}});
+
 /* ================= DÉMARRAGE ================= */
 onSession(s=>{
   unsubs.splice(0).forEach(f=>f());
@@ -282,6 +331,8 @@ onSession(s=>{
     onSnapshot(doc(fb.db,"private","discord"),q=>{webhook=q.data()?.webhook||"";if(document.activeElement?.id!=="hook-url")$("hook-url").value=webhook},console.error),
     onSnapshot(doc(fb.db,"settings","grades"),q=>{grades={...DEFAULT_GRADES,...(q.data()?.names||{})};render()},console.error),
     onSnapshot(doc(fb.db,"settings","recruit"),q=>{rs={...DEFAULT_RS,...(q.data()||{})};fillSettings();render()},console.error),
+    onSnapshot(doc(fb.db,"settings","rappels"),q=>{rp={...RP_DEF,...(q.data()||{})};fillRappels()},console.error),
+    onSnapshot(doc(fb.db,"settings","rules"),q=>{if(document.activeElement?.id==="ru-text")return;$("ru-text").value=q.data()?.text||DEFAULT_RULES;ruPrev()},console.error),
   );
   route();render();
 });

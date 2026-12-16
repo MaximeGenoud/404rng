@@ -62,6 +62,14 @@
 .faq summary::after{content:"+";color:var(--gold);font-family:var(--f-mono)}
 .faq details[open] summary::after{content:"−"}
 .faq details p{margin:0;padding:0 16px 16px;color:#c9cbe0}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.feed li{display:grid;grid-template-columns:auto 40px 1fr auto;gap:12px;align-items:center;background:#2c2c30 url(tex/noise.png) 0 0/64px;border:3px solid #000;box-shadow:inset 3px 3px 0 #4e4e56,inset -3px -3px 0 #17171a;padding:10px 14px}
+.feed .fi{font-size:22px}
+.feed img{width:40px;height:40px;image-rendering:pixelated}
+.feed b{font-weight:700}
+.feed .t{font:500 12px var(--f-mono);color:#999;white-space:nowrap}
+.feed .gold{color:#ffd23f}.feed .green{color:#55ff55}
+@media (max-width:560px){.feed li{grid-template-columns:auto 32px 1fr}.feed img{width:32px;height:32px}.feed .t{grid-column:3}}
 </style>
 </head>
 <body>
@@ -106,6 +114,11 @@
       </div>
     </section>
 
+    <section>
+      <div class="sec-head"><span class="kicker">En direct</span><h2>Ça bouge dans la guilde</h2><p>Les derniers exploits, grades et sorties, mis à jour tout seuls.</p></div>
+      <ul class="feed" id="feed"><li class="muted">Chargement…</li></ul>
+    </section>
+
     <section id="roster" hidden>
       <div class="sec-head"><span class="kicker">Ils sont déjà là</span><h2>Nos membres les plus actifs</h2></div>
       <div class="heads" id="heads"></div>
@@ -131,15 +144,16 @@
         <details><summary>Il faut un niveau minimum ?</summary><p id="faq-level">Non. On regarde surtout ta motivation et ton activité. Débutants bienvenus !</p></details>
         <details><summary>Je dois être connecté tous les jours ?</summary><p>Non. Joue quand tu veux. Préviens juste si tu pars longtemps.</p></details>
         <details><summary>C'est quoi les « Défis » ?</summary><p>Notre site de défis maison : chaque jour 3 défis SkyBlock. Tu postes ta preuve sur Discord, un officier valide, tu gagnes des points et des grades. <a href="defis.html">Voir les défis</a>.</p></details>
+        <details><summary>Il y a des règles ?</summary><p>Oui, simples : respect, pas d'arnaque, prévenir si tu t'absentes longtemps. <a href="regles.html">Lire les règles de la guilde</a>.</p></details>
         <details><summary>Je peux venir avec un ami ?</summary><p>Oui ! Chacun envoie sa candidature. Indique son pseudo dans « Un membre t'a invité ? » si il est déjà dans la guilde.</p></details>
       </div>
     </section>
   </div>
 </main>
-<footer class="wrap"><span>404 RNG not found · guilde Hypixel SkyBlock francophone</span><span>Site non affilié à Hypixel ni à Mojang.</span></footer>
+<footer class="wrap"><span>404 RNG not found · guilde Hypixel SkyBlock francophone · <a href="regles.html">Règles</a></span><span>Site non affilié à Hypixel ni à Mojang.</span></footer>
 
 <script type="module">
-import { fb, $, esc, head, fmt, palier, store, refPseudo, loadMember, mountSite, DEFAULT_RS, DEFAULT_GRADES, DISCORD_INV, doc, collection, query, where, limit, onSnapshot, getDocs, Timestamp } from "./commun.js";
+import { fb, $, esc, head, fmt, palier, store, ts, ago, refPseudo, loadMember, mountSite, DEFAULT_RS, DEFAULT_GRADES, DISCORD_INV, doc, collection, query, where, limit, orderBy, onSnapshot, getDocs, Timestamp } from "./commun.js";
 mountSite("index.html");
 let grades={...DEFAULT_GRADES};
 
@@ -169,7 +183,22 @@ onSnapshot(query(collection(fb.db,"users"),limit(500)),s=>{
   $("roster").hidden=!top.length;
   $("heads").innerHTML=top.map(u=>`<img src="${head(u.uuid||u.pseudo,40)}" alt="${esc(u.pseudo)}" title="${esc(u.pseudo)}" loading="lazy">`).join("")+(users.length>top.length?`<span>+ ${users.length-top.length} autres</span>`:"");
 },console.error);
-getDocs(query(collection(fb.db,"outings"),where("at",">=",Timestamp.now()))).then(s=>$("s-out").textContent=fmt(s.size)).catch(()=>$("s-out").textContent="0");
+/* ---------- Fil des exploits : défis validés, grades, nouveaux membres, sorties ---------- */
+const TIER={facile:"Facile",moyen:"Moyen",rng:"RNG carried"};
+const ACT={dungeons:"💀 Dungeons",kuudra:"🔥 Kuudra",slayers:"⚔️ Slayers",diana:"🏺 Diana",mining:"⛏️ Mining",fishing:"🎣 Pêche",autre:"🎲 Sortie"};
+const feed={done:[],grades:[],joins:[],outs:[]};
+function renderFeed(){
+  const all=[...feed.done,...feed.grades,...feed.joins,...feed.outs].filter(x=>x.t).sort((a,b)=>b.t-a.t).slice(0,10);
+  $("feed").innerHTML=all.length?all.map(x=>`<li><span class="fi">${x.i}</span><img src="${head(x.p,40)}" alt=""><span>${x.h}</span><span class="t">${esc(x.when||ago(new Date(x.t)))}</span></li>`).join(""):`<li class="muted">Rien pour l'instant. Les premiers exploits arrivent bientôt !</li>`;
+}
+const tms=v=>ts(v)?.getTime()||0;
+onSnapshot(query(collection(fb.db,"completions"),orderBy("decidedAt","desc"),limit(25)),s=>{feed.done=s.docs.map(d=>d.data()).filter(d=>d.status==="approved").slice(0,8).map(d=>({t:tms(d.decidedAt),p:d.pseudo,i:d.kind==="duel"?"⚔️":d.tier==="rng"?"💎":"✅",h:`<b>${esc(d.pseudo)}</b> ${d.kind==="duel"?"gagne son duel sur":d.kind==="quest"?"termine la quête":"réussit"} <b class="gold">${esc(d.challengeName)}</b>${d.tier?` <span class="muted">(${TIER[d.tier]||""})</span>`:""}`}));renderFeed()},e=>console.error(e));
+onSnapshot(query(collection(fb.db,"claims"),orderBy("givenAt","desc"),limit(5)),s=>{feed.grades=s.docs.map(d=>d.data()).filter(d=>d.status==="given").map(d=>({t:tms(d.givenAt),p:d.pseudo,i:"🎖️",h:`<b>${esc(d.pseudo)}</b> devient <b class="gold">${esc(grades[d.palier]||"palier "+d.palier)}</b>`}));renderFeed()},e=>console.error(e));
+onSnapshot(query(collection(fb.db,"users"),orderBy("created","desc"),limit(5)),s=>{feed.joins=s.docs.map(d=>d.data()).map(d=>({t:tms(d.created),p:d.pseudo,i:"👋",h:`<b>${esc(d.pseudo)}</b> <span class="green">rejoint les Défis</span>`}));renderFeed()},e=>console.error(e));
+onSnapshot(query(collection(fb.db,"outings"),where("at",">=",Timestamp.now())),s=>{
+  $("s-out").textContent=fmt(s.size);
+  feed.outs=s.docs.map(d=>({id:d.id,...d.data()})).map(o=>{const n=Object.keys(o.players||{}).length,at=ts(o.at);return {t:tms(o.created)||Date.now()-1,p:o.byPseudo,i:"🗓️",when:at?at.toLocaleString("fr-CH",{weekday:"short",hour:"2-digit",minute:"2-digit"}):"",h:`<b>${esc(o.byPseudo)}</b> organise <a href="membres.html?s=${esc(o.id)}#sorties">${esc(ACT[o.activity]||"une sortie")}${o.detail?" "+esc(o.detail):""}</a> <span class="muted">(${n}/${o.slots})</span>`}});renderFeed();
+},()=>$("s-out").textContent="0");
 </script>
 </body>
 </html>

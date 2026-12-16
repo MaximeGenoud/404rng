@@ -4,650 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Outils · 404 RNG not found</title>
-<meta name="description" content="Les outils de la guilde 404 RNG not found : calendrier des events SkyBlock, sorties de groupe, Bazar, maire et invitations.">
+<meta name="description" content="Les outils de la guilde 404 RNG not found : sorties de groupe, calendrier SkyBlock, Bazar, Hôtel des ventes, flips, craft, alertes de prix et guides.">
+<meta property="og:title" content="Outils de la guilde 404 RNG not found">
+<meta property="og:image" content="https://maximegenoud.github.io/404rng/og-rejoindre.jpg">
 <meta name="theme-color" content="#12131f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="commun.css">
-<style>
-.page-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
-.page-head p{margin:4px 0 0;color:var(--muted)}
-.sbclock{background:var(--tooltip);border:3px solid var(--tooltip-edge);padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:240px}
-.sbclock span{font:500 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.sbclock b{font:700 22px var(--f-display);color:var(--gold)}
-/* Calendrier */
-.events{display:flex;flex-direction:column;gap:10px}
-.ev{display:block;padding:0}
-.ev summary{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
-.ev summary::-webkit-details-marker{display:none}
-.ev[open] summary{border-bottom:3px solid #000}
-.ev-info{margin:0;padding:12px 16px 14px 76px;display:flex;flex-direction:column;gap:6px;color:#e0e0e0;list-style:none}
-.ev-info li::before{content:"▸ ";color:#ffff55}
-@media (max-width:560px){.ev-info{padding-left:16px}}
-.ah-search{position:relative;max-width:520px}
-.ah-sug{position:absolute;left:0;right:0;top:100%;z-index:20;background:#100010;border:3px solid #2c0a5c;box-shadow:0 0 0 3px #100010,0 10px 20px rgba(0,0,0,.5);max-height:360px;overflow:auto}
-.ah-sug button{display:flex;justify-content:space-between;gap:10px;width:100%;appearance:none;background:none;border:0;border-bottom:1px solid #2a1a3a;padding:9px 12px;cursor:pointer;text-align:left;font:600 15px var(--f-body)}
-.ah-sug button:hover{background:#2a1040}.ah-sug small{font:500 11px var(--f-mono);color:#888}
-.ah-favs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
-.ah-chip{appearance:none;cursor:pointer;background:#000;border:2px solid #555;padding:6px 10px;font:600 14px var(--f-body)}
-.ah-chip:hover{border-color:#fff}
-.star-btn[aria-pressed="true"]{color:#ffd23f}
-h3.sub{font:700 18px var(--f-display);margin:8px 0 4px}
-.ah-list li{align-items:flex-start}.ah-list small{display:block;font:500 12px var(--f-mono);color:#999}
-.ah-list .price{font:700 15px var(--f-mono);color:#ffd23f;white-space:nowrap}
-.lg.band{background:rgba(255,210,63,.35);height:10px}
-.fl td small{display:block;font:500 12px var(--f-mono);color:#999;white-space:normal}
-.fl td{white-space:nowrap}.fl td:first-child{white-space:normal;min-width:220px}
-.fl-help{margin:0 0 12px;color:#ccc;max-width:80ch}
-.jac{margin:0 16px 16px 76px;background:rgba(0,0,0,.45);border:2px solid #000;padding:12px}
-.jac-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:8px}
-.jac-head b{font:700 17px var(--f-display);color:#ffff55}
-.jac-head label{font:500 13px var(--f-mono);color:#ccc;display:flex;gap:8px;align-items:center}
-.jac-head select{width:auto;padding:6px 8px}
-.jac-list{list-style:none;margin:0;padding:0}
-.jac-list li{display:grid;grid-template-columns:170px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #2a2a30}
-.jac-list li.live{color:var(--uncommon)}
-.jac-list .t{font:500 13px var(--f-mono);color:#bbb}.jac-list li.live .t{color:var(--uncommon);font-weight:700}
-.jac-list .c{display:flex;flex-wrap:wrap;gap:6px}
-.jac-list i{font-style:normal;font:600 14px var(--f-body);background:#1b1b20;border:1px solid #444;padding:2px 7px}
-.jac-list i.me{border-color:#ffff55;color:#ffff55}
-.jac-list .d{font:500 12px var(--f-mono);color:#999}
-.jac-note{margin:8px 0 0;font:500 12px var(--f-mono);color:#999}
-@media (max-width:560px){.jac{margin:0 10px 12px}.jac-list li{grid-template-columns:1fr}}
-.ev.live{border-color:#3d8a2f;background:linear-gradient(90deg,#1b3315,var(--panel) 60%)}
-.ev .ico{font-size:30px;text-align:center}
-.ev b{font:700 19px/1.2 var(--f-display);display:block}
-.ev small{color:var(--muted);font-size:14px}
-.ev .when{text-align:right;font:700 18px var(--f-mono);color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ev .when small{display:block;font:500 12px var(--f-mono);color:var(--muted)}
-.ev.live .when{color:var(--uncommon)}
-@media (max-width:560px){.ev summary{grid-template-columns:36px 1fr}.ev .when{grid-column:2;text-align:left}.ev .ico{font-size:24px}}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.filters label{display:flex;gap:6px;align-items:center;font:500 14px var(--f-body);color:var(--muted);cursor:pointer}
-/* Sorties */
-.outs{display:flex;flex-direction:column;gap:12px}
-.out{background:var(--panel);border:2px solid var(--line);display:flex;flex-direction:column}
-.out.full{opacity:.75}
-.out-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px}
-.out-top .ico{font-size:34px}
-.out-top .grow{flex:1;min-width:180px}
-.out-top b{font:700 22px/1.15 var(--f-display);display:block}
-.out-top small{color:var(--muted);font:500 13px var(--f-mono)}
-.out-time{text-align:right}
-.out-time b{font:700 19px var(--f-mono);color:var(--gold)}
-.players{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
-.player{display:flex;align-items:center;gap:6px;background:#0d0e18;border:1px solid var(--line);padding:4px 8px 4px 4px;font:600 14px var(--f-body)}
-.player img{width:24px;height:24px;image-rendering:pixelated}
-.slot{border-style:dashed;color:var(--muted);font-weight:500;padding:4px 10px}
-.out-note{margin:0;padding:0 16px 12px;color:#d0d0e2}
-.out-acts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:2px solid var(--line);background:#1b1b1f}
-/* Bazar */
-.bz-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.bz-head input{max-width:360px}
-.bz{width:100%;border-collapse:collapse;background:#2c2c30 url(tex/noise.png) 0 0/64px;border:3px solid #000}
-.bz th,.bz td{padding:10px 12px;border-bottom:1px solid #3d3d44;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bz th{font:500 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:#171928}
-.bz td:first-child,.bz th:first-child{text-align:left;white-space:normal}
-.bz td{font:500 15px var(--f-mono)}
-.bz td:first-child{font:600 15px var(--f-body)}
-.bz .star{appearance:none;background:none;border:0;cursor:pointer;font-size:18px;color:#555a78;padding:0 6px 0 0}
-.bz .star[aria-pressed="true"]{color:var(--gold)}
-.bz .up{color:var(--uncommon)}
-.tablebox{overflow-x:auto}
-.bz tbody tr{cursor:pointer}.bz tbody tr:hover td{background:rgba(255,255,255,.05)}.bz tbody tr.sel td{background:rgba(255,255,85,.08)}
-.bz-chart{margin-bottom:16px}
-.bz-ch-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.bz-ch-head h3{font-size:26px}
-.bz-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.bz-kpis div{background:rgba(0,0,0,.4);border:2px solid #000;padding:8px 10px}
-.bz-kpis span{display:block;font:500 11px var(--f-mono);color:#aaa;text-transform:uppercase;letter-spacing:.05em}
-.bz-kpis b{font:700 20px var(--f-mono);font-variant-numeric:tabular-nums}
-.bz-kpis .up{color:var(--uncommon)}.bz-kpis .down{color:#ff6b6b}
-@media (max-width:640px){.bz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bz-canvas{position:relative;background:#000;border:2px solid #555}
-.bz-canvas canvas{display:block;width:100%;height:300px}
-.bz-tip{position:absolute;top:8px;pointer-events:none;background:#100010;border:2px solid #2c0a5c;box-shadow:0 0 0 2px #100010;padding:6px 9px;font:500 12px/1.5 var(--f-mono);white-space:nowrap;color:#ddd}
-.bz-tip b{color:#ffd23f}
-.bz-legend{margin:0;font:500 13px var(--f-mono);color:#bbb;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-.lg{display:inline-block;width:14px;height:4px;margin-right:-8px}.lg.buy{background:#ffd23f}.lg.sell{background:#55ff55}.lg.vol{background:#555b7a;height:10px}
-@media (max-width:640px){.bz .hide-m{display:none}}
-/* Maire */
-.mayor{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
-.mayor .face{width:96px;height:96px;display:grid;place-items:center;font-size:56px;background:var(--tooltip);border:3px solid var(--tooltip-edge)}
-.perk{border-left:4px solid var(--legendary);padding:6px 0 6px 12px}
-.perk b{font:700 17px var(--f-display);color:var(--legendary);display:block}
-.perk p{margin:2px 0 0;color:#d0d0e2}
-.cands{display:flex;flex-direction:column;gap:8px}
-.cand{display:grid;grid-template-columns:140px 1fr 60px;gap:10px;align-items:center}
-.cand .bar{height:14px;background:#0d0e18;border:1px solid var(--line)}
-.cand .bar i{display:block;height:100%;background:var(--gold)}
-.cand span{font:600 15px var(--f-body)}
-.cand em{font:500 13px var(--f-mono);font-style:normal;color:var(--muted);text-align:right}
-@media (max-width:560px){.mayor{grid-template-columns:1fr}.cand{grid-template-columns:100px 1fr 50px}}
-/* Inviter */
-.preview{width:100%;aspect-ratio:1200/630;background:#0d0e18;border:2px solid var(--line);display:block}
-.mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.rank{font:700 16px var(--f-mono);color:var(--gold);width:26px}
-</style>
+<link rel="stylesheet" href="outils.css">
 </head>
 <body>
 <main class="wrap">
-  <div class="page-head">
-    <div><span class="kicker">Outils de la guilde</span><h1>La boîte à outils</h1><p>Tout ce qui sert au quotidien, en un seul endroit.</p></div>
-    <div class="sbclock" aria-live="off"><span>Heure SkyBlock</span><b id="sb-now">–</b></div>
+  <div class="tools">
+    <!-- ============ MENU DES OUTILS ============ -->
+    <aside class="side" id="side" aria-label="Liste des outils"></aside>
+
+    <div class="pane">
+      <!-- ============ ACCUEIL DES OUTILS ============ -->
+      <section id="v-home" class="tool">
+        <div class="home-head">
+          <div><span class="kicker">Outils de la guilde</span><h1>Que veux-tu faire ?</h1><p class="muted">Choisis un outil. Tout est gratuit et sans clé API.</p></div>
+          <div class="sbclock"><span>Heure SkyBlock</span><b class="sb-now">–</b></div>
+        </div>
+        <div id="hub"></div>
+        <div class="card settings" id="settings">
+          <h3>⚙️ Mes réglages</h3>
+          <div class="grid2">
+            <div class="field"><label for="set-tax">Taxe du Bazar sur les ventes</label><select id="set-tax"><option value="1.25">1,25 % (de base)</option><option value="1.125">1,125 % (Bazaar Flipper I)</option><option value="1">1 % (Bazaar Flipper II)</option></select><small>Utilisée dans le Bazar, les flips, le craft et les calculettes.</small></div>
+            <div class="field"><span class="lbl">Notifications sur cet appareil</span><button class="btn small" type="button" id="set-notif">🔔 Autoriser les notifications</button><small id="set-notif-txt">Pour les alertes de prix et les rappels. Elles marchent tant que le site est ouvert (onglet ou appli installée).</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SORTIES ============ -->
+      <section id="v-sorties" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">🗓️</span><div><h2>Sorties de groupe</h2><p>Propose un Dungeons, un Kuudra, un Slayer… à une heure précise. Choisis les rôles et les niveaux demandés, les autres réservent leur place.</p></div></div>
+        <div class="steps-help"><span>1. Propose une sortie</span><span>2. Les membres réservent avec leur rôle et leur niveau</span><span>3. Partage la carte sur Discord</span></div>
+        <div class="out-wrap">
+          <details class="card" id="out-new">
+            <summary><h3>➕ Proposer une sortie</h3><span class="muted small" id="o-quota2"></span></summary>
+            <div id="out-gate"></div>
+            <form id="out-form" novalidate hidden>
+              <div class="grid3">
+                <div class="field"><label for="o-act">Activité</label><select id="o-act"></select></div>
+                <div class="field"><label for="o-detail">Précision</label><input type="text" id="o-detail" maxlength="40" placeholder="Ex. F7, Tier 5"></div>
+                <div class="field"><label for="o-at">Date et heure</label><input type="datetime-local" id="o-at"></div>
+                <div class="field"><label for="o-slots">Places (toi compris)</label><select id="o-slots"></select></div>
+                <div class="field"><label for="o-lvl">Niveau SkyBlock minimum</label><input type="number" id="o-lvl" min="0" max="600" placeholder="Aucun"></div>
+                <div class="field" id="o-cata-f"><label for="o-cata">Catacombs minimum</label><input type="number" id="o-cata" min="0" max="60" placeholder="Aucun"></div>
+              </div>
+              <div class="field"><label for="o-note">Note (facultatif)</label><input type="text" id="o-note" maxlength="200" placeholder="Ex. Prenez des potions, vocal Dungeons"></div>
+              <fieldset class="me-join"><legend>Toi dans ce groupe</legend><div class="grid3" id="o-me"></div></fieldset>
+              <div class="cta"><button class="btn go" type="submit" id="o-save">Publier la sortie</button><p class="err" id="o-err"></p></div>
+              <p class="muted small" id="o-quota"></p>
+            </form>
+          </details>
+          <div class="outs" id="outs"><div class="empty">Chargement…</div></div>
+        </div>
+      </section>
+
+      <!-- ============ CALENDRIER ============ -->
+      <section id="v-calendrier" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">📅</span><div><h2>Calendrier des events</h2><p>Les prochains events SkyBlock à l'heure de ton appareil. Clique sur un event pour voir ses détails, et sur 🔔 pour être prévenu 5 minutes avant.</p></div></div>
+        <div class="bar-row"><div class="sbclock"><span>Heure SkyBlock</span><b class="sb-now">–</b></div><label class="check"><input type="checkbox" id="ev-hourly" checked><span>Afficher aussi Dark Auction et Cult of the Fallen Star</span></label></div>
+        <div class="events" id="events"></div>
+      </section>
+
+      <!-- ============ GUIDES ============ -->
+      <section id="v-guides" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">📚</span><div><h2>Guides et checklists</h2><p>Des guides écrits par le staff, avec des étapes à cocher. Ta progression est gardée sur cet appareil.</p></div></div>
+        <div id="guides"></div>
+      </section>
+
+      <!-- ============ INVITER ============ -->
+      <section id="v-inviter" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">🎟️</span><div><h2>Inviter un ami</h2><p>Ton lien perso affiche ta tête et tes stats à la personne invitée. Chaque recrue acceptée grâce à toi te fait monter dans le classement des recruteurs.</p></div></div>
+        <div id="iv-gate"></div>
+        <div id="iv-in" hidden>
+          <div class="two">
+            <div class="card">
+              <h3>🔗 Ton lien d'invitation</h3>
+              <div class="copyrow"><input type="text" id="iv-link" readonly aria-label="Ton lien d'invitation"><button class="btn small gold" type="button" data-copy="iv-link">Copier</button></div>
+              <p>Message prêt à coller sur Discord :</p>
+              <pre class="msg" id="iv-msg"></pre>
+              <div class="cta"><button class="btn small" type="button" id="iv-copymsg">Copier le message</button><button class="btn small ghost" type="button" id="iv-share" hidden>Partager…</button></div>
+            </div>
+            <div class="card">
+              <h3>🖼️ Ta carte d'invitation</h3>
+              <canvas class="preview" id="iv-canvas" width="1200" height="630" aria-label="Aperçu de ta carte d'invitation"></canvas>
+              <div class="cta"><button class="btn small go" type="button" id="iv-dl">Télécharger l'image</button></div>
+            </div>
+          </div>
+          <div class="two" style="margin-top:18px">
+            <div class="card"><h3>Tes invitations</h3><div class="mini-stats"><div class="stat"><b id="iv-sent">0</b><span>candidatures</span></div><div class="stat"><b id="iv-wait">0</b><span>en cours</span></div><div class="stat"><b id="iv-ok">0</b><span>recrues</span></div></div><ul class="list" id="iv-list"></ul></div>
+            <div class="card"><h3>🏅 Top recruteurs</h3><ul class="list" id="iv-top"></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BAZAR ============ -->
+      <section id="v-bazar" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">💰</span><div><h2>Prix du Bazar</h2><p>En direct depuis Hypixel. Clique sur un objet pour voir son graphique. La marge est calculée <b>après la taxe</b> (réglable dans « Mes réglages »).</p></div></div>
+        <div class="bar-row">
+          <input type="text" id="bz-q" placeholder="🔎 Chercher un objet" aria-label="Chercher un objet" class="grow-in">
+          <select id="bz-cat" aria-label="Catégorie"></select>
+          <span class="muted small" id="bz-upd"></span>
+        </div>
+        <div class="card chart-card" id="bz-chart" hidden>
+          <div class="ch-head"><div><span class="kicker">Graphique</span><h3 id="bz-ch-name"></h3></div>
+            <div class="seg" id="bz-range"><button type="button" data-r="day" aria-pressed="true">24 h</button><button type="button" data-r="week" aria-pressed="false">7 jours</button></div>
+            <div class="cta"><button class="btn small" type="button" id="bz-alert">🔔 Alerte de prix</button><button class="btn small ghost" type="button" id="bz-ch-x">✕ Fermer</button></div></div>
+          <div class="kpis" id="bz-kpis"></div>
+          <div class="canvas-box"><canvas id="bz-canvas" aria-label="Évolution du prix"></canvas><div class="c-tip" id="bz-tip" hidden></div></div>
+          <p class="legend"><span class="lg buy"></span>Achat immédiat <span class="lg sell"></span>Vente immédiate <span class="lg vol"></span>Volume échangé · historique : <a href="https://sky.coflnet.com" target="_blank" rel="noopener">Coflnet</a></p>
+        </div>
+        <div class="tablebox"><table class="tbl"><thead><tr><th>Objet</th><th>Achat immédiat</th><th>Vente immédiate</th><th title="Ordre d'achat au prix de vente, offre de vente au prix d'achat, moins la taxe">Marge après taxe</th><th class="hide-m">Volume semaine</th></tr></thead><tbody id="bz-body"><tr><td colspan="5" class="muted">Chargement…</td></tr></tbody></table></div>
+      </section>
+
+      <!-- ============ ENCHÈRES ============ -->
+      <section id="v-encheres" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">🔨</span><div><h2>Hôtel des ventes</h2><p>Cherche un objet : les BIN les moins chers, les dernières ventes, l'évolution du prix et ce que tu touches vraiment après les frais.</p></div></div>
+        <div class="search"><input type="text" id="ah-q" placeholder="Chargement de la liste des objets…" disabled autocomplete="off" aria-label="Chercher un objet"><div class="sug" id="ah-sug" hidden></div></div>
+        <div class="chips" id="ah-favs"></div>
+        <div class="card chart-card" id="ah-item" hidden>
+          <div class="ch-head"><div><span class="kicker">Objet</span><h3 id="ah-name"></h3></div>
+            <div class="seg" id="ah-range"><button type="button" data-r="week" aria-pressed="true">7 jours</button><button type="button" data-r="month" aria-pressed="false">30 jours</button></div>
+            <div class="cta"><button class="btn small" type="button" id="ah-alert">🔔 Alerte de prix</button><button class="btn small ghost" type="button" id="ah-star" aria-pressed="false">★ Favori</button></div></div>
+          <div class="kpis" id="ah-kpis"></div>
+          <p class="fee-note" id="ah-fees"></p>
+          <div class="canvas-box"><canvas id="ah-canvas" aria-label="Évolution du prix"></canvas><div class="c-tip" id="ah-tip" hidden></div></div>
+          <p class="legend"><span class="lg buy"></span>Prix moyen <span class="lg band"></span>Plus bas / plus haut <span class="lg vol"></span>Nombre de ventes</p>
+          <div class="grid2">
+            <div><h3 class="sub">💰 BIN les moins chers</h3><ul class="list rows" id="ah-bins"></ul></div>
+            <div><h3 class="sub">🧾 Dernières ventes</h3><ul class="list rows" id="ah-sold"></ul></div>
+          </div>
+          <p class="legend">Données : <a href="https://sky.coflnet.com" target="_blank" rel="noopener">Coflnet</a></p>
+        </div>
+      </section>
+
+      <!-- ============ FLIPS ============ -->
+      <section id="v-flips" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">📈</span><div><h2>Flips du moment</h2><p>Des idées pour gagner des coins, recalculées en direct, <b>taxe du Bazar déduite</b>. Vérifie toujours le prix en jeu avant d'acheter en gros.</p></div></div>
+        <div class="bar-row">
+          <div class="seg" id="fl-mode"><button type="button" data-m="npc" aria-pressed="true">🧑‍🌾 PNJ → Bazar</button><button type="button" data-m="bz" aria-pressed="false">🔁 Bazar</button><button type="button" data-m="fusion" aria-pressed="false">🔮 Fusions</button><button type="button" data-m="copper" aria-pressed="false">🟧 Copper</button></div>
+          <label class="muted small inline-l">Volume min. <select id="fl-vol"><option value="0">aucun</option><option value="10000" selected>10 k</option><option value="100000">100 k</option><option value="1000000">1 M</option></select></label>
+          <button class="btn small ghost" type="button" id="fl-refresh">↻ Actualiser</button>
+          <span class="muted small" id="fl-upd"></span>
+        </div>
+        <p class="help" id="fl-help"></p>
+        <div class="tablebox"><table class="tbl fl"><thead id="fl-head"></thead><tbody id="fl-body"></tbody></table></div>
+        <p class="legend">Données : <a href="https://sky.coflnet.com" target="_blank" rel="noopener">Coflnet</a> et API Hypixel</p>
+      </section>
+
+      <!-- ============ CRAFT ============ -->
+      <section id="v-craft" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">🛠️</span><div><h2>Calculateur de craft</h2><p>Combien coûtent les ingrédients, combien vaut l'objet fini (frais déduits), et le profit. Pour la Forge, le profit par heure. Clique sur un ingrédient pour voir sa propre recette.</p></div></div>
+        <div class="search"><input type="text" id="cr-q" placeholder="Chargement de la liste des objets…" disabled autocomplete="off" aria-label="Chercher un objet à crafter"><div class="sug" id="cr-sug" hidden></div></div>
+        <div class="chips" id="cr-trail"></div>
+        <div id="cr-out"></div>
+      </section>
+
+      <!-- ============ LISTE DE COURSES ============ -->
+      <section id="v-courses" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">🛒</span><div><h2>Liste de courses</h2><p>Ajoute des objets du Bazar avec leur quantité : le site calcule le total. Pratique pour préparer un craft ou partager une liste avec un ami.</p></div></div>
+        <div class="search"><input type="text" id="sh-q" placeholder="Chargement…" disabled autocomplete="off" aria-label="Ajouter un objet"><div class="sug" id="sh-sug" hidden></div></div>
+        <div class="bar-row"><div class="seg" id="sh-mode"><button type="button" data-m="instant" aria-pressed="true">⚡ Achat immédiat</button><button type="button" data-m="order" aria-pressed="false">📝 Ordres d'achat</button></div><button class="btn small ghost" type="button" id="sh-share">🔗 Copier le lien de la liste</button><button class="btn small ghost" type="button" id="sh-clear">Vider</button></div>
+        <div class="tablebox"><table class="tbl"><thead><tr><th>Objet</th><th>Quantité</th><th>Prix unitaire</th><th>Total</th><th></th></tr></thead><tbody id="sh-body"></tbody><tfoot><tr><td colspan="3"><b>Total</b></td><td><b id="sh-total">0</b></td><td></td></tr></tfoot></table></div>
+      </section>
+
+      <!-- ============ ALERTES ============ -->
+      <section id="v-alertes" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">🔔</span><div><h2>Alertes de prix</h2><p>Le site vérifie les prix toutes les 2 minutes et te prévient quand ton objet passe sous (ou au-dessus de) ton prix. Il faut que le site reste ouvert, en onglet ou en appli.</p></div></div>
+        <div class="two">
+          <div class="card"><h3>Mes alertes</h3><ul class="list rows" id="al-list"></ul></div>
+          <form class="card" id="al-form" novalidate>
+            <h3>➕ Nouvelle alerte</h3>
+            <div class="search"><input type="text" id="al-q" placeholder="Chargement…" disabled autocomplete="off" aria-label="Objet"><div class="sug" id="al-sug" hidden></div></div>
+            <p id="al-item" class="picked muted">Aucun objet choisi.</p>
+            <div class="grid2">
+              <div class="field"><label for="al-mkt">Prix surveillé</label><select id="al-mkt"><option value="bz-buy">Bazar : achat immédiat</option><option value="bz-sell">Bazar : vente immédiate</option><option value="ah">Enchères : Lowest BIN</option></select></div>
+              <div class="field"><label for="al-op">Quand il passe</label><select id="al-op"><option value="below">sous</option><option value="above">au-dessus de</option></select></div>
+            </div>
+            <div class="field"><label for="al-price">Prix (ex. 3.5m, 250k)</label><input type="text" id="al-price" inputmode="decimal" placeholder="3.5m"></div>
+            <div class="cta"><button class="btn go" type="submit">Créer l'alerte</button><p class="err" id="al-err"></p></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ JOUEUR ============ -->
+      <section id="v-joueur" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">👤</span><div><h2>Fiche joueur</h2><p>Tape un pseudo : son skin et des liens directs vers son profil sur SkyCrypt, SkyKings, Plancke, Elite et NameMC.</p></div></div>
+        <form class="bar-row" id="pl-form"><input type="text" id="pl-q" placeholder="Pseudo Minecraft" maxlength="16" autocomplete="off" class="grow-in" aria-label="Pseudo"><button class="btn go" type="submit">Voir la fiche</button></form>
+        <div class="chips" id="pl-members"></div>
+        <div id="pl-out"></div>
+      </section>
+
+      <!-- ============ MAIRE ============ -->
+      <section id="v-maire" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">🏛️</span><div><h2>Maire actuel</h2><p>Ses avantages changent les events et les bonus de toute l'année SkyBlock.</p></div></div>
+        <div id="mayor"><div class="empty">Chargement…</div></div>
+      </section>
+
+      <!-- ============ CALCULETTES ============ -->
+      <section id="v-calculs" class="tool" hidden>
+        <div class="t-head"><span class="t-ico">🧮</span><div><h2>Calculettes</h2><p>Taxes de vente, valeur des gemmes en coins et conversion des dates SkyBlock.</p></div></div>
+        <div class="grid3">
+          <div class="card"><h3>💸 Ce que je touche</h3>
+            <div class="field"><label for="ca-price">Prix de vente (ex. 12m)</label><input type="text" id="ca-price" placeholder="12m"></div>
+            <div class="field"><label for="ca-mkt">Où</label><select id="ca-mkt"><option value="bz">Bazar</option><option value="ah">Enchères (BIN)</option></select></div>
+            <div class="result" id="ca-out"></div></div>
+          <div class="card"><h3>💎 Valeur des gemmes</h3>
+            <p class="small">Un Booster Cookie coûte 325 gemmes. Son prix au Bazar donne la valeur d'une gemme en coins.</p>
+            <div class="field"><label for="ge-n">Nombre de gemmes</label><input type="number" id="ge-n" value="675" min="0"></div>
+            <div class="result" id="ge-out"></div><ul class="list rows" id="ge-fs"></ul></div>
+          <div class="card"><h3>🗓️ Dates SkyBlock</h3>
+            <div class="field"><label for="dt-real">Date réelle</label><input type="datetime-local" id="dt-real"></div>
+            <div class="result" id="dt-sb"></div>
+            <div class="grid2"><div class="field"><label for="dt-m">Mois SkyBlock</label><select id="dt-m"></select></div><div class="field"><label for="dt-d">Jour</label><input type="number" id="dt-d" min="1" max="31" value="1"></div></div>
+            <div class="result" id="dt-real-out"></div></div>
+        </div>
+      </section>
+    </div>
   </div>
-  <div class="tabs" id="tabs">
-    <a href="#calendrier" data-t="calendrier">📅 Calendrier</a>
-    <a href="#sorties" data-t="sorties">🗓️ Sorties</a>
-    <a href="#bazar" data-t="bazar">💰 Bazar</a>
-    <a href="#encheres" data-t="encheres">🔨 Enchères</a>
-    <a href="#flips" data-t="flips">📈 Flips</a>
-    <a href="#maire" data-t="maire">🏛️ Maire</a>
-    <a href="#inviter" data-t="inviter">🎟️ Inviter un ami</a>
-  </div>
-
-  <!-- ============ CALENDRIER ============ -->
-  <section id="p-calendrier" hidden>
-    <div class="sec-head"><h2>Prochains events</h2><p>Calculés d'après le calendrier SkyBlock, à l'heure de ton appareil. Clique sur un event pour voir ses détails. Les events du maire actuel s'ajoutent tout seuls.</p></div>
-    <div class="filters"><label><input type="checkbox" id="ev-hourly" checked> Afficher aussi Dark Auction et Cult of the Fallen Star</label></div>
-    <div class="events" id="events"></div>
-  </section>
-
-  <!-- ============ SORTIES ============ -->
-  <section id="p-sorties" hidden>
-    <div class="sec-head"><h2>Sorties de groupe</h2><p>Propose une sortie Dungeons, Kuudra, Slayers… à une heure précise. Les autres membres s'inscrivent en un clic.</p></div>
-    <div class="two">
-      <div class="outs" id="outs"><div class="empty">Chargement…</div></div>
-      <div class="card" id="out-new">
-        <h3>Proposer une sortie</h3>
-        <div id="out-gate"></div>
-        <form id="out-form" class="grid2" novalidate hidden>
-          <div class="field"><label for="o-act">Activité</label><select id="o-act"></select></div>
-          <div class="field"><label for="o-detail">Précision</label><input type="text" id="o-detail" maxlength="40" placeholder="Ex. F7, Tier 5, Voidgloom 4"></div>
-          <div class="field"><label for="o-at">Date et heure</label><input type="datetime-local" id="o-at"></div>
-          <div class="field"><label for="o-slots">Places (toi compris)</label><select id="o-slots"></select></div>
-          <div class="field" style="grid-column:1/-1"><label for="o-note">Note (facultatif)</label><input type="text" id="o-note" maxlength="200" placeholder="Ex. Prenez des potions, rdv en vocal Dungeons"></div>
-          <div class="cta" style="grid-column:1/-1"><button class="btn go" type="submit" id="o-save">Publier la sortie</button><p class="err" id="o-err"></p></div>
-          <p class="muted" id="o-quota" style="grid-column:1/-1;margin:0;font:500 13px var(--f-mono)"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ BAZAR ============ -->
-  <section id="p-bazar" hidden>
-    <div class="sec-head"><h2>Prix du Bazar</h2><p>En direct depuis Hypixel. Clique sur un objet pour voir son graphique. Mets une ⭐ sur ceux que tu suis : ils restent en haut.</p></div>
-    <div class="bz-head">
-      <input type="text" id="bz-q" placeholder="Chercher un objet (ex. enchanted diamond)" aria-label="Chercher un objet">
-      <div class="tabs" style="margin:0" id="bz-mode">
-        <button type="button" data-m="fav" aria-pressed="true">⭐ Favoris + recherche</button>
-        <button type="button" data-m="flip" aria-pressed="false">📈 Meilleures marges</button>
-      </div>
-      <span class="muted" id="bz-upd" style="font:500 13px var(--f-mono)"></span>
-    </div>
-    <div class="card bz-chart" id="bz-chart" hidden>
-      <div class="bz-ch-head"><div><span class="kicker">Graphique</span><h3 id="bz-ch-name"></h3></div>
-        <div class="tabs" style="margin:0" id="bz-range"><button type="button" data-r="day" aria-pressed="true">24 h</button><button type="button" data-r="week" aria-pressed="false">7 jours</button></div>
-        <button class="btn small ghost" type="button" id="bz-ch-x">Fermer</button></div>
-      <div class="bz-kpis" id="bz-kpis"></div>
-      <div class="bz-canvas"><canvas id="bz-canvas" height="300" aria-label="Évolution du prix"></canvas><div class="bz-tip" id="bz-tip" hidden></div></div>
-      <p class="bz-legend"><span class="lg buy"></span>Achat immédiat <span class="lg sell"></span>Vente immédiate <span class="lg vol"></span>Volume échangé · historique : <a href="https://sky.coflnet.com" target="_blank" rel="noopener">Coflnet</a></p>
-    </div>
-    <div class="tablebox"><table class="bz"><thead><tr><th>Objet</th><th>Achat immédiat</th><th>Vente immédiate</th><th>Marge</th><th class="hide-m">Volume semaine</th></tr></thead><tbody id="bz-body"><tr><td colspan="5" class="muted">Chargement…</td></tr></tbody></table></div>
-  </section>
-
-  <!-- ============ HÔTEL DES VENTES ============ -->
-  <section id="p-encheres" hidden>
-    <div class="sec-head"><h2>Hôtel des ventes</h2><p>Cherche un objet : les BIN les moins chers, les dernières ventes et l'évolution du prix.</p></div>
-    <div class="ah-search"><input type="text" id="ah-q" placeholder="Chargement de la liste des objets…" disabled autocomplete="off" aria-label="Chercher un objet"><div class="ah-sug" id="ah-sug" hidden></div></div>
-    <div class="ah-favs" id="ah-favs"></div>
-    <div class="card" id="ah-item" hidden>
-      <div class="bz-ch-head"><div><span class="kicker">Objet</span><h3 id="ah-name"></h3></div>
-        <div class="tabs" style="margin:0" id="ah-range"><button type="button" data-r="week" aria-pressed="true">7 jours</button><button type="button" data-r="month" aria-pressed="false">30 jours</button></div>
-        <button class="btn small ghost star-btn" type="button" id="ah-star" aria-pressed="false">★ Favori</button></div>
-      <div class="bz-kpis" id="ah-kpis"></div>
-      <div class="bz-canvas"><canvas id="ah-canvas" height="300" aria-label="Évolution du prix"></canvas><div class="bz-tip" id="ah-tip" hidden></div></div>
-      <p class="bz-legend"><span class="lg buy"></span>Prix moyen <span class="lg band"></span>Plus bas / plus haut <span class="lg vol"></span>Nombre de ventes</p>
-      <div class="grid2">
-        <div><h3 class="sub">💰 BIN les moins chers</h3><ul class="list ah-list" id="ah-bins"></ul></div>
-        <div><h3 class="sub">🧾 Dernières ventes</h3><ul class="list ah-list" id="ah-sold"></ul></div>
-      </div>
-      <p class="bz-legend">Données : <a href="https://sky.coflnet.com" target="_blank" rel="noopener">Coflnet</a></p>
-    </div>
-  </section>
-
-  <!-- ============ FLIPS ============ -->
-  <section id="p-flips" hidden>
-    <div class="sec-head"><h2>Flips du moment</h2><p>Des idées pour gagner des coins, recalculées en direct. Vérifie toujours le prix en jeu avant d'acheter en gros.</p></div>
-    <div class="bz-head">
-      <div class="tabs" style="margin:0" id="fl-mode"><button type="button" data-m="npc" aria-pressed="true">🧑‍🌾 PNJ → Bazar</button><button type="button" data-m="fusion" aria-pressed="false">🔮 Fusions</button><button type="button" data-m="copper" aria-pressed="false">🟧 Copper</button></div>
-      <label class="muted" style="font:500 13px var(--f-mono);display:flex;gap:8px;align-items:center">Volume min. <select id="fl-vol" style="width:auto"><option value="0">aucun</option><option value="10000" selected>10 k</option><option value="100000">100 k</option><option value="1000000">1 M</option></select></label>
-      <button class="btn small ghost" type="button" id="fl-refresh">↻ Actualiser</button>
-      <span class="muted" id="fl-upd" style="font:500 13px var(--f-mono)"></span>
-    </div>
-    <p class="fl-help" id="fl-help">Achète l'objet chez le PNJ, revends-le au Bazar. Le classement tient compte du profit et du volume, pour éviter les objets qui ne se vendent pas.</p>
-    <div class="tablebox"><table class="bz fl"><thead id="fl-head"></thead><tbody id="fl-body"></tbody></table></div>
-    <p class="bz-legend" style="margin-top:10px">Données : <a href="https://sky.coflnet.com" target="_blank" rel="noopener">Coflnet</a></p>
-  </section>
-
-  <!-- ============ MAIRE ============ -->
-  <section id="p-maire" hidden>
-    <div class="sec-head"><h2>Maire actuel</h2><p>Ses avantages changent les events et les bonus de toute la saison.</p></div>
-    <div id="mayor"><div class="empty">Chargement…</div></div>
-  </section>
-
-  <!-- ============ INVITER ============ -->
-  <section id="p-inviter" hidden>
-    <div class="sec-head"><h2>Invite tes potes</h2><p>Ton lien affiche ta tête et tes stats à la personne invitée. Chaque recrue acceptée grâce à toi te fait monter dans le classement des recruteurs.</p></div>
-    <div id="iv-gate"></div>
-    <div id="iv-in" hidden>
-      <div class="two">
-        <div class="card">
-          <h3>🎟️ Ton lien d'invitation</h3>
-          <div class="copyrow"><input type="text" id="iv-link" readonly aria-label="Ton lien d'invitation"><button class="btn small gold" type="button" data-copy="iv-link">Copier</button></div>
-          <p>Message prêt à coller sur Discord :</p>
-          <pre class="msg" id="iv-msg"></pre>
-          <div class="cta"><button class="btn small" type="button" id="iv-copymsg">Copier le message</button><button class="btn small ghost" type="button" id="iv-share" hidden>Partager…</button></div>
-        </div>
-        <div class="card">
-          <h3>🖼️ Ta carte d'invitation</h3>
-          <canvas class="preview" id="iv-canvas" width="1200" height="630" aria-label="Aperçu de ta carte d'invitation"></canvas>
-          <div class="cta"><button class="btn small go" type="button" id="iv-dl">Télécharger l'image</button></div>
-        </div>
-      </div>
-      <div class="two" style="margin-top:18px">
-        <div class="card">
-          <h3>Tes invitations</h3>
-          <div class="mini-stats"><div class="stat"><b id="iv-sent">0</b><span>candidatures</span></div><div class="stat"><b id="iv-wait">0</b><span>en cours</span></div><div class="stat"><b id="iv-ok">0</b><span>recrues</span></div></div>
-          <ul class="list" id="iv-list"></ul>
-        </div>
-        <div class="card"><h3>🏅 Top recruteurs</h3><ul class="list" id="iv-top"></ul></div>
-      </div>
-    </div>
-  </section>
 </main>
-<footer class="wrap"><span>404 RNG not found · guilde Hypixel SkyBlock francophone</span><span>Données SkyBlock : API publique Hypixel. Site non affilié à Hypixel.</span></footer>
-
-<script type="module">
-import { fb, $, esc, head, fmt, ts, ago, toast, copy, session, onSession, mountSite, nameHtml, palier, DEFAULT_GRADES, SITE, doc, collection, query, where, limit, onSnapshot, setDoc, updateDoc, deleteDoc, deleteField, Timestamp, serverTimestamp } from "./commun.js";
-mountSite("membres.html");
-
-/* ================= ONGLETS ================= */
-const TABS=["calendrier","sorties","bazar","encheres","flips","maire","inviter"];
-const loaded=new Set();
-function route(){
-  const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"calendrier";
-  TABS.forEach(x=>$("p-"+x).hidden=x!==t);
-  document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.t===t?"page":"false"));
-  if(!loaded.has(t)){loaded.add(t);({bazar:loadBazaar,maire:loadElection,sorties:listenOutings,encheres:initAH,flips:loadFlips,calendrier:loadCalExtras}[t]||(()=>{}))()}
-  if(t==="calendrier"&&!loaded.has("maire")){loaded.add("maire");loadElection()}
-}
-addEventListener("hashchange",route);
-
-/* ================= HEURE SKYBLOCK ================= */
-const EPOCH=1560275700000,YEAR=446400000,MONTH=37200000,DAY=1200000,SBH=50000;
-const MONTHS=["Early Spring","Spring","Late Spring","Early Summer","Summer","Late Summer","Early Autumn","Autumn","Late Autumn","Early Winter","Winter","Late Winter"];
-function sbTime(t=Date.now()){const e=t-EPOCH,y=Math.floor(e/YEAR),r=e-y*YEAR,m=Math.floor(r/MONTH),r2=r-m*MONTH,d=Math.floor(r2/DAY),r3=r2-d*DAY,h=Math.floor(r3/SBH),mi=Math.floor((r3%SBH)/(SBH/60));return {year:y+1,month:m,day:d+1,hour:h,min:mi}}
-const sbAt=(y,m,d)=>EPOCH+(y-1)*YEAR+m*MONTH+(d-1)*DAY;
-const ord=d=>d+(d%10===1&&d!==11?"st":d%10===2&&d!==12?"nd":d%10===3&&d!==13?"rd":"th");
-function tickClock(){const s=sbTime();$("sb-now").textContent=`${MONTHS[s.month]} ${ord(s.day)} · ${String(s.hour).padStart(2,"0")}:${String(Math.floor(s.min/10)*10).padStart(2,"0")} · An ${s.year}`}
-
-/* ================= CALENDRIER ================= */
-let mayor=null; // données d'élection
-const YEARLY=[
-  {icon:"🐰",name:"Hoppity's Hunt",desc:"Chasse aux œufs de Chocolate Factory",from:[0,1],to:[2,31]},
-  {icon:"🗳️",name:"Nouveau maire",desc:"Résultats de l'élection",from:[2,27],to:[2,27]},
-  {icon:"🦁",name:"Traveling Zoo",desc:"Achète un pet légendaire",from:[3,1],to:[3,3]},
-  {icon:"🎃",name:"Spooky Festival",desc:"Bonbons, Fear Mongerer et Spooky pets",from:[7,29],to:[7,31]},
-  {icon:"🦁",name:"Traveling Zoo",desc:"Achète un pet légendaire",from:[9,1],to:[9,3]},
-  {icon:"🎁",name:"Jerry's Workshop ouvert",desc:"L'île d'hiver est accessible",from:[11,1],to:[11,31]},
-  {icon:"❄️",name:"Season of Jerry",desc:"Défends le Workshop contre les Gifts",from:[11,24],to:[11,26]},
-  {icon:"🎆",name:"New Year Celebration",desc:"Gâteau du Nouvel An gratuit",from:[11,29],to:[11,31]},
-];
-const INFO={
-  "Hoppity's Hunt":["Tout le printemps SkyBlock (3 mois, environ 31 h réelles).","Des œufs de lapin apparaissent plusieurs fois par jour SkyBlock sur chaque île. Trouve-les pour débloquer des lapins dans ta Chocolate Factory.","Astuce : l'Egglocator de Hoppity indique l'œuf le plus proche."],
-  "Nouveau maire":["Le maire élu prend ses fonctions pour toute l'année SkyBlock suivante.","Vote au bureau de vote du Hub tant qu'il est ouvert. Onglet Maire pour voir les votes en direct."],
-  "Traveling Zoo":["Dure 3 jours SkyBlock (1 h réelle).","Oringo s'installe au Hub et vend un pet différent à chaque passage, de Common à Legendary. Prévois des coins."],
-  "Spooky Festival":["Dure 3 jours SkyBlock (1 h réelle).","Tuer des monstres et casser des blocs donne des bonbons (Green et Purple Candy) et des Trick or Treat chests.","Échange tes bonbons chez le Fear Mongerer au Hub contre des objets d'Halloween. Les meilleurs scores de bonbons gagnent des récompenses."],
-  "Jerry's Workshop ouvert":["Tout le mois Late Winter (environ 10 h réelles).","Le portail du Hub mène à l'île de Jerry : pêche d'hiver, quêtes et préparation de la Season of Jerry."],
-  "Season of Jerry":["Dure 3 jours SkyBlock (1 h réelle).","Des vagues d'ennemis attaquent le Jerry's Workshop. Défends-le avec les autres joueurs pour gagner des cadeaux et des objets d'hiver."],
-  "New Year Celebration":["Dure 3 jours SkyBlock (1 h réelle).","Le Baker distribue un New Year Cake gratuit, numéroté par année. Pense à le récupérer, certains joueurs les collectionnent."],
-  "Fishing Festival":["Les 3 premiers jours de chaque mois SkyBlock, seulement avec Marina (ou un ministre qui a cet avantage).","En pêchant, des requins apparaissent : Nurse, Blue, Tiger et Great White Shark. Ils donnent des Shark Fins et des dents pour l'armure de requin."],
-  "Mythological Ritual":["Toute l'année du maire Diana (ou de son ministre).","Achète une Ancestral Spade chez Diana au Hub, équipe un Griffin pet et suis les burrows.","Les monstres qui en sortent (Minos Inquisitor, Minos Champion…) donnent les drops les plus chers."],
-  "Mining Fiesta":["Pendant le mandat de Cole, plusieurs fiestas sont lancées dans l'année.","Pendant une fiesta, les drops de minage sont boostés et des minerais raffinés apparaissent. L'annonce se fait en jeu."],
-  "Dark Auction":["Toutes les heures à :55.","Sirius met aux enchères des objets rares (Midas, livres d'enchantement, Personal Compactor…). Entrée par le Hub avec quelques coins."],
-  "Jacob's Farming Contest":["Toutes les heures à :15, pendant 20 minutes.","3 cultures sont tirées au hasard. Récolte le plus possible de l'une d'elles pendant le concours.","Médailles selon ton classement : Bronze (top 60 %), Silver (top 30 %), Gold (top 10 %), Platinum (top 5 %), Diamond (top 2 %). Il faut au moins 100 cultures pour gagner un Jacob's Ticket.","Les 3 cultures du prochain concours se voient en jeu : tab list, menu de Jacob ou calendrier SkyBlock."],
-  "Cult of the Fallen Star":["Les jours 7, 14, 21 et 28 de chaque mois, de minuit à 6 h SkyBlock (5 minutes réelles).","Une étoile tombe dans les Dwarven Mines. Mine-la avec les autres joueurs pour gagner de la powder et des bonus."],
-};
-function nextYearly(e,now){const y0=sbTime(now).year;for(let y=y0-1;y<=y0+1;y++){const s=sbAt(y,...e.from),end=sbAt(y,...e.to)+DAY;if(end>now)return {start:s,end}}return null}
-function nextMonthly(days,dur,now){const s0=sbTime(now);for(let k=0;k<14;k++){let m=s0.month+k,y=s0.year+Math.floor(m/12);m%=12;for(const d of days){const s=sbAt(y,m,d);if(s+dur>now)return {start:s,end:s+dur}}}return null}
-function nextHourly(minute,dur,now){const d=new Date(now);d.setMinutes(minute,0,0);let s=d.getTime();if(s+dur<=now)s+=3600000;return {start:s,end:s+dur}}
-function mayorPerks(){return [...(mayor?.mayor?.perks||[]),...(mayor?.mayor?.minister?.perk?[mayor.mayor.minister.perk]:[])].map(p=>p.name||"")}
-function events(now){
-  const L=YEARLY.map(e=>({...e,...nextYearly(e,now)}));
-  const perks=mayorPerks().join(" | ");
-  const termEnd=(()=>{const y=sbTime(now).year;let t=sbAt(y,2,27);if(t<now)t=sbAt(y+1,2,27);return t})();
-  if(/Fishing Festival/i.test(perks))L.push({icon:"🦈",name:"Fishing Festival",desc:"Requins pendant 3 jours (maire Marina)",...nextMonthly([1],3*DAY,now)});
-  if(/Mythological Ritual/i.test(perks))L.push({icon:"🏺",name:"Mythological Ritual",desc:"Burrows de Diana, toute la saison",start:now-1,end:termEnd});
-  if(/Mining Fiesta/i.test(perks))L.push({icon:"⛏️",name:"Mining Fiesta",desc:"5 fiestas pendant le mandat de Cole (dates non publiées)",start:termEnd,end:termEnd,noTime:true});
-  {const nx=nextJacob(now);L.push({icon:"🌾",name:"Jacob's Farming Contest",desc:nx.crops?nx.crops.map(c=>(CROP[c]||"")+" "+c).join(" · "):"Chaque heure à :15, pendant 20 minutes",start:nx.start,end:nx.end})}
-  fireSales.forEach(f=>L.push({icon:"🔥",name:"Fire Sale · "+itemName(f.item_id),desc:`${fmt(f.amount)} exemplaires · ${fmt(f.price)} gemmes`,start:f.start,end:f.end,info:["Une Fire Sale vend un objet cosmétique en quantité limitée, contre des SkyBlock Gems.",`Prix : ${fmt(f.price)} gemmes. Stock : ${fmt(f.amount)} exemplaires pour tout le serveur.`,"Elle se trouve dans le menu Community Shop (Elizabeth) pendant la vente."]}));
-  if(bingo&&bingo.end&&msT(bingo.end)>now)L.push({icon:"🎯",name:"Bingo"+(bingo.name?" · "+clean(bingo.name):""),desc:`${(bingo.goals||[]).length} objectifs${bingo.modifier&&bingo.modifier!=="NORMAL"?" · mode "+String(bingo.modifier).toLowerCase():""}`,start:msT(bingo.start),end:msT(bingo.end),info:["Événement mensuel sur un profil Bingo dédié : remplis la grille d'objectifs pour gagner des Bingo Points.",...(bingo.goals||[]).map(g=>`${clean(g.name)} : ${clean(g.lore).replace(/\s+/g," ")}`)]});
-  if($("ev-hourly").checked){
-    L.push({icon:"🕶️",name:"Dark Auction",desc:"Chaque heure, dans le Hub",...nextHourly(55,5*60000,now)});
-    L.push({icon:"⭐",name:"Cult of the Fallen Star",desc:"Jours 7, 14, 21 et 28 de chaque mois",...nextMonthly([7,14,21,28],6*SBH,now)});
-  }
-  return L.filter(e=>e.start).sort((a,b)=>(!!a.noTime-!!b.noTime)||((a.start<=now?0:a.start)-(b.start<=now?0:b.start)));
-}
-function dur(ms){ms=Math.max(0,ms);const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);if(d)return `${d} j ${h} h`;if(h)return `${h} h ${String(m).padStart(2,"0")} min`;return `${m} min ${String(s).padStart(2,"0")} s`}
-const realDate=t=>new Date(t).toLocaleString("fr-CH",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-let evKey="";const evOpen=new Set();
-let fireSales=[],bingo=null;
-async function loadCalExtras(){
-  try{const [f,b]=await Promise.allSettled([getJSON("https://api.hypixel.net/v2/skyblock/firesales"),getJSON("https://api.hypixel.net/v2/resources/skyblock/bingo"),loadItems()]);
-    if(f.status==="fulfilled")fireSales=(f.value.sales||[]).filter(x=>x.end>Date.now());
-    if(b.status==="fulfilled"&&b.value.success)bingo=b.value;
-    evKey="";renderEvents()}catch(e){console.error(e)}
-}
-const msT=v=>{v=+v;return v&&v<1e12?v*1000:v};
-/* ---------- Concours de Jacob (données : jacobs.strassburger.dev) ---------- */
-const CROP={"Wheat":"🌾","Carrot":"🥕","Potato":"🥔","Pumpkin":"🎃","Melon":"🍉","Mushroom":"🍄","Cactus":"🌵","Sugar Cane":"🎋","Nether Wart":"🔴","Cocoa Beans":"🫘","Sunflower":"🌻","Moonflower":"🌙","Wild Rose":"🌹"};
-let jacob=[],jacobCrop=(()=>{try{return localStorage.getItem("rng.crop")||""}catch(e){return ""}})();
-async function loadJacob(){
-  try{const r=await fetch("https://jacobs.strassburger.dev/api/jacobcontests");const j=await r.json();
-    jacob=(Array.isArray(j)?j:[]).map(c=>{let t=+c.timestamp;if(t<1e12)t*=1000;return {t,crops:(c.cropNames||[]).map(String)}}).filter(c=>c.t&&c.crops.length).sort((a,b)=>a.t-b.t);
-    evKey="";renderEvents()}catch(e){console.error(e)}
-}
-function nextJacob(now){const h=nextHourly(15,20*60000,now);const c=jacob.find(x=>x.t+20*60000>now);if(c&&Math.abs(c.t-h.start)<5*60000)return {start:c.t,end:c.t+20*60000,crops:c.crops};return h}
-function jacobTable(now){
-  if(!jacob.length)return `<p class="jac-note">Les cultures de chaque concours n'ont pas pu être chargées. Regarde-les en jeu dans le calendrier SkyBlock.</p>`;
-  const crops=Object.keys(CROP);
-  const up=jacob.filter(c=>c.t+20*60000>now);
-  const list=(jacobCrop?up.filter(c=>c.crops.includes(jacobCrop)):up).slice(0,10);
-  return `<div class="jac"><div class="jac-head"><b>Prochains concours</b><label>Ma culture <select id="jac-crop"><option value="">Toutes</option>${crops.map(c=>`<option ${c===jacobCrop?"selected":""}>${c}</option>`).join("")}</select></label></div>
-  <ul class="jac-list">${list.map(c=>`<li class="${c.t<=now?"live":""}"><span class="t">${c.t<=now?"En cours":realDate(c.t)}</span><span class="c">${c.crops.map(x=>`<i class="${x===jacobCrop?"me":""}">${CROP[x]||""} ${esc(x)}</i>`).join("")}</span><span class="d">${c.t<=now?"":"dans "+dur(c.t-now)}</span></li>`).join("")||`<li>Aucun concours ${esc(jacobCrop)} prévu dans les données.</li>`}</ul>
-  <p class="jac-note">Données : <a href="https://jacobs.strassburger.dev/" target="_blank" rel="noopener">jacobs.strassburger.dev</a></p></div>`;
-}
-document.addEventListener("change",e=>{if(e.target.id==="jac-crop"){jacobCrop=e.target.value;try{localStorage.setItem("rng.crop",jacobCrop)}catch(x){}evKey="";renderEvents()}});
-function renderEvents(){
-  if($("p-calendrier").hidden)return;const now=Date.now();
-  const seen=new Set();
-  const list=events(now).filter(e=>!seen.has(e.name)&&seen.add(e.name)).map(e=>({...e,live:e.start<=now&&e.end>now&&!e.noTime}));
-  const key=list.map(e=>e.name+e.start+e.live).join("|")+"|"+jacob.length+"|"+(ITEMS?ITEMS.size:0);
-  const when=e=>`${e.noTime?"–":e.live?"En cours":dur(e.start-now)}<small>${e.noTime?"":e.live?"encore "+dur(e.end-now):"avant le début"}</small>`;
-  if(key!==evKey){
-    evKey=key;
-    $("events").innerHTML=list.map((e,i)=>`<details class="ev ${e.live?"live":""}" data-name="${esc(e.name)}" ${evOpen.has(e.name)?"open":""}><summary><span class="ico">${e.icon}</span><div><b>${esc(e.name)}</b><small>${esc(e.desc)}${e.noTime?"":` · ${e.live?"jusqu'au "+realDate(e.end):realDate(e.start)}`}</small></div><div class="when" data-i="${i}">${when(e)}</div></summary>${(e.info||INFO[e.name])?`<ul class="ev-info">${(e.info||INFO[e.name]).map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}${e.name==="Jacob's Farming Contest"?jacobTable(now):""}</details>`).join("");
-    $("events").querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{d.open?evOpen.add(d.dataset.name):evOpen.delete(d.dataset.name)}));
-  }else $("events").querySelectorAll(".when").forEach(w=>{w.innerHTML=when(list[+w.dataset.i])});
-}
-$("ev-hourly").onchange=renderEvents;
-
-/* ================= MAIRE ================= */
-const clean=s=>String(s||"").replace(/§./g,"");
-const FACES={aatrox:"⚔️",cole:"⛏️",diana:"🏺",diaz:"💰",finnegan:"🌾",foxy:"🦊",marina:"🦈",paul:"💀",jerry:"🎁",derpy:"🤪",scorpius:"🦂"};
-async function loadElection(){
-  try{const r=await fetch("https://api.hypixel.net/v2/resources/skyblock/election");const j=await r.json();if(!j.success)throw 0;mayor=j;renderMayor();renderEvents()}
-  catch(e){console.error(e);$("mayor").innerHTML=`<div class="card"><p>Impossible de joindre Hypixel pour l'instant. Réessaie plus tard.</p></div>`}
-}
-function renderMayor(){
-  const m=mayor.mayor;if(!m)return;
-  const face=FACES[(m.name||"").toLowerCase()]||"🏛️";
-  const min=m.minister;
-  const cands=(mayor.current?.candidates||[]).slice().sort((a,b)=>(b.votes||0)-(a.votes||0));const total=cands.reduce((a,c)=>a+(c.votes||0),0)||1;
-  $("mayor").innerHTML=`<div class="two"><div class="card"><div class="mayor"><div class="face">${face}</div><div style="display:flex;flex-direction:column;gap:10px"><div><span class="kicker">Maire · année ${esc(mayor.mayor.election?.year||"")}</span><h2>${esc(m.name)}</h2></div>${(m.perks||[]).map(p=>`<div class="perk"><b>${esc(clean(p.name))}</b><p>${esc(clean(p.description))}</p></div>`).join("")}${min?`<div class="perk" style="border-color:var(--epic)"><b style="color:var(--epic)">Ministre ${esc(min.name)} : ${esc(clean(min.perk?.name))}</b><p>${esc(clean(min.perk?.description))}</p></div>`:""}</div></div></div>
-  <div class="card"><h3>${cands.length?`Élection en cours · année ${esc(mayor.current.year)}`:"Élection"}</h3>${cands.length?`<div class="cands">${cands.map(c=>`<div class="cand"><span>${esc(c.name)}</span><div class="bar"><i style="width:${Math.round((c.votes||0)/total*100)}%"></i></div><em>${Math.round((c.votes||0)/total*100)} %</em></div>`).join("")}</div>`:`<p>Le bureau de vote est fermé pour l'instant.</p>`}</div></div>`;
-}
-
-/* ================= BAZAR ================= */
-let bz=[],bzMode="fav";const FAV_KEY="rng.bzfav";
-let favs=new Set((()=>{try{return JSON.parse(localStorage.getItem(FAV_KEY)||"[]")}catch(e){return []}})());
-if(!favs.size)["ENCHANTED_DIAMOND","BOOSTER_COOKIE","RECOMBOBULATOR_3000","HOT_POTATO_BOOK","ENCHANTED_GOLD"].forEach(x=>favs.add(x));
-const pretty=id=>id.replace(/^ENCHANTMENT_(.+)_(\d+)$/,(m,a,b)=>a+" "+b).split("_").map(w=>w.charAt(0)+w.slice(1).toLowerCase()).join(" ").replace(/:(\d+)/," $1");
-const coins=n=>n>=1e6?(n/1e6).toFixed(2).replace(".",",")+" M":n>=1e3?(n/1e3).toFixed(1).replace(".",",")+" k":n.toFixed(1).replace(".",",");
-async function loadBazaar(){
-  try{const [r]=await Promise.all([fetch("https://api.hypixel.net/v2/skyblock/bazaar"),loadItems()]);const j=await r.json();if(!j.success)throw 0;
-    bz=Object.values(j.products).map(p=>{const q=p.quick_status;return {id:p.product_id,name:itemName(p.product_id),buy:q.buyPrice,sell:q.sellPrice,vol:Math.min(q.buyMovingWeek,q.sellMovingWeek)}}).filter(p=>p.buy>0||p.sell>0);
-    $("bz-upd").textContent="Mis à jour "+new Date(j.lastUpdated).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});renderBazaar()}
-  catch(e){console.error(e);$("bz-body").innerHTML=`<tr><td colspan="5" class="muted">Impossible de joindre Hypixel pour l'instant. Réessaie plus tard.</td></tr>`}
-}
-function renderBazaar(){
-  const q=$("bz-q").value.trim().toLowerCase();let list;
-  if(bzMode==="flip")list=bz.filter(p=>p.buy>0&&p.sell>0&&p.vol>=100000&&p.buy>p.sell).sort((a,b)=>(b.buy-b.sell)*Math.min(b.vol,1e6)-(a.buy-a.sell)*Math.min(a.vol,1e6)).slice(0,40);
-  else if(q)list=bz.filter(p=>p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)).slice(0,60);
-  else list=bz.filter(p=>favs.has(p.id));
-  if(bzMode!=="flip")list.sort((a,b)=>favs.has(b.id)-favs.has(a.id)||a.name.localeCompare(b.name));
-  $("bz-body").innerHTML=list.length?list.map(p=>{const m=p.buy-p.sell;return `<tr data-item="${esc(p.id)}" class="${p.id===bzSel?"sel":""}"><td><button class="star" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="Favori">★</button><span style="color:${itemCol(p.id)}">${esc(p.name)}</span></td><td>${coins(p.buy)}</td><td>${coins(p.sell)}</td><td class="${m>0?"up":""}">${coins(Math.max(0,m))}${p.buy?` <small class="muted">${Math.round(Math.max(0,m)/p.buy*100)} %</small>`:""}</td><td class="hide-m">${fmt(Math.round(p.vol))}</td></tr>`}).join(""):`<tr><td colspan="5" class="muted">${q?"Aucun objet trouvé.":"Aucun favori. Cherche un objet et clique sur ★."}</td></tr>`;
-}
-$("bz-q").addEventListener("input",()=>{if(bzMode==="flip"&&$("bz-q").value){bzMode="fav";syncMode()}renderBazaar()});
-$("bz-mode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;bzMode=b.dataset.m;syncMode();renderBazaar()};
-function syncMode(){document.querySelectorAll("#bz-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===bzMode))}
-$("bz-body").onclick=e=>{const b=e.target.closest("[data-fav]");if(!b){const tr=e.target.closest("[data-item]");if(tr)openChart(tr.dataset.item);return}const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);try{localStorage.setItem(FAV_KEY,JSON.stringify([...favs]))}catch(x){}renderBazaar()};
-
-/* ---------- Graphique générique (pixel, survol, volume) ---------- */
-function makeChart(canvas,tip,{lines,band,vol,fmtX,fmtY=coins}){
-  let S=null,geo=null;
-  function setup(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(300,r.width),h=300;canvas.width=w*dpr;canvas.height=h*dpr;const x=canvas.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);return {x,w,h}}
-  function msg(t){S=null;tip.hidden=true;const {x,w,h}=setup();x.fillStyle="#000";x.fillRect(0,0,w,h);x.fillStyle="#aaa";x.font='600 16px "JetBrains Mono",monospace';x.textAlign="center";x.fillText(t,w/2,h/2);x.textAlign="left"}
-  function draw(hover){
-    if(!S)return;const {x,w,h}=setup();
-    const L=64,R=12,T=14,B=28,pw=w-L-R,ph=h-T-B,vh=vol?50:0;
-    const keys=[...lines.map(l=>l.k),...(band||[])];const vals=S.flatMap(p=>keys.map(k=>p[k])).filter(v=>v>0);
-    let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.08||hi*.02||1;lo=Math.max(0,lo-pad);hi+=pad;
-    const t0=S[0].t,t1=S[S.length-1].t;const X=t=>L+(t-t0)/(t1-t0||1)*pw,Y=v=>T+(1-(v-lo)/(hi-lo))*(ph-vh);geo={X,t0,t1,L,pw};
-    x.fillStyle="#000";x.fillRect(0,0,w,h);x.strokeStyle="#1e1e24";x.lineWidth=1;x.fillStyle="#888";x.font='500 11px "JetBrains Mono",monospace';
-    for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillText(fmtY(v),4,y+4)}
-    for(let i=0;i<=6;i++){const t=t0+(t1-t0)*i/6;x.fillText(fmtX(t),Math.min(X(t)-16,w-70),h-8)}
-    if(vol){const vmax=Math.max(...S.map(p=>p[vol]||0))||1,bw=Math.max(1,pw/S.length-1);x.fillStyle="#2f3347";S.forEach(p=>{const v=(p[vol]||0)/vmax*(vh-6);x.fillRect(X(p.t)-bw/2,T+ph-v,bw,v)})}
-    if(band){x.fillStyle="rgba(255,210,63,.13)";x.beginPath();S.forEach((p,i)=>{const xx=X(p.t),yy=Y(p[band[1]]);i?x.lineTo(xx,yy):x.moveTo(xx,yy)});[...S].reverse().forEach(p=>x.lineTo(X(p.t),Y(p[band[0]])));x.closePath();x.fill()}
-    lines.forEach(l=>{x.strokeStyle=l.color;x.lineWidth=2.5;x.beginPath();let first=true,py=0;S.forEach(p=>{if(!(p[l.k]>0))return;const xx=Math.round(X(p.t)),yy=Math.round(Y(p[l.k]));if(first){x.moveTo(xx,yy);first=false}else{x.lineTo(xx,py);x.lineTo(xx,yy)}py=yy});x.stroke()});
-    if(hover!=null){const p=S[hover],xx=X(p.t);x.strokeStyle="rgba(255,255,255,.5)";x.setLineDash([4,4]);x.beginPath();x.moveTo(xx,T);x.lineTo(xx,T+ph);x.stroke();x.setLineDash([]);lines.forEach(l=>{if(p[l.k]>0){x.fillStyle=l.color;x.fillRect(xx-4,Y(p[l.k])-4,8,8);x.strokeStyle="#000";x.strokeRect(xx-4,Y(p[l.k])-4,8,8)}})}
-  }
-  canvas.addEventListener("pointermove",e=>{if(!S||!geo)return;const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,t=geo.t0+(mx-geo.L)/geo.pw*(geo.t1-geo.t0);let best=0,bd=Infinity;S.forEach((p,i)=>{const d=Math.abs(p.t-t);if(d<bd){bd=d;best=i}});draw(best);const p=S[best];tip.hidden=false;
-    tip.innerHTML=`${new Date(p.t).toLocaleString("fr-CH",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${lines.map(l=>`<br>${l.label} <b style="color:${l.color}">${p[l.k]>0?fmtY(p[l.k]):"–"}</b>`).join("")}${band?`<br>Min ${fmtY(p[band[0]])} · Max ${fmtY(p[band[1]])}`:""}${vol?`<br>Volume ${fmt(p[vol]||0)}`:""}`;
-    tip.style.left=Math.min(Math.max(8,geo.X(p.t)+12),r.width-tip.offsetWidth-8)+"px"});
-  canvas.addEventListener("pointerleave",()=>{tip.hidden=true;draw()});
-  addEventListener("resize",()=>draw());
-  return {set(points){S=points&&points.length>1?points:null;if(!S)msg("Pas assez d'historique pour cet objet.");else draw()},msg};
-}
-const xDay=t=>new Date(t).toLocaleString("fr-CH",{hour:"2-digit",minute:"2-digit"}),xWeek=t=>new Date(t).toLocaleString("fr-CH",{weekday:"short",day:"numeric"}),xMonth=t=>new Date(t).toLocaleString("fr-CH",{day:"numeric",month:"short"});
-const isoT=s=>Date.parse(/Z$|[+-]\d\d:\d\d$/.test(s)?s:s+"Z");
-async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json()}
-
-/* ---------- Bazar : graphique ---------- */
-let bzSel=null,bzRange="day",bzSeries=null;const bzCache=new Map();
-const bzChart=makeChart($("bz-canvas"),$("bz-tip"),{lines:[{k:"buy",color:"#ffd23f",label:"Achat"},{k:"sell",color:"#55ff55",label:"Vente"}],vol:"vol",fmtX:t=>bzRange==="day"?xDay(t):xWeek(t)});
-async function openChart(id){
-  bzSel=id;renderBazaar();$("bz-chart").hidden=false;$("bz-ch-name").textContent=itemName(id);$("bz-kpis").innerHTML="";
-  const key=id+"|"+bzRange;bzChart.msg("Chargement de l'historique…");
-  $("bz-chart").scrollIntoView({behavior:"smooth",block:"nearest"});
-  try{
-    let data=bzCache.get(key);if(!data){data=await getJSON(`https://sky.coflnet.com/api/bazaar/${encodeURIComponent(id)}/history/${bzRange}`);bzCache.set(key,data)}
-    if(bzSel!==id||key!==id+"|"+bzRange)return;
-    bzSeries=(Array.isArray(data)?data:[]).map(x=>({t:isoT(x.timestamp),buy:+(x.buy??0),sell:+(x.sell??0),vol:(+x.buyVolume||0)+(+x.sellVolume||0)})).filter(p=>p.t&&(p.buy>0||p.sell>0)).sort((a,b)=>a.t-b.t);
-    if(bzSeries.length>1){const S=bzSeries,last=S[S.length-1],first=S[0],ch=first.buy?((last.buy-first.buy)/first.buy*100):0,lo=Math.min(...S.map(p=>p.buy||Infinity)),hi=Math.max(...S.map(p=>p.buy));
-      $("bz-kpis").innerHTML=`<div><span>Achat immédiat</span><b>${coins(last.buy)}</b></div><div><span>Vente immédiate</span><b>${coins(last.sell)}</b></div><div><span>Variation ${bzRange==="day"?"24 h":"7 j"}</span><b class="${ch>=0?"up":"down"}">${ch>=0?"+":""}${ch.toFixed(1).replace(".",",")} %</b></div><div><span>Plus bas / haut</span><b>${coins(lo)} / ${coins(hi)}</b></div>`}
-    bzChart.set(bzSeries);
-  }catch(e){console.error(e);bzChart.msg("Historique indisponible pour l'instant.")}
-}
-$("bz-range").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;bzRange=b.dataset.r;document.querySelectorAll("#bz-range button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(bzSel)openChart(bzSel)};
-$("bz-ch-x").onclick=()=>{bzSel=null;$("bz-chart").hidden=true;renderBazaar()};
-
-/* ---------- Liste officielle des objets (vrais noms), gardée 7 jours sur l'appareil ---------- */
-let ITEMS=null;
-const TIER_COL={COMMON:"#ffffff",UNCOMMON:"#55ff55",RARE:"#5599ff",EPIC:"#c95cff",LEGENDARY:"#ffaa00",MYTHIC:"#ff55ff",DIVINE:"#55ffff",SPECIAL:"#ff5555",VERY_SPECIAL:"#ff5555"};
-async function loadItems(){
-  if(ITEMS)return ITEMS;
-  try{const c=JSON.parse(localStorage.getItem("rng.items")||"null");if(c&&Date.now()-c.at<7*864e5&&c.list?.length){ITEMS=new Map(c.list.map(([i,n,t])=>[i,{n,t}]));return ITEMS}}catch(e){}
-  try{const j=await getJSON("https://api.hypixel.net/v2/resources/skyblock/items");const list=(j.items||[]).map(i=>[i.id,clean(i.name),i.tier||"COMMON"]);ITEMS=new Map(list.map(([i,n,t])=>[i,{n,t}]));try{localStorage.setItem("rng.items",JSON.stringify({at:Date.now(),list}))}catch(e){}}
-  catch(e){console.error(e);ITEMS=new Map()}
-  return ITEMS;
-}
-const itemName=id=>ITEMS?.get(id)?.n||pretty(id);
-const itemCol=id=>TIER_COL[ITEMS?.get(id)?.t]||"#ffffff";
-
-/* ================= HÔTEL DES VENTES (Coflnet) ================= */
-let ahSel=null,ahRange="week";const AH_FAV="rng.ahfav";
-let ahFavs=(()=>{try{return JSON.parse(localStorage.getItem(AH_FAV)||"null")||["HYPERION","TERMINATOR","JUJU_SHORTBOW","GOLDEN_DRAGON","SHADOW_ASSASSIN_CHESTPLATE"]}catch(e){return []}})();
-const ahChart=makeChart($("ah-canvas"),$("ah-tip"),{lines:[{k:"avg",color:"#ffd23f",label:"Prix moyen"}],band:["min","max"],vol:"vol",fmtX:t=>ahRange==="week"?xWeek(t):xMonth(t)});
-async function initAH(){await loadItems();renderAHFavs();$("ah-q").disabled=false;$("ah-q").placeholder="Chercher un objet (ex. Hyperion)"}
-function renderAHFavs(){$("ah-favs").innerHTML=ahFavs.map(id=>`<button type="button" class="ah-chip" data-ah="${esc(id)}" style="color:${itemCol(id)}">${esc(itemName(id))}</button>`).join("")}
-$("ah-q").addEventListener("input",()=>{
-  const q=$("ah-q").value.trim().toLowerCase();if(q.length<2||!ITEMS){$("ah-sug").hidden=true;return}
-  const res=[];for(const [id,v] of ITEMS){if(v.n.toLowerCase().includes(q)||id.toLowerCase().includes(q)){res.push([id,v]);if(res.length>=12)break}}
-  $("ah-sug").innerHTML=res.length?res.map(([id,v])=>`<button type="button" data-ah="${esc(id)}"><b style="color:${TIER_COL[v.t]||"#fff"}">${esc(v.n)}</b><small>${esc(id)}</small></button>`).join(""):`<p class="muted" style="margin:8px">Aucun objet trouvé.</p>`;$("ah-sug").hidden=false;
-});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ah]");if(b){$("ah-sug").hidden=true;$("ah-q").value="";openAH(b.dataset.ah);return}if(!e.target.closest(".ah-search"))$("ah-sug").hidden=true});
-const ahCache=new Map();
-async function cached(url){if(!ahCache.has(url))ahCache.set(url,getJSON(url).catch(e=>{ahCache.delete(url);throw e}));return ahCache.get(url)}
-async function openAH(id){
-  ahSel=id;$("ah-item").hidden=false;$("ah-name").textContent=itemName(id);$("ah-name").style.color=itemCol(id);
-  $("ah-star").setAttribute("aria-pressed",ahFavs.includes(id));$("ah-kpis").innerHTML="";$("ah-bins").innerHTML=`<li class="muted">Chargement…</li>`;$("ah-sold").innerHTML=`<li class="muted">Chargement…</li>`;
-  ahChart.msg("Chargement de l'historique…");
-  const T=encodeURIComponent(id);
-  const [bins,sold,hist]=await Promise.allSettled([cached(`https://sky.coflnet.com/api/auctions/tag/${T}/active/bin`),cached(`https://sky.coflnet.com/api/auctions/tag/${T}/sold`),cached(`https://sky.coflnet.com/api/item/price/${T}/history/${ahRange}`)]);
-  if(ahSel!==id)return;
-  const B=bins.status==="fulfilled"&&Array.isArray(bins.value)?bins.value.filter(a=>a.bin!==false).sort((a,b)=>a.startingBid-b.startingBid):[];
-  const S=sold.status==="fulfilled"&&Array.isArray(sold.value)?sold.value.slice().sort((a,b)=>isoT(b.end)-isoT(a.end)).slice(0,10):[];
-  const H=hist.status==="fulfilled"&&Array.isArray(hist.value)?hist.value.map(p=>({t:isoT(p.time),avg:+p.avg||0,min:+p.min||0,max:+p.max||0,vol:+p.volume||0})).filter(p=>p.t&&p.avg>0).sort((a,b)=>a.t-b.t):[];
-  const tot=H.reduce((a,p)=>a+p.vol,0),avg=tot?H.reduce((a,p)=>a+p.avg*p.vol,0)/tot:0;
-  const days=H.length?Math.max(1,(H[H.length-1].t-H[0].t)/864e5):1;
-  $("ah-kpis").innerHTML=`<div><span>Lowest BIN</span><b>${B[0]?coins(B[0].startingBid):"–"}</b></div><div><span>2e BIN</span><b>${B[1]?coins(B[1].startingBid):"–"}</b></div><div><span>Prix moyen ${ahRange==="week"?"7 j":"30 j"}</span><b>${avg?coins(avg):"–"}</b></div><div><span>Ventes / jour</span><b>${H.length?fmt(Math.round(tot/days)):"–"}</b></div>`;
-  const ends=s=>{const ms=isoT(s)-Date.now();return ms>0?"finit dans "+dur(ms):"terminée"};
-  $("ah-bins").innerHTML=B.length?B.slice(0,6).map(a=>`<li><span class="grow"><b style="color:${TIER_COL[a.tier]||"#fff"}">${esc(a.itemName)}</b>${a.count>1?` ×${a.count}`:""}<small>${esc(ends(a.end))}</small></span><b class="price">${coins(a.startingBid)}</b></li>`).join(""):`<li class="muted">Aucun BIN en vente.</li>`;
-  $("ah-sold").innerHTML=S.length?S.map(a=>`<li><span class="grow"><b style="color:${TIER_COL[a.tier]||"#fff"}">${esc(a.itemName)}</b><small>${esc(ago(new Date(isoT(a.end))))}${a.bin?" · BIN":" · enchère"}</small></span><b class="price">${coins(a.highestBidAmount||a.startingBid)}</b></li>`).join(""):`<li class="muted">Pas de vente récente.</li>`;
-  if(hist.status!=="fulfilled")ahChart.msg("Historique indisponible pour l'instant.");else ahChart.set(H);
-  $("ah-item").scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-$("ah-range").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;ahRange=b.dataset.r;document.querySelectorAll("#ah-range button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(ahSel)openAH(ahSel)};
-$("ah-star").onclick=()=>{if(!ahSel)return;ahFavs=ahFavs.includes(ahSel)?ahFavs.filter(x=>x!==ahSel):[ahSel,...ahFavs].slice(0,16);try{localStorage.setItem(AH_FAV,JSON.stringify(ahFavs))}catch(e){}$("ah-star").setAttribute("aria-pressed",ahFavs.includes(ahSel));renderAHFavs()};
-
-/* ================= FLIPS (Coflnet) ================= */
-let flipMode="npc";const flipData={};
-const FLIP_URL={npc:"https://sky.coflnet.com/api/flip/npc",fusion:"https://sky.coflnet.com/api/flip/fusion",copper:"https://sky.coflnet.com/api/flip/copper"};
-async function loadFlips(force){
-  const m=flipMode;$("fl-body").innerHTML=`<tr><td colspan="5" class="muted">Chargement…</td></tr>`;
-  try{if(force||!flipData[m]){await loadItems();flipData[m]={at:Date.now(),rows:await getJSON(FLIP_URL[m])}}renderFlips()}
-  catch(e){console.error(e);$("fl-body").innerHTML=`<tr><td colspan="5" class="muted">Impossible de joindre Coflnet pour l'instant. Réessaie plus tard.</td></tr>`}
-}
-function renderFlips(){
-  const m=flipMode,d=flipData[m];if(!d)return;const minVol=+$("fl-vol").value||0;let rows=Array.isArray(d.rows)?d.rows:[];
-  $("fl-upd").textContent="Mis à jour "+new Date(d.at).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
-  const head={npc:["Objet","Acheter au PNJ","Revendre (Bazar)","Profit / unité","Volume"],fusion:["Fusion","Coût des shards","Valeur obtenue","Profit","Volume"],copper:["Objet à analyser","Prix","Copper obtenu","Coins par copper","Volume"]}[m];
-  $("fl-head").innerHTML=`<tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>`;
-  if(m==="npc")rows=rows.filter(r=>r.profit>0&&(r.volume||0)>=minVol).sort((a,b)=>b.profit*Math.min(b.volume||0,1e6)-a.profit*Math.min(a.volume||0,1e6)).slice(0,40).map(r=>`<tr><td><b style="color:${itemCol(r.itemId)}">${esc(r.itemName||itemName(r.itemId))}</b><small>chez ${esc(r.npcName||"PNJ")}</small></td><td>${r.npcBuyPrice!=null?coins(r.npcBuyPrice):(r.costs||[]).map(c=>esc(c.itemName)).join(", ")||"–"}</td><td>${coins(r.sellPrice||0)}</td><td class="up">+${coins(r.profit)}${r.profitMargin?` <small>${Math.round(r.profitMargin*100)/100}×</small>`:""}</td><td>${fmt(Math.round(r.volume||0))}</td></tr>`);
-  if(m==="fusion")rows=rows.map(r=>({...r,profit:(r.outputValue||0)-(r.inputCost||0)})).filter(r=>r.profit>0&&(r.volume||0)>=minVol).sort((a,b)=>b.profit-a.profit).slice(0,40).map(r=>`<tr><td><b>${Object.entries(r.inputs||{}).map(([k,n])=>`${n}× ${esc(itemName(k))}`).join(" + ")}</b><small>→ ${r.outputCount||1}× ${esc(itemName(r.output))}</small></td><td>${coins(r.inputCost||0)}</td><td>${coins(r.outputValue||0)}</td><td class="up">+${coins(r.profit)}</td><td>${fmt(Math.round(r.volume||0))}</td></tr>`);
-  if(m==="copper")rows=rows.filter(r=>r.copperPerCoin>0&&(r.volume||0)>=minVol).sort((a,b)=>b.copperPerCoin-a.copperPerCoin).slice(0,40).map(r=>`<tr><td><b style="color:${itemCol(r.itemTag)}">${esc(itemName(r.itemTag))}</b><small>analyse : ${coins(r.analyzeCost||0)}</small></td><td>${coins(r.buyPrice||0)}</td><td>${fmt(r.copperYield||0)}</td><td class="up">${coins(1/r.copperPerCoin)}</td><td>${fmt(Math.round(r.volume||0))}</td></tr>`);
-  $("fl-body").innerHTML=rows.length?rows.join(""):`<tr><td colspan="5" class="muted">Aucun flip avec ce volume minimum.</td></tr>`;
-}
-$("fl-mode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;flipMode=b.dataset.m;document.querySelectorAll("#fl-mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("fl-help").textContent=FLIP_HELP[flipMode];loadFlips()};
-$("fl-vol").onchange=renderFlips;$("fl-refresh").onclick=()=>loadFlips(true);
-const FLIP_HELP={npc:"Achète l'objet chez le PNJ, revends-le au Bazar. Le classement tient compte du profit et du volume, pour éviter les objets qui ne se vendent pas.",fusion:"Fusionne des shards à la Fusion Machine : coût des shards au Bazar contre la valeur des shards obtenus.",copper:"Le copper sert dans le Garden (SkyMart). Plus le chiffre « coins par copper » est bas, mieux c'est : c'est le prix payé pour chaque copper gagné."};
-
-/* ================= SORTIES ================= */
-const ACTS={dungeons:["💀","Dungeons"],kuudra:["🔥","Kuudra"],slayers:["⚔️","Slayers"],diana:["🏺","Diana"],mining:["⛏️","Mining"],fishing:["🎣","Pêche"],autre:["🎲","Autre"]};
-$("o-act").innerHTML=Object.entries(ACTS).map(([k,[i,l]])=>`<option value="${k}">${i} ${l}</option>`).join("");
-$("o-slots").innerHTML=[2,3,4,5,6,8,10,20].map(n=>`<option ${n===5?"selected":""}>${n}</option>`).join("");
-let outings=[];const MAX_OUT=5;
-const myUpcoming=()=>outings.filter(o=>o.by===session.me?.uid&&ts(o.at)>Date.now());
-function renderQuota(){if(!session.user)return;const n=myUpcoming().length;$("o-quota").textContent=`${n} / ${MAX_OUT} sorties proposées · tu peux en rejoindre autant que tu veux`;$("o-save").disabled=n>=MAX_OUT}
-function listenOutings(){onSnapshot(query(collection(fb.db,"outings"),where("at",">=",Timestamp.fromMillis(Date.now()-3*3600000))),s=>{outings=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ts(a.at)-ts(b.at));renderOutings()},e=>{console.error(e);$("outs").innerHTML=`<div class="empty">Impossible de charger les sorties.</div>`})}
-function relDay(d){const t=new Date(),x=new Date(d);const k=Math.round((new Date(x.toDateString())-new Date(t.toDateString()))/86400000);const hm=x.toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});return k===0?`Aujourd'hui ${hm}`:k===1?`Demain ${hm}`:x.toLocaleString("fr-CH",{weekday:"long",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
-function renderOutings(){
-  const me=session.me?.uid;renderQuota();
-  $("outs").innerHTML=outings.length?outings.map(o=>{
-    const [icon,label]=ACTS[o.activity]||ACTS.autre;const at=ts(o.at);const ps=Object.entries(o.players||{});const inIt=me&&o.players?.[me];const full=ps.length>=o.slots;
-    const started=at<Date.now();
-    return `<article class="out ${full?"full":""}"><div class="out-top"><span class="ico">${icon}</span><div class="grow"><b>${esc(label)}${o.detail?` · ${esc(o.detail)}`:""}</b><small>Proposée par ${esc(o.byPseudo)}</small></div><div class="out-time"><b>${esc(relDay(at))}</b><br><small class="muted">${started?"en cours":"dans "+dur(at-Date.now())}</small></div></div>
-      ${o.note?`<p class="out-note">${esc(o.note)}</p>`:""}
-      <div class="players">${ps.map(([,p])=>`<span class="player"><img src="${head(p,24)}" alt="">${esc(p)}</span>`).join("")}${Array.from({length:Math.max(0,o.slots-ps.length)},()=>`<span class="player slot">place libre</span>`).join("")}</div>
-      <div class="out-acts">${session.user?(inIt?(o.by!==me?`<button class="btn small" data-leave="${o.id}">Je ne viens plus</button>`:""):full?`<span class="pill refused">Complet</span>`:`<button class="btn small go" data-join="${o.id}">✋ Je viens</button>`):`<button class="btn small go" data-login>Se connecter pour venir</button>`}
-      <button class="btn small ghost" data-share="${o.id}">Copier pour Discord</button><button class="btn small ghost" data-ics="${o.id}">📆 Agenda</button>
-      ${me&&(o.by===me||session.isOfficer)?`<button class="btn small ghost" data-del="${o.id}">Supprimer</button>`:""}</div></article>`}).join(""):`<div class="empty">Aucune sortie prévue. Lance la première !</div>`;
-}
-$("outs").onclick=async e=>{
-  const b=e.target.closest("button");if(!b)return;const o=outings.find(x=>x.id===(b.dataset.join||b.dataset.leave||b.dataset.share||b.dataset.ics||b.dataset.del));if(!o)return;
-  const me=session.me?.uid;const [,label]=ACTS[o.activity]||ACTS.autre;const at=ts(o.at);
-  try{
-    if(b.dataset.join){b.disabled=true;await updateDoc(doc(fb.db,"outings",o.id),{["players."+me]:session.user.pseudo});toast("Inscrit !")}
-    if(b.dataset.leave){b.disabled=true;await updateDoc(doc(fb.db,"outings",o.id),{["players."+me]:deleteField()});toast("Désinscrit")}
-    if(b.dataset.del){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sûr ?";return}await deleteDoc(doc(fb.db,"outings",o.id));toast("Sortie supprimée")}
-    if(b.dataset.share)copy(`📢 **Sortie ${label}${o.detail?" "+o.detail:""}** · ${relDay(at)}\n${Object.keys(o.players||{}).length}/${o.slots} places · inscris-toi : ${SITE}membres.html#sorties`);
-    if(b.dataset.ics){const f=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//404RNG//FR\r\nBEGIN:VEVENT\r\nUID:${o.id}@404rng\r\nDTSTAMP:${f(new Date())}\r\nDTSTART:${f(at)}\r\nDTEND:${f(new Date(+at+3600000))}\r\nSUMMARY:404 RNG · ${label}${o.detail?" "+o.detail:""}\r\nDESCRIPTION:${(o.note||"").replace(/[,;\\]/g," ")}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download=`sortie-${o.activity}.ics`;a.click()}
-  }catch(x){console.error(x);toast("Action refusée",true);b.disabled=false}
-};
-function defaultTime(){const d=new Date(Date.now()+3600000);d.setMinutes(0,0,0);const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:00`}
-$("o-at").value=defaultTime();
-$("out-form").addEventListener("submit",async e=>{
-  e.preventDefault();const err=$("o-err");err.textContent="";
-  const at=new Date($("o-at").value);if(isNaN(at)||at<Date.now()+60000)return err.textContent="Choisis une date dans le futur.";
-  if(at>Date.now()+29*86400000)return err.textContent="Maximum 4 semaines à l'avance.";
-  const me=session.me.uid,busy=new Set(myUpcoming().map(o=>o.id));
-  const slot=[1,2,3,4,5].map(n=>`${me}_${n}`).find(id=>!busy.has(id));
-  if(!slot)return err.textContent=`Tu as déjà ${MAX_OUT} sorties prévues. Attends qu'une soit passée ou supprimes-en une.`;
-  $("o-save").disabled=true;
-  try{const id=slot;
-    await setDoc(doc(fb.db,"outings",id),{by:session.me.uid,byPseudo:session.user.pseudo,activity:$("o-act").value,detail:$("o-detail").value.trim(),note:$("o-note").value.trim(),at:Timestamp.fromDate(at),slots:+$("o-slots").value,players:{[session.me.uid]:session.user.pseudo},created:serverTimestamp()});
-    toast("Sortie publiée !");$("o-detail").value="";$("o-note").value=""}
-  catch(x){console.error(x);err.textContent="Publication refusée."}
-  finally{$("o-save").disabled=false}
-});
-
-/* ================= INVITER ================= */
-let users=[],myInvites=[],grades={...DEFAULT_GRADES},cardKey="",unsubInv=null;
-const STEPS={new:"Envoyée",seen:"Vue",interview:"Entretien",accepted:"Acceptée",refused:"Refusée",withdrawn:"Retirée"};
-onSnapshot(doc(fb.db,"settings","grades"),s=>{grades={...DEFAULT_GRADES,...(s.data()?.names||{})}},console.error);
-onSnapshot(query(collection(fb.db,"users"),limit(500)),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));if(session.user)session.user={...session.user,...(users.find(u=>u.id===session.user.id)||{})};renderTop();renderInviter()},console.error);
-const myLink=()=>`${SITE}?ref=${encodeURIComponent(session.user.pseudo)}`;
-const gate=(what)=>!session.me?`<div class="card gate"><h3>Connecte-toi</h3><p>${what} Utilise le même compte Google que sur la page Défis.</p><div><button class="btn go" type="button" data-login>Se connecter avec Google</button></div></div>`:!session.user?`<div class="card gate"><h3>Crée d'abord ton profil</h3><p>Choisis ton pseudo Minecraft sur la page Défis, puis reviens ici.</p><div><a class="btn go" href="defis.html#pass">Aller sur les Défis</a></div></div>`:"";
-function renderGates(){
-  $("out-gate").innerHTML=gate("Pour proposer une sortie.");$("out-form").hidden=!session.user;
-  $("iv-gate").innerHTML=gate("Pour obtenir ton lien d'invitation.");$("iv-in").hidden=!session.user;
-}
-function renderTop(){const rec=users.filter(u=>u.recruits>0).sort((a,b)=>b.recruits-a.recruits).slice(0,10);$("iv-top").innerHTML=rec.length?rec.map((u,i)=>`<li><span class="rank">${i+1}</span><img src="${head(u.uuid||u.pseudo,30)}" alt=""><span class="grow">${nameHtml(u)}</span><b>${u.recruits} 🎟️</b></li>`).join(""):`<li class="muted">Personne n'a encore recruté. La première place est à prendre !</li>`}
-function renderInviter(){
-  if(!session.user)return;const u=session.user;
-  $("iv-link").value=myLink();
-  $("iv-msg").textContent=`Hey ! Je joue dans la guilde **404 RNG not found** sur Hypixel SkyBlock 🌳\nDéfis du jour, sorties de groupe et entraide. Viens avec nous :\n${myLink()}`;
-  $("iv-share").hidden=!navigator.share;
-  $("iv-sent").textContent=myInvites.length;$("iv-wait").textContent=myInvites.filter(a=>["new","seen","interview"].includes(a.status)).length;$("iv-ok").textContent=u.recruits||0;
-  $("iv-list").innerHTML=myInvites.length?myInvites.map(a=>`<li><img src="${head(a.uuid||a.pseudo,30)}" alt=""><span class="grow"><b>${esc(a.pseudo)}</b> <small class="muted">${esc(ago(a.created))}</small></span><span class="pill ${esc(a.status)}">${esc(STEPS[a.status]||a.status)}</span></li>`).join(""):`<li class="muted">Personne n'a encore postulé avec ton lien.</li>`;
-  drawCard();
-}
-$("iv-copymsg").onclick=()=>copy($("iv-msg").textContent);
-$("iv-share").onclick=()=>navigator.share({title:"404 RNG not found",text:"Rejoins ma guilde SkyBlock !",url:myLink()}).catch(()=>{});
-const loadImg=(src,cors)=>new Promise(res=>{const i=new Image();if(cors)i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
-async function drawCard(){
-  const u=session.user;const key=u.pseudo+"|"+(u.ok||0)+"|"+(u.title||"");if(key===cardKey)return;cardKey=key;
-  const c=$("iv-canvas"),x=c.getContext("2d");
-  try{await document.fonts.load('700 60px "Pixelify Sans"')}catch(e){}
-  const [isl,hd]=await Promise.all([loadImg("guilde.jpg"),loadImg(`https://mc-heads.net/avatar/${encodeURIComponent(u.uuid||u.pseudo)}/160`,true)]);
-  const g=x.createLinearGradient(0,0,0,630);g.addColorStop(0,"#2f7fe6");g.addColorStop(1,"#9fd2ff");x.fillStyle=g;x.fillRect(0,0,1200,630);
-  if(isl){x.save();x.beginPath();x.arc(900,315,300,0,Math.PI*2);x.clip();x.drawImage(isl,600,15,600,600);x.restore();const f=x.createRadialGradient(900,315,200,900,315,305);f.addColorStop(0,"rgba(90,166,245,0)");f.addColorStop(1,"rgba(90,166,245,1)");x.fillStyle=f;x.beginPath();x.arc(900,315,306,0,Math.PI*2);x.fill()}
-  const txt=(s,X,Y,size,col)=>{x.font=`700 ${size}px "Pixelify Sans",monospace`;x.fillStyle="#1b3f7a";x.fillText(s,X+5,Y+5);x.fillStyle=col;x.fillText(s,X,Y)};
-  x.fillStyle="rgba(16,0,16,.85)";x.fillRect(60,60,520,150);x.strokeStyle="#2c0a5c";x.lineWidth=6;x.strokeRect(63,63,514,144);
-  if(hd){x.imageSmoothingEnabled=false;x.drawImage(hd,80,75,120,120);x.imageSmoothingEnabled=true}
-  x.font='700 46px "Pixelify Sans",monospace';x.fillStyle="#ffd23f";x.fillText(u.pseudo,220,130,340);
-  x.font='500 26px "JetBrains Mono",monospace';x.fillStyle="#c9c9dc";x.fillText("t'invite dans sa guilde",220,172,340);
-  txt("404 RNG",60,330,110,"#ffd23f");txt("not found",60,420,72,"#ffffff");
-  x.font='700 30px "Pixelify Sans",monospace';x.fillStyle="#10204a";x.fillText(`${u.title||grades[palier(u.ok)]||"Membre"} · ${fmt(u.ok)} défis réussis`,64,485,520);
-  x.fillStyle="#3d8a2f";x.fillRect(60,520,460,70);x.fillStyle="rgba(0,0,0,.3)";x.fillRect(60,582,460,8);
-  x.font='700 34px "Pixelify Sans",monospace';x.fillStyle="#fff";x.fillText("Postule avec mon lien !",84,566,420);
-}
-$("iv-dl").onclick=()=>{try{$("iv-canvas").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`invitation-404rng-${session.user.pseudo}.png`;a.click()},"image/png")}catch(e){toast("Téléchargement impossible sur cet appareil",true)}};
-
-onSession(s=>{
-  if(unsubInv){unsubInv();unsubInv=null}myInvites=[];cardKey="";
-  if(s.me)unsubInv=onSnapshot(query(collection(fb.db,"applications"),where("refUid","==",s.me.uid)),q=>{myInvites=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(ts(b.created)||0)-(ts(a.created)||0));renderInviter()},console.error);
-  renderGates();renderInviter();renderOutings();
-});
-
-route();tickClock();loadJacob();renderEvents();
-setInterval(loadJacob,30*60000);
-setInterval(()=>{tickClock();renderEvents()},1000);
-setInterval(()=>{if(!$("p-sorties").hidden)renderOutings()},30000);
-</script>
+<footer class="wrap"><span>404 RNG not found · guilde Hypixel SkyBlock francophone</span><span>Données : API publique Hypixel, Coflnet, jacobs.strassburger.dev, NotEnoughUpdates. Site non affilié à Hypixel.</span></footer>
+<script type="module" src="outils.js"></script>
 </body>
 </html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Règles · 404 RNG not found</title>
+<meta name="description" content="Les règles de la guilde 404 RNG not found (Hypixel SkyBlock FR).">
+<meta name="theme-color" content="#12131f">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="commun.css">
+<style>
+.book{max-width:820px;margin:0 auto;background:#e8dcb5 url(tex/noise.png) 0 0/64px;color:#2a1d0c;border:4px solid #000;box-shadow:inset 4px 4px 0 #f6ecd0,inset -4px -4px 0 #b8a676,0 8px 0 rgba(0,0,0,.4);padding:clamp(20px,4vw,44px)}
+.book h1{color:#3a2408;text-shadow:none;font-size:clamp(32px,5vw,46px);margin-bottom:6px}
+.book h2{color:#5c3a10;text-shadow:none;font-size:24px;margin:26px 0 8px;border-bottom:3px dashed #b8a676;padding-bottom:4px}
+.book p,.book li{font-size:17px;line-height:1.6}
+.book ul{padding-left:22px;margin:8px 0}
+.book li::marker{color:#8a5a20}
+.book .upd{font:500 13px var(--f-mono);color:#6b5530}
+.book a{color:#7a3a00}
+.edit{max-width:820px;margin:16px auto 0;display:flex;justify-content:flex-end}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <article class="book" id="book"><h1>📜 Règles de la guilde</h1><p class="upd">Chargement…</p></article>
+  <div class="edit" id="edit" hidden><a class="btn small ghost" href="staff.html#reglages">✏️ Modifier les règles (Staff › Réglages)</a></div>
+</main>
+<footer class="wrap"><span>404 RNG not found · guilde Hypixel SkyBlock francophone</span><span><a href="rejoindre.html">Postuler</a></span></footer>
+<script type="module">
+import { fb, $, esc, onSession, mountSite, doc, onSnapshot, ts } from "./commun.js";
+import { DEFAULT_RULES, rulesHtml } from "./regles.js";
+mountSite("regles.html");
+onSnapshot(doc(fb.db,"settings","rules"),s=>{const d=s.data()||{};const t=ts(d.updated);
+  $("book").innerHTML=`<h1>📜 Règles de la guilde</h1>${t?`<p class="upd">Mises à jour le ${t.toLocaleDateString("fr-CH",{day:"numeric",month:"long",year:"numeric"})}</p>`:""}${rulesHtml(d.text||DEFAULT_RULES)}`},console.error);
+onSession(s=>$("edit").hidden=!s.isOfficer);
+</script>
+</body>
+</html>
