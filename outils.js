@@ -26,7 +26,7 @@ function ahFees(p) { const list = p < 10e6 ? .01 : p < 100e6 ? .02 : .025, claim
 
 /* ---------- Liste officielle des objets (vrais noms), gardée 7 jours ---------- */
 let ITEMS = null, itemsP = null;
-const TIER_COL = { COMMON: "#ffffff", UNCOMMON: "#55ff55", RARE: "#5599ff", EPIC: "#c95cff", LEGENDARY: "#ffaa00", MYTHIC: "#ff55ff", DIVINE: "#55ffff", SPECIAL: "#ff5555", VERY_SPECIAL: "#ff5555" };
+const TIER_COL = { COMMON: "#132341", UNCOMMON: "#1f9a2e", RARE: "#2f6fd6", EPIC: "#8b34c4", LEGENDARY: "#d07a00", MYTHIC: "#c0189a", DIVINE: "#0f9fb3", SPECIAL: "#d23b3b", VERY_SPECIAL: "#d23b3b" };
 function loadItems() {
   if (itemsP) return itemsP;
   itemsP = (async () => {
@@ -38,7 +38,7 @@ function loadItems() {
   return itemsP;
 }
 const itemName = id => ITEMS?.get(id)?.n || pretty(id);
-const itemCol = id => TIER_COL[ITEMS?.get(id)?.t] || "#ffffff";
+const itemCol = id => TIER_COL[ITEMS?.get(id)?.t] || "#132341";
 
 /* ---------- Bazar partagé (Bazar, flips, craft, courses, alertes, calculettes) ---------- */
 let BZ = new Map(), bzAt = 0, bzP = null;
@@ -90,24 +90,24 @@ setInterval(tickRem, 20000);
 function makeChart(canvas, tip, { lines, band, vol, fmtX, fmtY = coins }) {
   let S = null, geo = null;
   function setup() { const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, w = Math.max(300, r.width), h = 300; canvas.width = w * dpr; canvas.height = h * dpr; const x = canvas.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); return { x, w, h } }
-  function msg(t) { S = null; tip.hidden = true; const { x, w, h } = setup(); x.fillStyle = "#000"; x.fillRect(0, 0, w, h); x.fillStyle = "#aaa"; x.font = '600 16px "JetBrains Mono",monospace'; x.textAlign = "center"; x.fillText(t, w / 2, h / 2); x.textAlign = "left" }
+  function msg(t) { S = null; tip.hidden = true; const { x, w, h } = setup(); x.fillStyle = "#0f1b33"; x.fillRect(0, 0, w, h); x.fillStyle = "#9fb0d0"; x.font = '600 16px "Barlow",sans-serif'; x.textAlign = "center"; x.fillText(t, w / 2, h / 2); x.textAlign = "left" }
   function draw(hover) {
     if (!S) return; const { x, w, h } = setup();
     const L = 64, R = 12, T = 14, B = 28, pw = w - L - R, ph = h - T - B, vh = vol ? 50 : 0;
     const keys = [...lines.map(l => l.k), ...(band || [])]; const vals = S.flatMap(p => keys.map(k => p[k])).filter(v => v > 0);
     let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * .08 || hi * .02 || 1; lo = Math.max(0, lo - pad); hi += pad;
     const t0 = S[0].t, t1 = S[S.length - 1].t; const X = t => L + (t - t0) / (t1 - t0 || 1) * pw, Y = v => T + (1 - (v - lo) / (hi - lo)) * (ph - vh); geo = { X, t0, t1, L, pw };
-    x.fillStyle = "#000"; x.fillRect(0, 0, w, h); x.strokeStyle = "#1e1e24"; x.lineWidth = 1; x.fillStyle = "#888"; x.font = '500 11px "JetBrains Mono",monospace';
+    x.fillStyle = "#0f1b33"; x.fillRect(0, 0, w, h); x.strokeStyle = "#22314f"; x.lineWidth = 1; x.fillStyle = "#9fb0d0"; x.font = '500 12px "Barlow",sans-serif';
     for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, y = Y(v); x.beginPath(); x.moveTo(L, y); x.lineTo(w - R, y); x.stroke(); x.fillText(fmtY(v), 4, y + 4) }
     for (let i = 0; i <= 6; i++) { const t = t0 + (t1 - t0) * i / 6; x.fillText(fmtX(t), Math.min(X(t) - 16, w - 70), h - 8) }
-    if (vol) { const vmax = Math.max(...S.map(p => p[vol] || 0)) || 1, bw = Math.max(1, pw / S.length - 1); x.fillStyle = "#2f3347"; S.forEach(p => { const v = (p[vol] || 0) / vmax * (vh - 6); x.fillRect(X(p.t) - bw / 2, T + ph - v, bw, v) }) }
-    if (band) { x.fillStyle = "rgba(255,210,63,.13)"; x.beginPath(); S.forEach((p, i) => { const xx = X(p.t), yy = Y(p[band[1]]); i ? x.lineTo(xx, yy) : x.moveTo(xx, yy) });[...S].reverse().forEach(p => x.lineTo(X(p.t), Y(p[band[0]]))); x.closePath(); x.fill() }
+    if (vol) { const vmax = Math.max(...S.map(p => p[vol] || 0)) || 1, bw = Math.max(1, pw / S.length - 1); x.fillStyle = "#33456b"; S.forEach(p => { const v = (p[vol] || 0) / vmax * (vh - 6); x.fillRect(X(p.t) - bw / 2, T + ph - v, bw, v) }) }
+    if (band) { x.fillStyle = "rgba(255,194,26,.18)"; x.beginPath(); S.forEach((p, i) => { const xx = X(p.t), yy = Y(p[band[1]]); i ? x.lineTo(xx, yy) : x.moveTo(xx, yy) });[...S].reverse().forEach(p => x.lineTo(X(p.t), Y(p[band[0]]))); x.closePath(); x.fill() }
     lines.forEach(l => { x.strokeStyle = l.color; x.lineWidth = 2.5; x.beginPath(); let first = true, py = 0; S.forEach(p => { if (!(p[l.k] > 0)) return; const xx = Math.round(X(p.t)), yy = Math.round(Y(p[l.k])); if (first) { x.moveTo(xx, yy); first = false } else { x.lineTo(xx, py); x.lineTo(xx, yy) } py = yy }); x.stroke() });
     if (hover != null) { const p = S[hover], xx = X(p.t); x.strokeStyle = "rgba(255,255,255,.5)"; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(xx, T); x.lineTo(xx, T + ph); x.stroke(); x.setLineDash([]); lines.forEach(l => { if (p[l.k] > 0) { x.fillStyle = l.color; x.fillRect(xx - 4, Y(p[l.k]) - 4, 8, 8); x.strokeStyle = "#000"; x.strokeRect(xx - 4, Y(p[l.k]) - 4, 8, 8) } }) }
   }
   canvas.addEventListener("pointermove", e => {
     if (!S || !geo) return; const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, t = geo.t0 + (mx - geo.L) / geo.pw * (geo.t1 - geo.t0); let best = 0, bd = Infinity; S.forEach((p, i) => { const d = Math.abs(p.t - t); if (d < bd) { bd = d; best = i } }); draw(best); const p = S[best]; tip.hidden = false;
-    tip.innerHTML = `${new Date(p.t).toLocaleString("fr-CH", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${lines.map(l => `<br>${l.label} <b style="color:${l.color}">${p[l.k] > 0 ? fmtY(p[l.k]) : "–"}</b>`).join("")}${band ? `<br>Min ${fmtY(p[band[0]])} · Max ${fmtY(p[band[1]])}` : ""}${vol ? `<br>Volume ${fmt(p[vol] || 0)}` : ""}`;
+    tip.innerHTML = `${new Date(p.t).toLocaleString("fr-CH", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${lines.map(l => `<br><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${l.color};margin-right:6px"></span>${l.label} <b>${p[l.k] > 0 ? fmtY(p[l.k]) : "–"}</b>`).join("")}${band ? `<br>Min ${fmtY(p[band[0]])} · Max ${fmtY(p[band[1]])}` : ""}${vol ? `<br>Volume ${fmt(p[vol] || 0)}` : ""}`;
     tip.style.left = Math.min(Math.max(8, geo.X(p.t) + 12), r.width - tip.offsetWidth - 8) + "px";
   });
   canvas.addEventListener("pointerleave", () => { tip.hidden = true; draw() });
@@ -125,14 +125,50 @@ const CATS = [
   ["🔎", "Infos et calculs", [["joueur", "👤", "Fiche joueur", "Skin et liens vers son profil"], ["maire", "🏛️", "Maire", "Avantages et élection"], ["calculs", "🧮", "Calculettes", "Taxes, gemmes, dates SkyBlock"]]],
 ];
 const TOOLS = CATS.flatMap(c => c[2].map(t => t[0]));
-$("side").innerHTML = `<a href="#" class="home-l" data-t="home"><span class="i">🧰</span>Tous les outils</a>` + CATS.map(([i, l, ts]) => `<div class="cat">${i} ${l}</div>` + ts.map(([id, ic, name]) => `<a href="#${id}" data-t="${id}"><span class="i">${ic}</span>${name}</a>`).join("")).join("");
-$("hub").innerHTML = CATS.map(([i, l, ts]) => `<div class="hub-cat"><h2>${i} ${l}</h2><div class="hub-grid">${ts.map(([id, ic, name, desc]) => `<a class="tile" href="#${id}"><span class="ti">${ic}</span><span><b>${name}</b><small>${desc}</small></span></a>`).join("")}</div></div>`).join("");
+const CAT_CLS = ["play", "eco", "info"];
+const KEYWORDS = { sorties: "groupe dungeons kuudra slayer party carte", calendrier: "event jacob contest fire sale bingo spooky jerry dark auction", guides: "checklist tuto aide", inviter: "invitation lien recruter ami", bazar: "prix bz graphique bazaar", encheres: "ah bin hôtel ventes auction prix", flips: "argent coins profit npc fusion copper", craft: "recette forge profit ingrédients", courses: "liste total achat", alertes: "notification prix baisse", joueur: "profil skycrypt pseudo skin", maire: "mayor élection vote", calculs: "taxe gemmes date convertir" };
+$("side").innerHTML = `<a href="#" class="home-l" data-t="home"><span class="i">🧰</span>Tous les outils</a>` + CATS.map(([i, l, ts], k) => `<div class="cat ${CAT_CLS[k]}">${l}</div>` + ts.map(([id, ic, name]) => `<a href="#${id}" data-t="${id}"><span class="i">${ic}</span>${name}</a>`).join("")).join("");
+$("hub").innerHTML = CATS.map(([i, l, ts], k) => `<section class="inv-cat ${CAT_CLS[k]}"><h2><i aria-hidden="true"></i>${l}</h2><div class="inv-grid">${ts.map(([id, ic, name, desc]) => `<a class="it" href="#${id}" data-k="${esc((name + " " + desc + " " + (KEYWORDS[id] || "")).toLowerCase())}"><span class="slot-i" aria-hidden="true">${ic}</span><span><b>${name}</b><small>${desc}</small></span></a>`).join("")}</div></section>`).join("") + `<p class="inv-empty" id="inv-empty" hidden>Aucun outil ne correspond. Essaie « prix », « sortie » ou « Jacob ».</p>`;
+$("find").addEventListener("input", () => {
+  const q = $("find").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  let any = false;
+  document.querySelectorAll("#hub .it").forEach(a => { const ok = !q || a.dataset.k.normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q); a.hidden = !ok; any ||= ok });
+  document.querySelectorAll("#hub .inv-cat").forEach(c => c.hidden = ![...c.querySelectorAll(".it")].some(a => !a.hidden));
+  $("inv-empty").hidden = any;
+});
+$("find").addEventListener("keydown", e => { if (e.key === "Enter") { const a = document.querySelector("#hub .it:not([hidden])"); if (a) location.hash = a.getAttribute("href") } });
+
+/* ---------- Barre d'action : ce qui se passe en ce moment ---------- */
+let cookie = null;
+async function loadCookie() {
+  try { const j = await getJSON("https://sky.coflnet.com/api/bazaar/BOOSTER_COOKIE/snapshot"); const b = +(j.buyPrice ?? j.buy ?? 0); if (b > 0) cookie = { buy: b } } catch (e) { }
+  if (!cookie) try { await loadBZ(); const c = BZ.get("BOOSTER_COOKIE"); if (c) cookie = c } catch (e) { }
+  if (cookie && !gemCoin) gemCoin = cookie.buy / 325; renderHome();
+}
+function hot(id, title, sub) { const el = $(id); el.querySelector("b").innerHTML = title; el.querySelector("small").innerHTML = sub }
+function renderHome() {
+  if ($("v-home").hidden) return; const now = Date.now();
+  const j = jacob.find(c => c.t + 20 * 60000 > now);
+  if (j) hot("hot-jacob", j.crops.map(c => `${CROP[c] || ""} ${esc(c)}`).join(" · "), j.t <= now ? `<span class="t">En cours</span>, encore ${dur(j.t + 20 * 60000 - now)}` : `dans <span class="t">${dur(j.t - now)}</span>`);
+  else { const h = nextHourly(15, 20 * 60000, now); hot("hot-jacob", "3 cultures au hasard", h.start <= now ? `<span class="t">En cours</span>` : `dans <span class="t">${dur(h.start - now)}</span>`) }
+  const evs = events(now).filter(e => !/Jacob|Dark Auction|Cult/.test(e.name) && !e.noTime), ev = evs.find(e => e.start > now) || evs[0];
+  if (ev) { const live = ev.start <= now && ev.end > now; hot("hot-event", `${ev.icon} ${esc(ev.name)}`, live ? `<span class="t">En cours</span>, encore ${dur(ev.end - now)}` : `dans <span class="t">${dur(ev.start - now)}</span>`) }
+  const me = session.me?.uid, up = outings.filter(o => ts(o.at) > now - 3600000);
+  const mine = me && up.find(o => o.players?.[me]), open = up.find(o => Object.keys(o.players || {}).length < o.slots);
+  const o = mine || open;
+  if (!outLoaded) hot("hot-out", "…", "");
+  else if (o) { const [ic, l] = ACTS[o.activity] || ACTS.autre, n = Object.keys(o.players || {}).length; hot("hot-out", `${ic} ${esc(l)}${o.detail ? " " + esc(o.detail) : ""}`, `${mine ? "Tu y vas · " : ""}${esc(relDay(ts(o.at)))} · ${n}/${o.slots} places`) }
+  else hot("hot-out", "Aucune sortie prévue", "Propose la première");
+  if (cookie) hot("hot-cookie", `${coins(cookie.buy)} coins`, `1 gemme ≈ <span class="t">${coins(cookie.buy / 325)}</span> coins`);
+}
 document.querySelectorAll(".tool:not(#v-home)").forEach(s => s.insertAdjacentHTML("afterbegin", `<a class="btn small ghost back" href="#">← Tous les outils</a>`));
 const loaded = new Set();
 const LOADERS = { calendrier: initCalendar, sorties: listenOutings, bazar: initBazaar, encheres: initAH, flips: () => loadFlips(), craft: initCraft, courses: initShop, alertes: initAlerts, joueur: initPlayer, maire: loadElection, calculs: initCalc, guides: listenGuides };
 function route() {
   const h = location.hash.slice(1), t = TOOLS.includes(h) ? h : "home";
   document.querySelectorAll(".tool").forEach(s => s.hidden = s.id !== "v-" + t);
+  document.querySelector(".tools").classList.toggle("at-home", t === "home");
+  if (t === "home") { if (!loaded.has("home")) { loaded.add("home"); listenOutings(); loadCookie(); if (!mayor) loadElection() } renderHome() }
   document.querySelectorAll("#side a").forEach(a => a.setAttribute("aria-current", a.dataset.t === t ? "page" : "false"));
   document.title = (t === "home" ? "Outils" : CATS.flatMap(c => c[2]).find(x => x[0] === t)[2]) + " · 404 RNG not found";
   if (!loaded.has(t) && LOADERS[t]) { loaded.add(t); LOADERS[t]() }
@@ -281,7 +317,7 @@ function renderBazaar() {
 $("bz-q").addEventListener("input", renderBazaar); $("bz-cat").onchange = renderBazaar;
 $("bz-body").onclick = e => { const b = e.target.closest("[data-fav]"); if (b) { const id = b.dataset.fav; bzFavs.has(id) ? bzFavs.delete(id) : bzFavs.add(id); store("rng.bzfav", [...bzFavs]); renderBazaar(); return } const tr = e.target.closest("[data-item]"); if (tr) openBzChart(tr.dataset.item) };
 let bzSel = null, bzRange = "day";
-const bzChart = makeChart($("bz-canvas"), $("bz-tip"), { lines: [{ k: "buy", color: "#ffd23f", label: "Achat" }, { k: "sell", color: "#55ff55", label: "Vente" }], vol: "vol", fmtX: t => bzRange === "day" ? xDay(t) : xWeek(t) });
+const bzChart = makeChart($("bz-canvas"), $("bz-tip"), { lines: [{ k: "buy", color: "#ffc21a", label: "Achat" }, { k: "sell", color: "#3ddc6a", label: "Vente" }], vol: "vol", fmtX: t => bzRange === "day" ? xDay(t) : xWeek(t) });
 async function openBzChart(id) {
   bzSel = id; renderBazaar(); $("bz-chart").hidden = false; $("bz-ch-name").textContent = itemName(id); $("bz-ch-name").style.color = itemCol(id); $("bz-kpis").innerHTML = "";
   const key = id + "|" + bzRange; bzChart.msg("Chargement de l'historique…"); $("bz-chart").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -302,7 +338,7 @@ $("bz-alert").onclick = () => { if (bzSel) newAlertFor(bzSel, "bz-buy", BZ.get(b
    HÔTEL DES VENTES
    ===================================================================== */
 let ahSel = null, ahRange = "week", ahFavs = store("rng.ahfav") || ["HYPERION", "TERMINATOR", "JUJU_SHORTBOW", "GOLDEN_DRAGON", "SHADOW_ASSASSIN_CHESTPLATE"];
-const ahChart = makeChart($("ah-canvas"), $("ah-tip"), { lines: [{ k: "avg", color: "#ffd23f", label: "Prix moyen" }], band: ["min", "max"], vol: "vol", fmtX: t => ahRange === "week" ? xWeek(t) : xMonth(t) });
+const ahChart = makeChart($("ah-canvas"), $("ah-tip"), { lines: [{ k: "avg", color: "#ffc21a", label: "Prix moyen" }], band: ["min", "max"], vol: "vol", fmtX: t => ahRange === "week" ? xWeek(t) : xMonth(t) });
 async function initAH() { itemSearch($("ah-q"), $("ah-sug"), openAH); await loadItems(); renderAHFavs() }
 function renderAHFavs() { $("ah-favs").innerHTML = ahFavs.map(id => `<button type="button" class="chip-b" data-ahf="${esc(id)}" style="color:${itemCol(id)}">${esc(itemName(id))}</button>`).join("") }
 $("ah-favs").onclick = e => { const b = e.target.closest("[data-ahf]"); if (b) openAH(b.dataset.ahf) };
@@ -318,10 +354,10 @@ async function openAH(id) {
   const H = hist.status === "fulfilled" && Array.isArray(hist.value) ? hist.value.map(p => ({ t: isoT(p.time), avg: +p.avg || 0, min: +p.min || 0, max: +p.max || 0, vol: +p.volume || 0 })).filter(p => p.t && p.avg > 0).sort((a, b) => a.t - b.t) : [];
   const tot = H.reduce((a, p) => a + p.vol, 0), avg = tot ? H.reduce((a, p) => a + p.avg * p.vol, 0) / tot : 0, days = H.length ? Math.max(1, (H[H.length - 1].t - H[0].t) / 864e5) : 1;
   $("ah-kpis").innerHTML = `<div><span>Lowest BIN</span><b>${B[0] ? coins(B[0].startingBid) : "–"}</b></div><div><span>2e BIN</span><b>${B[1] ? coins(B[1].startingBid) : "–"}</b></div><div><span>Prix moyen ${ahRange === "week" ? "7 j" : "30 j"}</span><b>${avg ? coins(avg) : "–"}</b></div><div><span>Ventes / jour</span><b>${H.length ? fmt(Math.round(tot / days)) : "–"}</b></div>`;
-  if (B[0]) { const p = B[0].startingBid, f = ahFees(p); $("ah-fees").innerHTML = `Si tu vends au Lowest BIN (${coins(p)}) : frais de mise en vente ${f.listRate * 100} % (${coins(f.list)})${f.claim ? ` + taxe de retrait 1 % (${coins(f.claim)})` : ""} → <b style="color:#55ff55">tu touches ${coins(f.net)}</b>. Avec le maire Derpy, la taxe de retrait augmente.` }
+  if (B[0]) { const p = B[0].startingBid, f = ahFees(p); $("ah-fees").innerHTML = `Si tu vends au Lowest BIN (${coins(p)}) : frais de mise en vente ${f.listRate * 100} % (${coins(f.list)})${f.claim ? ` + taxe de retrait 1 % (${coins(f.claim)})` : ""} → <b>tu touches ${coins(f.net)}</b>. Avec le maire Derpy, la taxe de retrait augmente.` }
   const ends = s => { const ms = isoT(s) - Date.now(); return ms > 0 ? "finit dans " + dur(ms) : "terminée" };
-  $("ah-bins").innerHTML = B.length ? B.slice(0, 6).map(a => `<li><span class="grow"><b style="color:${TIER_COL[a.tier] || "#fff"}">${esc(a.itemName)}</b>${a.count > 1 ? ` ×${a.count}` : ""}<small>${esc(ends(a.end))}</small></span><b class="price">${coins(a.startingBid)}</b></li>`).join("") : `<li class="muted">Aucun BIN en vente.</li>`;
-  $("ah-sold").innerHTML = S.length ? S.map(a => `<li><span class="grow"><b style="color:${TIER_COL[a.tier] || "#fff"}">${esc(a.itemName)}</b><small>${esc(ago(new Date(isoT(a.end))))}${a.bin ? " · BIN" : " · enchère"}</small></span><b class="price">${coins(a.highestBidAmount || a.startingBid)}</b></li>`).join("") : `<li class="muted">Pas de vente récente.</li>`;
+  $("ah-bins").innerHTML = B.length ? B.slice(0, 6).map(a => `<li><span class="grow"><b style="color:${TIER_COL[a.tier] || "#132341"}">${esc(a.itemName)}</b>${a.count > 1 ? ` ×${a.count}` : ""}<small>${esc(ends(a.end))}</small></span><b class="price">${coins(a.startingBid)}</b></li>`).join("") : `<li class="muted">Aucun BIN en vente.</li>`;
+  $("ah-sold").innerHTML = S.length ? S.map(a => `<li><span class="grow"><b style="color:${TIER_COL[a.tier] || "#132341"}">${esc(a.itemName)}</b><small>${esc(ago(new Date(isoT(a.end))))}${a.bin ? " · BIN" : " · enchère"}</small></span><b class="price">${coins(a.highestBidAmount || a.startingBid)}</b></li>`).join("") : `<li class="muted">Pas de vente récente.</li>`;
   if (hist.status !== "fulfilled") ahChart.msg("Historique indisponible pour l'instant."); else ahChart.set(H);
 }
 $("ah-range").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; ahRange = b.dataset.r; document.querySelectorAll("#ah-range button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (ahSel) openAH(ahSel) };
@@ -488,7 +524,7 @@ async function showPlayer(name) {
   $("pl-out").innerHTML = `<div class="card"><div class="player-card"><img class="body" src="https://mc-heads.net/body/${mc.uuid}/240" alt="Skin de ${esc(mc.name)}"><div style="display:flex;flex-direction:column;gap:12px">
     <div><span class="kicker">${u ? "Membre de la guilde" : "Joueur"}</span><h2>${u ? nameHtml(u) : esc(mc.name)}</h2><small class="muted" style="font-family:var(--f-mono)">${esc(mc.uuid)}</small></div>
     ${u ? `<div class="kpis"><div><span>Grade Défis</span><b>${esc(u.title || grades[palier(u.ok)] || "Nouveau")}</b></div><div><span>Défis réussis</span><b>${fmt(u.ok)}</b></div><div><span>Meilleure série</span><b>${fmt(u.best || 0)} j</b></div><div><span>Duels gagnés</span><b>${fmt(u.duelsWon || 0)}</b></div></div>` : ""}
-    <div class="links-grid">${links.map(([l, h, d]) => `<a class="btn ghost" href="${h}" target="_blank" rel="noopener" style="flex-direction:column;align-items:flex-start;gap:4px"><span>${l} ↗</span><small style="font:500 12px var(--f-body);color:#bbb;text-shadow:none">${d}</small></a>`).join("")}</div>
+    <div class="links-grid">${links.map(([l, h, d]) => `<a class="btn ghost" href="${h}" target="_blank" rel="noopener"><span>${l} ↗</span><small>${d}</small></a>`).join("")}</div>
     ${outs.length ? `<p>🗓️ Inscrit à ${outs.length} sortie(s) : ${outs.map(o => `<a href="?s=${o.id}#sorties">${esc(ACTS[o.activity]?.[1] || "Sortie")} ${esc(realDate(ts(o.at)))}</a>`).join(", ")}</p>` : ""}
     <div class="cta"><button class="btn small ghost" type="button" data-copy="${SITE}membres.html?j=${n}#joueur">🔗 Copier le lien de cette fiche</button></div></div></div></div>`;
 }
@@ -531,8 +567,8 @@ function syncForm() { const a = $("o-act").value; $("o-cata-f").hidden = a !== "
 $("o-act").onchange = syncForm; syncForm();
 function readMe(pre, act) { const v = { p: session.user.pseudo }; const r = $(pre + "-role")?.value; if (r) v.role = r; const l = $(pre + "-mylvl")?.value; if (l !== "" && l != null) { v.lvl = Math.max(0, Math.min(600, Math.round(+l))); store("rng.mylvl", v.lvl) } const c = $(pre + "-mycata")?.value; if (act === "dungeons" && c !== "" && c != null) { v.cata = Math.max(0, Math.min(60, Math.round(+c))); store("rng.mycata", v.cata) } return v }
 function meetsReq(o, v) { const r = o.req || {}; if (r.lvl && !(v.lvl >= r.lvl)) return `Il faut le niveau ${r.lvl} (tu as ${v.lvl ?? "?"}).`; if (r.cata && !(v.cata >= r.cata)) return `Il faut Catacombs ${r.cata} (tu as ${v.cata ?? "?"}).`; return "" }
-let outLoaded = false;
-function listenOutings() { onSnapshot(query(collection(fb.db, "outings"), where("at", ">=", Timestamp.fromMillis(Date.now() - 3 * 3600000))), s => { outLoaded = true; outings = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ts(a.at) - ts(b.at)); renderOutings() }, e => { console.error(e); $("outs").innerHTML = `<div class="empty">Impossible de charger les sorties.</div>` }) }
+let outLoaded = false, outListening = false;
+function listenOutings() { if (outListening) return; outListening = true; onSnapshot(query(collection(fb.db, "outings"), where("at", ">=", Timestamp.fromMillis(Date.now() - 3 * 3600000))), s => { outLoaded = true; outings = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ts(a.at) - ts(b.at)); renderOutings(); renderHome() }, e => { console.error(e); $("outs").innerHTML = `<div class="empty">Impossible de charger les sorties.</div>` }) }
 const myUpcoming = () => outings.filter(o => o.by === session.me?.uid && ts(o.at) > Date.now());
 function relDay(d) { const t = new Date(), x = new Date(d); const k = Math.round((new Date(x.toDateString()) - new Date(t.toDateString())) / 864e5); const hm = x.toLocaleTimeString("fr-CH", { hour: "2-digit", minute: "2-digit" }); return k === 0 ? `Aujourd'hui ${hm}` : k === 1 ? `Demain ${hm}` : x.toLocaleString("fr-CH", { weekday: "long", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) }
 function renderOutings() {
@@ -719,9 +755,10 @@ onSession(s => {
   if (unsubInv) { unsubInv(); unsubInv = null } myInvites = []; cardKey = "";
   if (s.me) unsubInv = onSnapshot(query(collection(fb.db, "applications"), where("refUid", "==", s.me.uid)), q => { myInvites = q.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (ts(b.created) || 0) - (ts(a.created) || 0)); renderInviter() }, console.error);
   renderGates(); renderInviter(); renderOutings(); renderGuides();
+  $("hello-t").textContent = s.user ? `Salut ${s.user.pseudo} ! Que veux-tu faire ?` : "Salut ! Que veux-tu faire ?";
 });
 if (outFocus && !location.hash) location.hash = "sorties";
 route(); tickClock(); loadJacob();
-setInterval(() => { tickClock(); renderEvents() }, 1000);
+setInterval(() => { tickClock(); renderEvents(); renderHome() }, 1000);
 setInterval(() => { if (!$("v-sorties").hidden) renderOutings() }, 30000);
 setInterval(loadJacob, 30 * 60000);

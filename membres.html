@@ -24,18 +24,28 @@
     <div class="pane">
       <!-- ============ ACCUEIL DES OUTILS ============ -->
       <section id="v-home" class="tool">
-        <div class="home-head">
-          <div><span class="kicker">Outils de la guilde</span><h1>Que veux-tu faire ?</h1><p class="muted">Choisis un outil. Tout est gratuit et sans clé API.</p></div>
-          <div class="sbclock"><span>Heure SkyBlock</span><b class="sb-now">–</b></div>
+        <div class="hello">
+          <h1 id="hello-t">Salut ! Que veux-tu faire ?</h1>
+          <span class="sbchip">⏳ <b class="sb-now">–</b></span>
         </div>
-        <div id="hub"></div>
-        <div class="card settings" id="settings">
-          <h3>⚙️ Mes réglages</h3>
+        <label class="find"><span class="find-i" aria-hidden="true">🔎</span><input type="search" id="find" placeholder="Chercher un outil : prix, sortie, Jacob, craft…" autocomplete="off" aria-label="Chercher un outil"></label>
+
+        <div class="hotbar" aria-label="En ce moment">
+          <a class="hot" href="#calendrier" id="hot-jacob"><span class="hot-k">Prochain Jacob</span><b>…</b><small></small></a>
+          <a class="hot" href="#calendrier" id="hot-event"><span class="hot-k">Prochain event</span><b>…</b><small></small></a>
+          <a class="hot" href="#sorties" id="hot-out"><span class="hot-k">Sorties</span><b>…</b><small></small></a>
+          <a class="hot" href="#bazar" id="hot-cookie"><span class="hot-k">Booster Cookie</span><b>…</b><small></small></a>
+        </div>
+
+        <div class="inv" id="hub" role="navigation" aria-label="Tous les outils"></div>
+
+        <details class="prefs" id="settings">
+          <summary>⚙️ Mes réglages : taxe du Bazar, notifications</summary>
           <div class="grid2">
             <div class="field"><label for="set-tax">Taxe du Bazar sur les ventes</label><select id="set-tax"><option value="1.25">1,25 % (de base)</option><option value="1.125">1,125 % (Bazaar Flipper I)</option><option value="1">1 % (Bazaar Flipper II)</option></select><small>Utilisée dans le Bazar, les flips, le craft et les calculettes.</small></div>
-            <div class="field"><span class="lbl">Notifications sur cet appareil</span><button class="btn small" type="button" id="set-notif">🔔 Autoriser les notifications</button><small id="set-notif-txt">Pour les alertes de prix et les rappels. Elles marchent tant que le site est ouvert (onglet ou appli installée).</small></div>
+            <div class="field"><span class="lbl">Notifications sur cet appareil</span><button class="btn small" type="button" id="set-notif">🔔 Autoriser les notifications</button><small id="set-notif-txt"></small></div>
           </div>
-        </div>
+        </details>
       </section>
 
       <!-- ============ SORTIES ============ -->

@@ -15,41 +15,40 @@
 .hello{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
 .hello p{margin:4px 0 0;color:var(--muted)}
 .todo{display:flex;flex-direction:column;gap:14px}
-.item{background:var(--panel);border:2px solid var(--line);border-left-width:6px;display:flex;flex-direction:column}
-.item.proof{border-left-color:var(--uncommon)}.item.grade{border-left-color:var(--gold)}.item.app{border-left-color:var(--rare)}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:var(--r);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.item.proof{--c:var(--uncommon)}.item.grade{--c:#f0b020}.item.app{--c:var(--rare)}
 .item.busy{opacity:.55;pointer-events:none}
-.it-head{display:flex;gap:14px;align-items:center;padding:14px 16px}
-.it-head img{width:52px;height:52px;image-rendering:pixelated;flex:none}
+.it-head{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.it-head img{width:52px;height:52px;image-rendering:pixelated;flex:none;border-radius:8px}
 .it-head .grow{flex:1;min-width:0}
-.it-head .type{font:700 12px var(--f-mono);text-transform:uppercase;letter-spacing:.08em}
-.item.proof .type{color:var(--uncommon)}.item.grade .type{color:var(--gold)}.item.app .type{color:var(--rare)}
+.it-head .type{font:700 13px var(--f-body);color:var(--c)}
 .it-head b{font:700 21px/1.2 var(--f-display);display:block;overflow-wrap:anywhere}
-.it-head small{color:var(--muted);font:500 13px var(--f-mono)}
-.it-body{padding:0 16px 14px;display:flex;flex-direction:column;gap:10px}
+.it-head small{color:var(--muted);font:500 14px var(--f-body)}
+.it-body{padding:0 18px 16px;display:flex;flex-direction:column;gap:10px}
 .facts{display:flex;flex-wrap:wrap;gap:6px}
-.facts span{font:500 13px var(--f-mono);padding:4px 8px;background:#0d0e18;border:1px solid var(--line);color:#d4d4e6}
-.facts span b{color:var(--gold)}
-.quote{margin:0;padding:10px 12px;background:#0d0e18;border-left:3px solid var(--rare);color:#dcdcec;white-space:pre-wrap}
-.reply{margin:0;padding:10px 12px;background:#2a2208;border-left:3px solid var(--gold);white-space:pre-wrap}
-.reply b{display:block;font:700 12px var(--f-mono);color:var(--gold)}
-.it-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-top:2px solid var(--line);background:#171928}
+.facts span{font:600 14px var(--f-body);padding:5px 10px;background:var(--card-2);border:1px solid var(--line);border-radius:999px;color:var(--ink-2)}
+.facts span b{color:var(--ink)}
+.quote{margin:0;padding:12px 14px;background:#eef5ff;border-radius:12px;color:var(--ink);white-space:pre-wrap}
+.reply{margin:0;padding:12px 14px;background:var(--gold-soft);border-radius:12px;white-space:pre-wrap}
+.reply b{display:block;font:700 13px var(--f-body);color:#9a5b00}
+.it-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);background:var(--card-2)}
 .it-acts .sp{flex:1}
-.it-acts .step{font:700 12px var(--f-mono);color:var(--muted);text-transform:uppercase}
-.btn.huge{font-size:17px;padding:13px 18px}
-.confirm{padding:12px 16px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:10px;background:#141626}
+.it-acts .step{font:700 13px var(--f-body);color:var(--muted)}
+.btn.huge{font-size:17px;padding:13px 20px}
+.confirm{padding:14px 18px;border-top:1px dashed var(--line-2);display:flex;flex-direction:column;gap:10px;background:#fbfdff}
 .quick{display:flex;flex-wrap:wrap;gap:6px}
-.quick button{appearance:none;cursor:pointer;background:#0d0e18;border:1px solid var(--line);color:#c9c9dc;padding:6px 10px;font:500 13px var(--f-body)}
-.quick button:hover{border-color:var(--gold);color:var(--gold)}
-.allgood{text-align:center;padding:48px 16px;border:2px dashed var(--line);display:flex;flex-direction:column;gap:8px;align-items:center}
-.allgood b{font:700 28px var(--f-display);color:var(--uncommon)}
+.quick button{appearance:none;cursor:pointer;background:var(--card);border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2);padding:6px 12px;font:600 14px var(--f-body)}
+.quick button:hover{border-color:var(--sky);color:var(--sky)}
+.allgood{text-align:center;padding:52px 16px;border:2px dashed var(--line-2);border-radius:18px;background:rgba(255,255,255,.6);display:flex;flex-direction:column;gap:8px;align-items:center}
+.allgood b{font:700 28px var(--f-display);color:var(--grass-d)}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.links a{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--panel);border:2px solid var(--line);text-decoration:none;color:var(--fg)}
-.links a:hover{border-color:var(--gold)}
+.links a{display:flex;flex-direction:column;gap:4px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.links a:hover{border-color:var(--sky);box-shadow:var(--shadow-h)}
 .links a b{font:700 18px var(--f-display)}
 .links a span{color:var(--muted);font-size:14px}
-.arch td,.arch th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
-.arch{width:100%;border-collapse:collapse;background:var(--panel);border:2px solid var(--line)}
-.arch th{font:500 12px var(--f-mono);color:var(--muted);text-transform:uppercase}
+.arch td,.arch th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.arch{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.arch th{font:600 13px var(--f-body);color:var(--muted);background:var(--card-2)}
 @media (max-width:560px){.it-head .pill{display:none}.it-head img{width:40px;height:40px}.it-head b{font-size:18px}}
 </style>
 </head>
@@ -104,7 +103,7 @@
           <div class="sec-head"><h2>Règles de la guilde</h2><p>Affichées sur la page <a href="regles.html">Règles</a>, liées depuis l'accueil et la candidature. « ## Titre » pour une section, « - » pour une liste, **gras**.</p></div>
           <form class="card" id="ru-form">
             <div class="grid2"><div class="field"><label for="ru-text">Texte des règles</label><textarea id="ru-text" style="min-height:320px;font-family:var(--f-mono);font-size:14px" maxlength="8000"></textarea></div>
-            <div class="field"><span class="lbl">Aperçu</span><div id="ru-prev" style="background:#e8dcb5;color:#2a1d0c;border:3px solid #000;padding:12px 16px;max-height:320px;overflow:auto"></div></div></div>
+            <div class="field"><span class="lbl">Aperçu</span><div id="ru-prev" style="background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-height:320px;overflow:auto"></div></div></div>
             <div class="cta"><button class="btn go" type="submit">Enregistrer les règles</button><a class="btn small ghost" href="regles.html" target="_blank" rel="noopener">Voir la page</a></div>
           </form>
         </div>
