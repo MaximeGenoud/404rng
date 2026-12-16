@@ -155,3 +155,73 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px;display:flex;flex-
 .invite b{font:700 19px/1.2 var(--f-display);display:block}
 .invite .x{appearance:none;background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;margin-left:auto;padding:4px}
 @media (prefers-reduced-motion:reduce){.cloud,.float{animation:none!important}html{scroll-behavior:auto}.confetti{display:none}}
+
+/* =====================================================================
+   THÈME MINECRAFT : textures pixel, panneaux d'inventaire, barre d'action
+   ===================================================================== */
+:root{--xp:#80ff20;--mc-shadow:#3f3f3f;--slot:#8b8b8b}
+body{background:linear-gradient(rgba(12,12,16,.80),rgba(12,12,16,.88)),url(tex/deepslate.png) 0 0/64px;image-rendering:auto}
+h1,h2{text-shadow:3px 3px 0 #000;letter-spacing:.01em}
+.kicker{color:#ffff55;text-shadow:2px 2px 0 #3f3f15}
+
+/* Barre du site : planches de chêne noir + emplacements de la barre d'action */
+.site{background:url(tex/planks.png) 0 0/64px;image-rendering:pixelated;border-bottom:4px solid #000;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.site .logo b{text-shadow:2px 2px 0 #000}
+.site nav{gap:4px}
+.site nav a{margin:7px 0;padding:8px 12px;background:rgba(20,20,20,.72);border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.12),inset -2px -2px 0 rgba(0,0,0,.5);color:#d8d8d8;text-shadow:2px 2px 0 #000}
+.site nav a:hover{color:#fff;background:rgba(60,60,60,.8)}
+.site nav a[aria-current="page"]{color:#fff;border-color:#fff;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #a0a0a0;background:rgba(70,70,70,.85)}
+.chip{background:rgba(20,20,20,.72);border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.12)}
+@media (max-width:760px){
+  .site nav{background:url(tex/planks.png) 0 0/64px;border-top:4px solid #000;gap:3px;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+  .site nav a{margin:0;padding:5px 2px 4px;border:2px solid #000}
+  .site nav a[aria-current="page"]{border-color:#fff}
+}
+
+/* Boutons façon Minecraft : pierre, contour noir, survol bleuté */
+.btn{background:#6f6f6f url(tex/stone.png) 0 0/64px;image-rendering:pixelated;border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -3px 0 rgba(0,0,0,.45);text-shadow:2px 2px 0 var(--mc-shadow);color:#fff}
+.btn:hover{filter:none;background-color:#7f86c4;background-blend-mode:multiply;border-color:#fff;color:#ffffa0}
+.btn.go,.btn.discord,.btn.red,.btn.gold{background-image:url(tex/noise.png);background-size:64px}
+.btn.go{background-color:#3f8f2c}.btn.go:hover{background-color:#4ea838}
+.btn.discord{background-color:#5865f2}.btn.discord:hover{background-color:#6b77ff}
+.btn.red{background-color:#a33030}.btn.red:hover{background-color:#bf3a3a}
+.btn.gold{background-color:#d9a21b;color:#2a1a00;text-shadow:none}.btn.gold:hover{background-color:#f0b628;color:#2a1a00}
+.btn.ghost{background:rgba(0,0,0,.35);box-shadow:inset 2px 2px 0 rgba(255,255,255,.12),inset -2px -2px 0 rgba(0,0,0,.4);text-shadow:2px 2px 0 #000}
+.btn:active{transform:translateY(1px)}
+
+/* Panneaux façon inventaire sombre (relief clair en haut à gauche, sombre en bas à droite) */
+.card,.stat,.form,.empty,.faq details{background:#2c2c30 url(tex/noise.png) 0 0/64px;border:3px solid #000;box-shadow:inset 3px 3px 0 #4e4e56,inset -3px -3px 0 #17171a,0 4px 0 rgba(0,0,0,.35)}
+.empty{border-style:solid}
+.card h3{text-shadow:2px 2px 0 #000}
+
+/* Chiffres : couleur des niveaux d'XP */
+.stat b{color:var(--xp);text-shadow:2px 2px 0 #1f3f08;font-family:var(--f-display);font-size:32px}
+.stat span{color:#c6c6c6}
+
+/* Onglets : emplacements d'inventaire */
+.tabs button,.tabs a{background:#8b8b8b;color:#1e1e1e;border:3px solid #000;box-shadow:inset 3px 3px 0 #c6c6c6,inset -3px -3px 0 #555;text-shadow:none}
+.tabs button:hover,.tabs a:hover{background:#9d9d9d}
+.tabs [aria-pressed="true"],.tabs [aria-current="page"]{background:#c6c6c6;color:#000;border-color:#fff;box-shadow:0 0 0 3px #000,inset 3px 3px 0 #fff,inset -3px -3px 0 #8b8b8b}
+.tabs .muted{color:#3a3a3a}
+
+/* Champs : comme la barre de texte du jeu */
+input[type=text],input[type=url],input[type=number],input[type=datetime-local],select,textarea{background:#000;border:2px solid #a0a0a0;color:#fff}
+input:focus,select:focus,textarea:focus{border-color:#fff}
+.tag span{background:#000;border:2px solid #555}
+.tag input:checked + span{border-color:#fff;background:#1d2a12;color:var(--xp)}
+
+/* Pied de page : terre */
+footer,footer.wrap{max-width:none;margin:0;padding:18px max(16px,calc((100% - 1088px)/2)) 30px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url(tex/dirt.png) 0 0/64px;border-top:4px solid #000;color:#d8d8d8;image-rendering:pixelated}
+@media (max-width:760px){footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.toast{border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.25),0 4px 0 rgba(0,0,0,.4);text-shadow:2px 2px 0 #000}
+.pill{border-width:2px;background:rgba(0,0,0,.45)}
+.list li{border-bottom-color:#3d3d44}
+/* Panneaux propres à chaque page, même relief d'inventaire */
+body :is(.ev,.out,.item,.step,.band,.mine a,.links a,.mem,.player){background:#2c2c30 url(tex/noise.png) 0 0/64px;border:3px solid #000;box-shadow:inset 3px 3px 0 #4e4e56,inset -3px -3px 0 #17171a}
+body .ev.live{background:#1f3a16 url(tex/noise.png) 0 0/64px;box-shadow:inset 3px 3px 0 #3f7a2c,inset -3px -3px 0 #0e1e09}
+body .item.proof{border-left:8px solid #55ff55}body .item.grade{border-left:8px solid #ffd23f}body .item.app{border-left:8px solid #5599ff}
+body .player{padding:3px 8px 3px 3px;box-shadow:inset 2px 2px 0 #4e4e56,inset -2px -2px 0 #17171a}
+body .player.slot{background:rgba(0,0,0,.4);border-style:dashed;border-color:#555;box-shadow:none}
+body :is(.it-acts,.out-acts,.confirm){background:rgba(0,0,0,.35);border-top:3px solid #000}
+body .band{background:#1f3a16 url(tex/noise.png) 0 0/64px;box-shadow:inset 3px 3px 0 #3f7a2c,inset -3px -3px 0 #0e1e09}
+body :is(.it-head,.out-top) b{text-shadow:2px 2px 0 #000}
