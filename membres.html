@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Outils · 404 RNG not found</title>
+<meta name="description" content="Les outils de la guilde 404 RNG not found : calendrier des events SkyBlock, sorties de groupe, Bazar, maire et invitations.">
+<meta name="theme-color" content="#12131f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="commun.css">
+<style>
+.page-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.page-head p{margin:4px 0 0;color:var(--muted)}
+.sbclock{background:var(--tooltip);border:3px solid var(--tooltip-edge);padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:240px}
+.sbclock span{font:500 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.sbclock b{font:700 22px var(--f-display);color:var(--gold)}
+/* Calendrier */
+.events{display:flex;flex-direction:column;gap:10px}
+.ev{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;background:var(--panel);border:2px solid var(--line);padding:12px 14px}
+.ev.live{border-color:#3d8a2f;background:linear-gradient(90deg,#1b3315,var(--panel) 60%)}
+.ev .ico{font-size:30px;text-align:center}
+.ev b{font:700 19px/1.2 var(--f-display);display:block}
+.ev small{color:var(--muted);font-size:14px}
+.ev .when{text-align:right;font:700 18px var(--f-mono);color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev .when small{display:block;font:500 12px var(--f-mono);color:var(--muted)}
+.ev.live .when{color:var(--uncommon)}
+@media (max-width:560px){.ev{grid-template-columns:36px 1fr}.ev .when{grid-column:2;text-align:left}.ev .ico{font-size:24px}}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters label{display:flex;gap:6px;align-items:center;font:500 14px var(--f-body);color:var(--muted);cursor:pointer}
+/* Sorties */
+.outs{display:flex;flex-direction:column;gap:12px}
+.out{background:var(--panel);border:2px solid var(--line);display:flex;flex-direction:column}
+.out.full{opacity:.75}
+.out-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px}
+.out-top .ico{font-size:34px}
+.out-top .grow{flex:1;min-width:180px}
+.out-top b{font:700 22px/1.15 var(--f-display);display:block}
+.out-top small{color:var(--muted);font:500 13px var(--f-mono)}
+.out-time{text-align:right}
+.out-time b{font:700 19px var(--f-mono);color:var(--gold)}
+.players{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.player{display:flex;align-items:center;gap:6px;background:#0d0e18;border:1px solid var(--line);padding:4px 8px 4px 4px;font:600 14px var(--f-body)}
+.player img{width:24px;height:24px;image-rendering:pixelated}
+.slot{border-style:dashed;color:var(--muted);font-weight:500;padding:4px 10px}
+.out-note{margin:0;padding:0 16px 12px;color:#d0d0e2}
+.out-acts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:2px solid var(--line);background:#171928}
+/* Bazar */
+.bz-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bz-head input{max-width:360px}
+.bz{width:100%;border-collapse:collapse;background:var(--panel);border:2px solid var(--line)}
+.bz th,.bz td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bz th{font:500 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:#171928}
+.bz td:first-child,.bz th:first-child{text-align:left;white-space:normal}
+.bz td{font:500 15px var(--f-mono)}
+.bz td:first-child{font:600 15px var(--f-body)}
+.bz .star{appearance:none;background:none;border:0;cursor:pointer;font-size:18px;color:#555a78;padding:0 6px 0 0}
+.bz .star[aria-pressed="true"]{color:var(--gold)}
+.bz .up{color:var(--uncommon)}
+.tablebox{overflow-x:auto}
+@media (max-width:640px){.bz .hide-m{display:none}}
+/* Maire */
+.mayor{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.mayor .face{width:96px;height:96px;display:grid;place-items:center;font-size:56px;background:var(--tooltip);border:3px solid var(--tooltip-edge)}
+.perk{border-left:4px solid var(--legendary);padding:6px 0 6px 12px}
+.perk b{font:700 17px var(--f-display);color:var(--legendary);display:block}
+.perk p{margin:2px 0 0;color:#d0d0e2}
+.cands{display:flex;flex-direction:column;gap:8px}
+.cand{display:grid;grid-template-columns:140px 1fr 60px;gap:10px;align-items:center}
+.cand .bar{height:14px;background:#0d0e18;border:1px solid var(--line)}
+.cand .bar i{display:block;height:100%;background:var(--gold)}
+.cand span{font:600 15px var(--f-body)}
+.cand em{font:500 13px var(--f-mono);font-style:normal;color:var(--muted);text-align:right}
+@media (max-width:560px){.mayor{grid-template-columns:1fr}.cand{grid-template-columns:100px 1fr 50px}}
+/* Inviter */
+.preview{width:100%;aspect-ratio:1200/630;background:#0d0e18;border:2px solid var(--line);display:block}
+.mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rank{font:700 16px var(--f-mono);color:var(--gold);width:26px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div><span class="kicker">Outils de la guilde</span><h1>La boîte à outils</h1><p>Tout ce qui sert au quotidien, en un seul endroit.</p></div>
+    <div class="sbclock" aria-live="off"><span>Heure SkyBlock</span><b id="sb-now">–</b></div>
+  </div>
+  <div class="tabs" id="tabs">
+    <a href="#calendrier" data-t="calendrier">📅 Calendrier</a>
+    <a href="#sorties" data-t="sorties">🗓️ Sorties</a>
+    <a href="#bazar" data-t="bazar">💰 Bazar</a>
+    <a href="#maire" data-t="maire">🏛️ Maire</a>
+    <a href="#inviter" data-t="inviter">🎟️ Inviter un ami</a>
+  </div>
+
+  <!-- ============ CALENDRIER ============ -->
+  <section id="p-calendrier" hidden>
+    <div class="sec-head"><h2>Prochains events</h2><p>Calculés d'après le calendrier SkyBlock, à l'heure de ton appareil. Les events liés au maire actuel s'ajoutent tout seuls.</p></div>
+    <div class="filters"><label><input type="checkbox" id="ev-hourly"> Afficher aussi les events de chaque heure (Dark Auction, Jacob, Cult)</label></div>
+    <div class="events" id="events"></div>
+  </section>
+
+  <!-- ============ SORTIES ============ -->
+  <section id="p-sorties" hidden>
+    <div class="sec-head"><h2>Sorties de groupe</h2><p>Propose une sortie Dungeons, Kuudra, Slayers… à une heure précise. Les autres membres s'inscrivent en un clic.</p></div>
+    <div class="two">
+      <div class="outs" id="outs"><div class="empty">Chargement…</div></div>
+      <div class="card" id="out-new">
+        <h3>Proposer une sortie</h3>
+        <div id="out-gate"></div>
+        <form id="out-form" class="grid2" novalidate hidden>
+          <div class="field"><label for="o-act">Activité</label><select id="o-act"></select></div>
+          <div class="field"><label for="o-detail">Précision</label><input type="text" id="o-detail" maxlength="40" placeholder="Ex. F7, Tier 5, Voidgloom 4"></div>
+          <div class="field"><label for="o-at">Date et heure</label><input type="datetime-local" id="o-at"></div>
+          <div class="field"><label for="o-slots">Places (toi compris)</label><select id="o-slots"></select></div>
+          <div class="field" style="grid-column:1/-1"><label for="o-note">Note (facultatif)</label><input type="text" id="o-note" maxlength="200" placeholder="Ex. Prenez des potions, rdv en vocal Dungeons"></div>
+          <div class="cta" style="grid-column:1/-1"><button class="btn go" type="submit" id="o-save">Publier la sortie</button><p class="err" id="o-err"></p></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BAZAR ============ -->
+  <section id="p-bazar" hidden>
+    <div class="sec-head"><h2>Prix du Bazar</h2><p>En direct depuis Hypixel. Mets une ⭐ sur les objets que tu suis : ils restent en haut.</p></div>
+    <div class="bz-head">
+      <input type="text" id="bz-q" placeholder="Chercher un objet (ex. enchanted diamond)" aria-label="Chercher un objet">
+      <div class="tabs" style="margin:0" id="bz-mode">
+        <button type="button" data-m="fav" aria-pressed="true">⭐ Favoris + recherche</button>
+        <button type="button" data-m="flip" aria-pressed="false">📈 Meilleures marges</button>
+      </div>
+      <span class="muted" id="bz-upd" style="font:500 13px var(--f-mono)"></span>
+    </div>
+    <div class="tablebox"><table class="bz"><thead><tr><th>Objet</th><th>Achat immédiat</th><th>Vente immédiate</th><th>Marge</th><th class="hide-m">Volume semaine</th></tr></thead><tbody id="bz-body"><tr><td colspan="5" class="muted">Chargement…</td></tr></tbody></table></div>
+  </section>
+
+  <!-- ============ MAIRE ============ -->
+  <section id="p-maire" hidden>
+    <div class="sec-head"><h2>Maire actuel</h2><p>Ses avantages changent les events et les bonus de toute la saison.</p></div>
+    <div id="mayor"><div class="empty">Chargement…</div></div>
+  </section>
+
+  <!-- ============ INVITER ============ -->
+  <section id="p-inviter" hidden>
+    <div class="sec-head"><h2>Invite tes potes</h2><p>Ton lien affiche ta tête et tes stats à la personne invitée. Chaque recrue acceptée grâce à toi te fait monter dans le classement des recruteurs.</p></div>
+    <div id="iv-gate"></div>
+    <div id="iv-in" hidden>
+      <div class="two">
+        <div class="card">
+          <h3>🎟️ Ton lien d'invitation</h3>
+          <div class="copyrow"><input type="text" id="iv-link" readonly aria-label="Ton lien d'invitation"><button class="btn small gold" type="button" data-copy="iv-link">Copier</button></div>
+          <p>Message prêt à coller sur Discord :</p>
+          <pre class="msg" id="iv-msg"></pre>
+          <div class="cta"><button class="btn small" type="button" id="iv-copymsg">Copier le message</button><button class="btn small ghost" type="button" id="iv-share" hidden>Partager…</button></div>
+        </div>
+        <div class="card">
+          <h3>🖼️ Ta carte d'invitation</h3>
+          <canvas class="preview" id="iv-canvas" width="1200" height="630" aria-label="Aperçu de ta carte d'invitation"></canvas>
+          <div class="cta"><button class="btn small go" type="button" id="iv-dl">Télécharger l'image</button></div>
+        </div>
+      </div>
+      <div class="two" style="margin-top:18px">
+        <div class="card">
+          <h3>Tes invitations</h3>
+          <div class="mini-stats"><div class="stat"><b id="iv-sent">0</b><span>candidatures</span></div><div class="stat"><b id="iv-wait">0</b><span>en cours</span></div><div class="stat"><b id="iv-ok">0</b><span>recrues</span></div></div>
+          <ul class="list" id="iv-list"></ul>
+        </div>
+        <div class="card"><h3>🏅 Top recruteurs</h3><ul class="list" id="iv-top"></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>404 RNG not found · guilde Hypixel SkyBlock francophone</span><span>Données SkyBlock : API publique Hypixel. Site non affilié à Hypixel.</span></footer>
+
+<script type="module">
+import { fb, $, esc, head, fmt, ts, ago, toast, copy, session, onSession, mountSite, nameHtml, palier, DEFAULT_GRADES, SITE, doc, collection, query, where, limit, onSnapshot, setDoc, updateDoc, deleteDoc, deleteField, Timestamp, serverTimestamp } from "./commun.js";
+mountSite("membres.html");
+
+/* ================= ONGLETS ================= */
+const TABS=["calendrier","sorties","bazar","maire","inviter"];
+const loaded=new Set();
+function route(){
+  const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"calendrier";
+  TABS.forEach(x=>$("p-"+x).hidden=x!==t);
+  document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.t===t?"page":"false"));
+  if(!loaded.has(t)){loaded.add(t);({bazar:loadBazaar,maire:loadElection,sorties:listenOutings}[t]||(()=>{}))()}
+  if(t==="calendrier"&&!loaded.has("maire")){loaded.add("maire");loadElection()}
+}
+addEventListener("hashchange",route);
+
+/* ================= HEURE SKYBLOCK ================= */
+const EPOCH=1560275700000,YEAR=446400000,MONTH=37200000,DAY=1200000,SBH=50000;
+const MONTHS=["Early Spring","Spring","Late Spring","Early Summer","Summer","Late Summer","Early Autumn","Autumn","Late Autumn","Early Winter","Winter","Late Winter"];
+function sbTime(t=Date.now()){const e=t-EPOCH,y=Math.floor(e/YEAR),r=e-y*YEAR,m=Math.floor(r/MONTH),r2=r-m*MONTH,d=Math.floor(r2/DAY),r3=r2-d*DAY,h=Math.floor(r3/SBH),mi=Math.floor((r3%SBH)/(SBH/60));return {year:y+1,month:m,day:d+1,hour:h,min:mi}}
+const sbAt=(y,m,d)=>EPOCH+(y-1)*YEAR+m*MONTH+(d-1)*DAY;
+const ord=d=>d+(d%10===1&&d!==11?"st":d%10===2&&d!==12?"nd":d%10===3&&d!==13?"rd":"th");
+function tickClock(){const s=sbTime();$("sb-now").textContent=`${MONTHS[s.month]} ${ord(s.day)} · ${String(s.hour).padStart(2,"0")}:${String(Math.floor(s.min/10)*10).padStart(2,"0")} · An ${s.year}`}
+
+/* ================= CALENDRIER ================= */
+let mayor=null; // données d'élection
+const YEARLY=[
+  {icon:"🐰",name:"Hoppity's Hunt",desc:"Chasse aux œufs de Chocolate Factory",from:[0,1],to:[2,31]},
+  {icon:"🗳️",name:"Nouveau maire",desc:"Résultats de l'élection",from:[2,27],to:[2,27]},
+  {icon:"🦁",name:"Traveling Zoo",desc:"Achète un pet légendaire",from:[3,1],to:[3,3]},
+  {icon:"🎃",name:"Spooky Festival",desc:"Bonbons, Fear Mongerer et Spooky pets",from:[7,29],to:[7,31]},
+  {icon:"🦁",name:"Traveling Zoo",desc:"Achète un pet légendaire",from:[9,1],to:[9,3]},
+  {icon:"🎁",name:"Jerry's Workshop ouvert",desc:"L'île d'hiver est accessible",from:[11,1],to:[11,31]},
+  {icon:"❄️",name:"Season of Jerry",desc:"Défends le Workshop contre les Gifts",from:[11,24],to:[11,26]},
+  {icon:"🎆",name:"New Year Celebration",desc:"Gâteau du Nouvel An gratuit",from:[11,29],to:[11,31]},
+];
+function nextYearly(e,now){const y0=sbTime(now).year;for(let y=y0-1;y<=y0+1;y++){const s=sbAt(y,...e.from),end=sbAt(y,...e.to)+DAY;if(end>now)return {start:s,end}}return null}
+function nextMonthly(days,dur,now){const s0=sbTime(now);for(let k=0;k<14;k++){let m=s0.month+k,y=s0.year+Math.floor(m/12);m%=12;for(const d of days){const s=sbAt(y,m,d);if(s+dur>now)return {start:s,end:s+dur}}}return null}
+function nextHourly(minute,dur,now){const d=new Date(now);d.setMinutes(minute,0,0);let s=d.getTime();if(s+dur<=now)s+=3600000;return {start:s,end:s+dur}}
+function mayorPerks(){return [...(mayor?.mayor?.perks||[]),...(mayor?.mayor?.minister?.perk?[mayor.mayor.minister.perk]:[])].map(p=>p.name||"")}
+function events(now){
+  const L=YEARLY.map(e=>({...e,...nextYearly(e,now)}));
+  const perks=mayorPerks().join(" | ");
+  const termEnd=(()=>{const y=sbTime(now).year;let t=sbAt(y,2,27);if(t<now)t=sbAt(y+1,2,27);return t})();
+  if(/Fishing Festival/i.test(perks))L.push({icon:"🦈",name:"Fishing Festival",desc:"Requins pendant 3 jours (maire Marina)",...nextMonthly([1],3*DAY,now)});
+  if(/Mythological Ritual/i.test(perks))L.push({icon:"🏺",name:"Mythological Ritual",desc:"Burrows de Diana, toute la saison",start:now-1,end:termEnd});
+  if(/Mining Fiesta/i.test(perks))L.push({icon:"⛏️",name:"Mining Fiesta",desc:"5 fiestas pendant le mandat de Cole (dates non publiées)",start:termEnd,end:termEnd,noTime:true});
+  if($("ev-hourly").checked){
+    L.push({icon:"🕶️",name:"Dark Auction",desc:"Chaque heure, dans le Hub",...nextHourly(55,5*60000,now)});
+    L.push({icon:"🌾",name:"Jacob's Farming Contest",desc:"Chaque heure, 20 minutes",...nextHourly(15,20*60000,now)});
+    L.push({icon:"⭐",name:"Cult of the Fallen Star",desc:"Jours 7, 14, 21 et 28 de chaque mois",...nextMonthly([7,14,21,28],6*SBH,now)});
+  }
+  return L.filter(e=>e.start).sort((a,b)=>(!!a.noTime-!!b.noTime)||((a.start<=now?0:a.start)-(b.start<=now?0:b.start)));
+}
+function dur(ms){ms=Math.max(0,ms);const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);if(d)return `${d} j ${h} h`;if(h)return `${h} h ${String(m).padStart(2,"0")} min`;return `${m} min ${String(s).padStart(2,"0")} s`}
+const realDate=t=>new Date(t).toLocaleString("fr-CH",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+function renderEvents(){
+  if($("p-calendrier").hidden)return;const now=Date.now();
+  const seen=new Set();
+  $("events").innerHTML=events(now).filter(e=>!seen.has(e.name)&&seen.add(e.name)).map(e=>{const live=e.start<=now&&e.end>now&&!e.noTime;return `<div class="ev ${live?"live":""}"><span class="ico">${e.icon}</span><div><b>${esc(e.name)}</b><small>${esc(e.desc)}${e.noTime?"":` · ${live?"jusqu'au "+realDate(e.end):realDate(e.start)}`}</small></div><div class="when">${e.noTime?"–":live?"En cours":dur(e.start-now)}<small>${e.noTime?"":live?"encore "+dur(e.end-now):"avant le début"}</small></div></div>`}).join("");
+}
+$("ev-hourly").onchange=renderEvents;
+
+/* ================= MAIRE ================= */
+const clean=s=>String(s||"").replace(/§./g,"");
+const FACES={aatrox:"⚔️",cole:"⛏️",diana:"🏺",diaz:"💰",finnegan:"🌾",foxy:"🦊",marina:"🦈",paul:"💀",jerry:"🎁",derpy:"🤪",scorpius:"🦂"};
+async function loadElection(){
+  try{const r=await fetch("https://api.hypixel.net/v2/resources/skyblock/election");const j=await r.json();if(!j.success)throw 0;mayor=j;renderMayor();renderEvents()}
+  catch(e){console.error(e);$("mayor").innerHTML=`<div class="card"><p>Impossible de joindre Hypixel pour l'instant. Réessaie plus tard.</p></div>`}
+}
+function renderMayor(){
+  const m=mayor.mayor;if(!m)return;
+  const face=FACES[(m.name||"").toLowerCase()]||"🏛️";
+  const min=m.minister;
+  const cands=(mayor.current?.candidates||[]).slice().sort((a,b)=>(b.votes||0)-(a.votes||0));const total=cands.reduce((a,c)=>a+(c.votes||0),0)||1;
+  $("mayor").innerHTML=`<div class="two"><div class="card"><div class="mayor"><div class="face">${face}</div><div style="display:flex;flex-direction:column;gap:10px"><div><span class="kicker">Maire · année ${esc(mayor.mayor.election?.year||"")}</span><h2>${esc(m.name)}</h2></div>${(m.perks||[]).map(p=>`<div class="perk"><b>${esc(clean(p.name))}</b><p>${esc(clean(p.description))}</p></div>`).join("")}${min?`<div class="perk" style="border-color:var(--epic)"><b style="color:var(--epic)">Ministre ${esc(min.name)} : ${esc(clean(min.perk?.name))}</b><p>${esc(clean(min.perk?.description))}</p></div>`:""}</div></div></div>
+  <div class="card"><h3>${cands.length?`Élection en cours · année ${esc(mayor.current.year)}`:"Élection"}</h3>${cands.length?`<div class="cands">${cands.map(c=>`<div class="cand"><span>${esc(c.name)}</span><div class="bar"><i style="width:${Math.round((c.votes||0)/total*100)}%"></i></div><em>${Math.round((c.votes||0)/total*100)} %</em></div>`).join("")}</div>`:`<p>Le bureau de vote est fermé pour l'instant.</p>`}</div></div>`;
+}
+
+/* ================= BAZAR ================= */
+let bz=[],bzMode="fav";const FAV_KEY="rng.bzfav";
+let favs=new Set((()=>{try{return JSON.parse(localStorage.getItem(FAV_KEY)||"[]")}catch(e){return []}})());
+if(!favs.size)["ENCHANTED_DIAMOND","BOOSTER_COOKIE","RECOMBOBULATOR_3000","HOT_POTATO_BOOK","ENCHANTED_GOLD"].forEach(x=>favs.add(x));
+const pretty=id=>id.replace(/^ENCHANTMENT_(.+)_(\d+)$/,(m,a,b)=>a+" "+b).split("_").map(w=>w.charAt(0)+w.slice(1).toLowerCase()).join(" ").replace(/:(\d+)/," $1");
+const coins=n=>n>=1e6?(n/1e6).toFixed(2).replace(".",",")+" M":n>=1e3?(n/1e3).toFixed(1).replace(".",",")+" k":n.toFixed(1).replace(".",",");
+async function loadBazaar(){
+  try{const r=await fetch("https://api.hypixel.net/v2/skyblock/bazaar");const j=await r.json();if(!j.success)throw 0;
+    bz=Object.values(j.products).map(p=>{const q=p.quick_status;return {id:p.product_id,name:pretty(p.product_id),buy:q.buyPrice,sell:q.sellPrice,vol:Math.min(q.buyMovingWeek,q.sellMovingWeek)}}).filter(p=>p.buy>0||p.sell>0);
+    $("bz-upd").textContent="Mis à jour "+new Date(j.lastUpdated).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});renderBazaar()}
+  catch(e){console.error(e);$("bz-body").innerHTML=`<tr><td colspan="5" class="muted">Impossible de joindre Hypixel pour l'instant. Réessaie plus tard.</td></tr>`}
+}
+function renderBazaar(){
+  const q=$("bz-q").value.trim().toLowerCase();let list;
+  if(bzMode==="flip")list=bz.filter(p=>p.buy>0&&p.sell>0&&p.vol>=100000&&p.buy>p.sell).sort((a,b)=>(b.buy-b.sell)*Math.min(b.vol,1e6)-(a.buy-a.sell)*Math.min(a.vol,1e6)).slice(0,40);
+  else if(q)list=bz.filter(p=>p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)).slice(0,60);
+  else list=bz.filter(p=>favs.has(p.id));
+  if(bzMode!=="flip")list.sort((a,b)=>favs.has(b.id)-favs.has(a.id)||a.name.localeCompare(b.name));
+  $("bz-body").innerHTML=list.length?list.map(p=>{const m=p.buy-p.sell;return `<tr><td><button class="star" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="Favori">★</button>${esc(p.name)}</td><td>${coins(p.buy)}</td><td>${coins(p.sell)}</td><td class="${m>0?"up":""}">${coins(Math.max(0,m))}${p.buy?` <small class="muted">${Math.round(Math.max(0,m)/p.buy*100)} %</small>`:""}</td><td class="hide-m">${fmt(Math.round(p.vol))}</td></tr>`}).join(""):`<tr><td colspan="5" class="muted">${q?"Aucun objet trouvé.":"Aucun favori. Cherche un objet et clique sur ★."}</td></tr>`;
+}
+$("bz-q").addEventListener("input",()=>{if(bzMode==="flip"&&$("bz-q").value){bzMode="fav";syncMode()}renderBazaar()});
+$("bz-mode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;bzMode=b.dataset.m;syncMode();renderBazaar()};
+function syncMode(){document.querySelectorAll("#bz-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===bzMode))}
+$("bz-body").onclick=e=>{const b=e.target.closest("[data-fav]");if(!b)return;const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);try{localStorage.setItem(FAV_KEY,JSON.stringify([...favs]))}catch(x){}renderBazaar()};
+
+/* ================= SORTIES ================= */
+const ACTS={dungeons:["💀","Dungeons"],kuudra:["🔥","Kuudra"],slayers:["⚔️","Slayers"],diana:["🏺","Diana"],mining:["⛏️","Mining"],fishing:["🎣","Pêche"],autre:["🎲","Autre"]};
+$("o-act").innerHTML=Object.entries(ACTS).map(([k,[i,l]])=>`<option value="${k}">${i} ${l}</option>`).join("");
+$("o-slots").innerHTML=[2,3,4,5,6,8,10,20].map(n=>`<option ${n===5?"selected":""}>${n}</option>`).join("");
+let outings=[];
+function listenOutings(){onSnapshot(query(collection(fb.db,"outings"),where("at",">=",Timestamp.fromMillis(Date.now()-3*3600000))),s=>{outings=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ts(a.at)-ts(b.at));renderOutings()},e=>{console.error(e);$("outs").innerHTML=`<div class="empty">Impossible de charger les sorties.</div>`})}
+function relDay(d){const t=new Date(),x=new Date(d);const k=Math.round((new Date(x.toDateString())-new Date(t.toDateString()))/86400000);const hm=x.toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});return k===0?`Aujourd'hui ${hm}`:k===1?`Demain ${hm}`:x.toLocaleString("fr-CH",{weekday:"long",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function renderOutings(){
+  const me=session.me?.uid;
+  $("outs").innerHTML=outings.length?outings.map(o=>{
+    const [icon,label]=ACTS[o.activity]||ACTS.autre;const at=ts(o.at);const ps=Object.entries(o.players||{});const inIt=me&&o.players?.[me];const full=ps.length>=o.slots;
+    const started=at<Date.now();
+    return `<article class="out ${full?"full":""}"><div class="out-top"><span class="ico">${icon}</span><div class="grow"><b>${esc(label)}${o.detail?` · ${esc(o.detail)}`:""}</b><small>Proposée par ${esc(o.byPseudo)}</small></div><div class="out-time"><b>${esc(relDay(at))}</b><br><small class="muted">${started?"en cours":"dans "+dur(at-Date.now())}</small></div></div>
+      ${o.note?`<p class="out-note">${esc(o.note)}</p>`:""}
+      <div class="players">${ps.map(([,p])=>`<span class="player"><img src="${head(p,24)}" alt="">${esc(p)}</span>`).join("")}${Array.from({length:Math.max(0,o.slots-ps.length)},()=>`<span class="player slot">place libre</span>`).join("")}</div>
+      <div class="out-acts">${session.user?(inIt?(o.by!==me?`<button class="btn small" data-leave="${o.id}">Je ne viens plus</button>`:""):full?`<span class="pill refused">Complet</span>`:`<button class="btn small go" data-join="${o.id}">✋ Je viens</button>`):`<button class="btn small go" data-login>Se connecter pour venir</button>`}
+      <button class="btn small ghost" data-share="${o.id}">Copier pour Discord</button><button class="btn small ghost" data-ics="${o.id}">📆 Agenda</button>
+      ${me&&(o.by===me||session.isOfficer)?`<button class="btn small ghost" data-del="${o.id}">Supprimer</button>`:""}</div></article>`}).join(""):`<div class="empty">Aucune sortie prévue. Lance la première !</div>`;
+}
+$("outs").onclick=async e=>{
+  const b=e.target.closest("button");if(!b)return;const o=outings.find(x=>x.id===(b.dataset.join||b.dataset.leave||b.dataset.share||b.dataset.ics||b.dataset.del));if(!o)return;
+  const me=session.me?.uid;const [,label]=ACTS[o.activity]||ACTS.autre;const at=ts(o.at);
+  try{
+    if(b.dataset.join){b.disabled=true;await updateDoc(doc(fb.db,"outings",o.id),{["players."+me]:session.user.pseudo});toast("Inscrit !")}
+    if(b.dataset.leave){b.disabled=true;await updateDoc(doc(fb.db,"outings",o.id),{["players."+me]:deleteField()});toast("Désinscrit")}
+    if(b.dataset.del){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sûr ?";return}await deleteDoc(doc(fb.db,"outings",o.id));toast("Sortie supprimée")}
+    if(b.dataset.share)copy(`📢 **Sortie ${label}${o.detail?" "+o.detail:""}** · ${relDay(at)}\n${Object.keys(o.players||{}).length}/${o.slots} places · inscris-toi : ${SITE}membres.html#sorties`);
+    if(b.dataset.ics){const f=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//404RNG//FR\r\nBEGIN:VEVENT\r\nUID:${o.id}@404rng\r\nDTSTAMP:${f(new Date())}\r\nDTSTART:${f(at)}\r\nDTEND:${f(new Date(+at+3600000))}\r\nSUMMARY:404 RNG · ${label}${o.detail?" "+o.detail:""}\r\nDESCRIPTION:${(o.note||"").replace(/[,;\\]/g," ")}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download=`sortie-${o.activity}.ics`;a.click()}
+  }catch(x){console.error(x);toast("Action refusée",true);b.disabled=false}
+};
+function defaultTime(){const d=new Date(Date.now()+3600000);d.setMinutes(0,0,0);const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:00`}
+$("o-at").value=defaultTime();
+$("out-form").addEventListener("submit",async e=>{
+  e.preventDefault();const err=$("o-err");err.textContent="";
+  const at=new Date($("o-at").value);if(isNaN(at)||at<Date.now()+60000)return err.textContent="Choisis une date dans le futur.";
+  if(at>Date.now()+29*86400000)return err.textContent="Maximum 4 semaines à l'avance.";
+  $("o-save").disabled=true;
+  try{const id=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("");
+    await setDoc(doc(fb.db,"outings",id),{by:session.me.uid,byPseudo:session.user.pseudo,activity:$("o-act").value,detail:$("o-detail").value.trim(),note:$("o-note").value.trim(),at:Timestamp.fromDate(at),slots:+$("o-slots").value,players:{[session.me.uid]:session.user.pseudo},created:serverTimestamp()});
+    toast("Sortie publiée !");$("o-detail").value="";$("o-note").value=""}
+  catch(x){console.error(x);err.textContent="Publication refusée."}
+  finally{$("o-save").disabled=false}
+});
+
+/* ================= INVITER ================= */
+let users=[],myInvites=[],grades={...DEFAULT_GRADES},cardKey="",unsubInv=null;
+const STEPS={new:"Envoyée",seen:"Vue",interview:"Entretien",accepted:"Acceptée",refused:"Refusée",withdrawn:"Retirée"};
+onSnapshot(doc(fb.db,"settings","grades"),s=>{grades={...DEFAULT_GRADES,...(s.data()?.names||{})}},console.error);
+onSnapshot(query(collection(fb.db,"users"),limit(500)),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));if(session.user)session.user={...session.user,...(users.find(u=>u.id===session.user.id)||{})};renderTop();renderInviter()},console.error);
+const myLink=()=>`${SITE}?ref=${encodeURIComponent(session.user.pseudo)}`;
+const gate=(what)=>!session.me?`<div class="card gate"><h3>Connecte-toi</h3><p>${what} Utilise le même compte Google que sur la page Défis.</p><div><button class="btn go" type="button" data-login>Se connecter avec Google</button></div></div>`:!session.user?`<div class="card gate"><h3>Crée d'abord ton profil</h3><p>Choisis ton pseudo Minecraft sur la page Défis, puis reviens ici.</p><div><a class="btn go" href="defis.html#pass">Aller sur les Défis</a></div></div>`:"";
+function renderGates(){
+  $("out-gate").innerHTML=gate("Pour proposer une sortie.");$("out-form").hidden=!session.user;
+  $("iv-gate").innerHTML=gate("Pour obtenir ton lien d'invitation.");$("iv-in").hidden=!session.user;
+}
+function renderTop(){const rec=users.filter(u=>u.recruits>0).sort((a,b)=>b.recruits-a.recruits).slice(0,10);$("iv-top").innerHTML=rec.length?rec.map((u,i)=>`<li><span class="rank">${i+1}</span><img src="${head(u.uuid||u.pseudo,30)}" alt=""><span class="grow">${nameHtml(u)}</span><b>${u.recruits} 🎟️</b></li>`).join(""):`<li class="muted">Personne n'a encore recruté. La première place est à prendre !</li>`}
+function renderInviter(){
+  if(!session.user)return;const u=session.user;
+  $("iv-link").value=myLink();
+  $("iv-msg").textContent=`Hey ! Je joue dans la guilde **404 RNG not found** sur Hypixel SkyBlock 🌳\nDéfis du jour, sorties de groupe et entraide. Viens avec nous :\n${myLink()}`;
+  $("iv-share").hidden=!navigator.share;
+  $("iv-sent").textContent=myInvites.length;$("iv-wait").textContent=myInvites.filter(a=>["new","seen","interview"].includes(a.status)).length;$("iv-ok").textContent=u.recruits||0;
+  $("iv-list").innerHTML=myInvites.length?myInvites.map(a=>`<li><img src="${head(a.uuid||a.pseudo,30)}" alt=""><span class="grow"><b>${esc(a.pseudo)}</b> <small class="muted">${esc(ago(a.created))}</small></span><span class="pill ${esc(a.status)}">${esc(STEPS[a.status]||a.status)}</span></li>`).join(""):`<li class="muted">Personne n'a encore postulé avec ton lien.</li>`;
+  drawCard();
+}
+$("iv-copymsg").onclick=()=>copy($("iv-msg").textContent);
+$("iv-share").onclick=()=>navigator.share({title:"404 RNG not found",text:"Rejoins ma guilde SkyBlock !",url:myLink()}).catch(()=>{});
+const loadImg=(src,cors)=>new Promise(res=>{const i=new Image();if(cors)i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
+async function drawCard(){
+  const u=session.user;const key=u.pseudo+"|"+(u.ok||0)+"|"+(u.title||"");if(key===cardKey)return;cardKey=key;
+  const c=$("iv-canvas"),x=c.getContext("2d");
+  try{await document.fonts.load('700 60px "Pixelify Sans"')}catch(e){}
+  const [isl,hd]=await Promise.all([loadImg("guilde.jpg"),loadImg(`https://mc-heads.net/avatar/${encodeURIComponent(u.uuid||u.pseudo)}/160`,true)]);
+  const g=x.createLinearGradient(0,0,0,630);g.addColorStop(0,"#2f7fe6");g.addColorStop(1,"#9fd2ff");x.fillStyle=g;x.fillRect(0,0,1200,630);
+  if(isl){x.save();x.beginPath();x.arc(900,315,300,0,Math.PI*2);x.clip();x.drawImage(isl,600,15,600,600);x.restore();const f=x.createRadialGradient(900,315,200,900,315,305);f.addColorStop(0,"rgba(90,166,245,0)");f.addColorStop(1,"rgba(90,166,245,1)");x.fillStyle=f;x.beginPath();x.arc(900,315,306,0,Math.PI*2);x.fill()}
+  const txt=(s,X,Y,size,col)=>{x.font=`700 ${size}px "Pixelify Sans",monospace`;x.fillStyle="#1b3f7a";x.fillText(s,X+5,Y+5);x.fillStyle=col;x.fillText(s,X,Y)};
+  x.fillStyle="rgba(16,0,16,.85)";x.fillRect(60,60,520,150);x.strokeStyle="#2c0a5c";x.lineWidth=6;x.strokeRect(63,63,514,144);
+  if(hd){x.imageSmoothingEnabled=false;x.drawImage(hd,80,75,120,120);x.imageSmoothingEnabled=true}
+  x.font='700 46px "Pixelify Sans",monospace';x.fillStyle="#ffd23f";x.fillText(u.pseudo,220,130,340);
+  x.font='500 26px "JetBrains Mono",monospace';x.fillStyle="#c9c9dc";x.fillText("t'invite dans sa guilde",220,172,340);
+  txt("404 RNG",60,330,110,"#ffd23f");txt("not found",60,420,72,"#ffffff");
+  x.font='700 30px "Pixelify Sans",monospace';x.fillStyle="#10204a";x.fillText(`${u.title||grades[palier(u.ok)]||"Membre"} · ${fmt(u.ok)} défis réussis`,64,485,520);
+  x.fillStyle="#3d8a2f";x.fillRect(60,520,460,70);x.fillStyle="rgba(0,0,0,.3)";x.fillRect(60,582,460,8);
+  x.font='700 34px "Pixelify Sans",monospace';x.fillStyle="#fff";x.fillText("Postule avec mon lien !",84,566,420);
+}
+$("iv-dl").onclick=()=>{try{$("iv-canvas").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`invitation-404rng-${session.user.pseudo}.png`;a.click()},"image/png")}catch(e){toast("Téléchargement impossible sur cet appareil",true)}};
+
+onSession(s=>{
+  if(unsubInv){unsubInv();unsubInv=null}myInvites=[];cardKey="";
+  if(s.me)unsubInv=onSnapshot(query(collection(fb.db,"applications"),where("refUid","==",s.me.uid)),q=>{myInvites=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(ts(b.created)||0)-(ts(a.created)||0));renderInviter()},console.error);
+  renderGates();renderInviter();renderOutings();
+});
+
+route();tickClock();renderEvents();
+setInterval(()=>{tickClock();renderEvents()},1000);
+setInterval(()=>{if(!$("p-sorties").hidden)renderOutings()},30000);
+</script>
+</body>
+</html>

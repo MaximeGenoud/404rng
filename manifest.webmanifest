@@ -1,8 +1,8 @@
 {
-  "name": "HyPass · 404 RNG not found",
-  "short_name": "HyPass",
+  "name": "404 RNG not found",
+  "short_name": "404 RNG",
   "description": "3 défis Hypixel SkyBlock par jour et 6 paliers jusqu'à RNG God.",
-  "start_url": "./",
+  "start_url": "./defis.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#12131f",

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Staff · 404 RNG not found</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12131f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="commun.css">
+<style>
+.hello{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.hello p{margin:4px 0 0;color:var(--muted)}
+.todo{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--panel);border:2px solid var(--line);border-left-width:6px;display:flex;flex-direction:column}
+.item.proof{border-left-color:var(--uncommon)}.item.grade{border-left-color:var(--gold)}.item.app{border-left-color:var(--rare)}
+.item.busy{opacity:.55;pointer-events:none}
+.it-head{display:flex;gap:14px;align-items:center;padding:14px 16px}
+.it-head img{width:52px;height:52px;image-rendering:pixelated;flex:none}
+.it-head .grow{flex:1;min-width:0}
+.it-head .type{font:700 12px var(--f-mono);text-transform:uppercase;letter-spacing:.08em}
+.item.proof .type{color:var(--uncommon)}.item.grade .type{color:var(--gold)}.item.app .type{color:var(--rare)}
+.it-head b{font:700 21px/1.2 var(--f-display);display:block;overflow-wrap:anywhere}
+.it-head small{color:var(--muted);font:500 13px var(--f-mono)}
+.it-body{padding:0 16px 14px;display:flex;flex-direction:column;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{font:500 13px var(--f-mono);padding:4px 8px;background:#0d0e18;border:1px solid var(--line);color:#d4d4e6}
+.facts span b{color:var(--gold)}
+.quote{margin:0;padding:10px 12px;background:#0d0e18;border-left:3px solid var(--rare);color:#dcdcec;white-space:pre-wrap}
+.reply{margin:0;padding:10px 12px;background:#2a2208;border-left:3px solid var(--gold);white-space:pre-wrap}
+.reply b{display:block;font:700 12px var(--f-mono);color:var(--gold)}
+.it-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-top:2px solid var(--line);background:#171928}
+.it-acts .sp{flex:1}
+.it-acts .step{font:700 12px var(--f-mono);color:var(--muted);text-transform:uppercase}
+.btn.huge{font-size:17px;padding:13px 18px}
+.confirm{padding:12px 16px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:10px;background:#141626}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{appearance:none;cursor:pointer;background:#0d0e18;border:1px solid var(--line);color:#c9c9dc;padding:6px 10px;font:500 13px var(--f-body)}
+.quick button:hover{border-color:var(--gold);color:var(--gold)}
+.allgood{text-align:center;padding:48px 16px;border:2px dashed var(--line);display:flex;flex-direction:column;gap:8px;align-items:center}
+.allgood b{font:700 28px var(--f-display);color:var(--uncommon)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.links a{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--panel);border:2px solid var(--line);text-decoration:none;color:var(--fg)}
+.links a:hover{border-color:var(--gold)}
+.links a b{font:700 18px var(--f-display)}
+.links a span{color:var(--muted);font-size:14px}
+.arch td,.arch th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.arch{width:100%;border-collapse:collapse;background:var(--panel);border:2px solid var(--line)}
+.arch th{font:500 12px var(--f-mono);color:var(--muted);text-transform:uppercase}
+@media (max-width:560px){.it-head .pill{display:none}.it-head img{width:40px;height:40px}.it-head b{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="gate" class="card gate"><h3>Espace officiers</h3><p>Connecte-toi avec ton compte Google d'officier.</p><div><button class="btn go" type="button" data-login>Se connecter avec Google</button></div></div>
+
+  <div id="app" hidden>
+    <div class="hello">
+      <div><span class="kicker">Staff</span><h1 id="hello">À faire</h1><p id="hello-sub"></p></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <a href="#todo" data-t="todo">📥 À faire <span class="count" id="t-count" hidden></span></a>
+      <a href="#candidatures" data-t="candidatures">✉️ Toutes les candidatures</a>
+      <a href="#reglages" data-t="reglages">⚙️ Réglages</a>
+    </div>
+
+    <section id="p-todo">
+      <div class="tabs" id="filters" style="margin-bottom:14px"></div>
+      <div class="todo" id="todo"></div>
+    </section>
+
+    <section id="p-candidatures" hidden>
+      <div class="sec-head"><h2>Toutes les candidatures</h2><p>Les candidatures en cours sont dans « À faire ». Ici, tout l'historique.</p></div>
+      <div style="overflow-x:auto"><table class="arch"><thead><tr><th>Joueur</th><th>État</th><th>Reçue</th><th>Invité par</th><th></th></tr></thead><tbody id="arch"></tbody></table></div>
+    </section>
+
+    <section id="p-reglages" hidden>
+      <div class="view">
+        <div>
+          <div class="sec-head"><h2>Recrutement</h2><p>Ce que voient les visiteurs sur l'accueil et la page Postuler.</p></div>
+          <form class="card" id="rs-form">
+            <label class="check"><input type="checkbox" id="rs-open"><span><b>Recrutement ouvert</b> (décoché : le formulaire est remplacé par un message)</span></label>
+            <div class="grid2">
+              <div class="field"><label for="rs-discord">Lien d'invitation Discord</label><input type="url" id="rs-discord" placeholder="https://discord.gg/…"><small>Un lien qui n'expire jamais.</small></div>
+              <div class="field"><label for="rs-level">Niveau SkyBlock conseillé</label><input type="number" id="rs-level" min="0" max="600" placeholder="0 = aucun"></div>
+              <div class="field"><label for="rs-delay">Délai de réponse annoncé</label><input type="text" id="rs-delay" maxlength="40" placeholder="Ex. 48 h"></div>
+              <div class="field"><label for="rs-closed">Message si fermé</label><input type="text" id="rs-closed" maxlength="160"></div>
+            </div>
+            <div class="field"><label for="rs-req">Ce qu'on cherche (une ligne par point)</label><textarea id="rs-req" maxlength="600"></textarea></div>
+            <div class="cta"><button class="btn go" type="submit">Enregistrer</button><p class="err" id="rs-err"></p></div>
+          </form>
+        </div>
+        <div>
+          <div class="sec-head"><h2>Annonces Discord</h2><p>Chaque défi validé, grade donné et nouvelle recrue est annoncé dans ce salon.</p></div>
+          <form class="card" id="hook-form">
+            <div class="field"><label for="hook-url">Webhook du salon</label><input type="url" id="hook-url" placeholder="https://discord.com/api/webhooks/…" autocomplete="off"><small>Sur Discord : Paramètres du salon › Intégrations › Webhooks › Nouveau webhook › Copier l'URL.</small></div>
+            <div class="cta"><button class="btn go" type="submit">Enregistrer</button><button class="btn ghost" type="button" id="hook-test">Envoyer un test</button><p class="err" id="hook-err"></p></div>
+          </form>
+        </div>
+        <div>
+          <div class="sec-head"><h2>Défis</h2><p>La gestion des défis reste sur la page Défis.</p></div>
+          <div class="links">
+            <a href="defis.html#staff"><b>📋 Liste des défis</b><span>Ajouter, modifier ou désactiver des défis</span></a>
+            <a href="defis.html#staff"><b>🗓️ Planning</b><span>Imposer un défi un jour précis</span></a>
+            <a href="defis.html#staff"><b>🎖️ Noms des grades</b><span>Et remise à zéro de la saison</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><span>404 RNG not found · espace officiers</span><span></span></footer>
+
+<script type="module">
+import { fb, $, esc, head, sky, fmt, ts, ago, toast, copy, confetti, session, onSession, mountSite, setTodoCount, announce, SITE, HOOK, DISCORD_INV, PALIERS, DEFAULT_GRADES, DEFAULT_RS, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, orderBy, limit, onSnapshot, writeBatch, increment, serverTimestamp } from "./commun.js";
+mountSite("staff.html");
+
+/* ================= DONNÉES (mêmes règles que la page Défis) ================= */
+const TIERS={facile:{label:"Facile",pts:1,hex:0x55ff55},moyen:{label:"Moyen",pts:2,hex:0xc95cff},rng:{label:"RNG carried",pts:5,hex:0xffaa00}};
+const DUEL_BONUS=3;
+const KIND={daily:"Défi du jour",quest:"Quête perso",duel:"Duel"};
+const STEPS={new:"Nouvelle",seen:"Vue",interview:"Entretien",accepted:"Acceptée",refused:"Refusée",withdrawn:"Retirée"};
+const REASONS=["Preuve illisible","Ce n'est pas le bon défi","Lien Discord cassé","Pas visible sur SkyCrypt","Fait avant le jour du défi"];
+function dayIndex(key){const [y,m,d]=key.split("-").map(Number);return Math.floor(Date.UTC(y,m-1,d)/86400000)}
+function weekday(key){return (new Date(key+"T12:00:00Z").getUTCDay()+6)%7}
+function isoWeek(key){const dt=new Date(key+"T12:00:00Z");dt.setUTCDate(dt.getUTCDate()-weekday(key)+3);const y=dt.getUTCFullYear(),j=new Date(Date.UTC(y,0,4,12));return `${y}-W${String(1+Math.round(((dt-j)/86400000-3+((j.getUTCDay()+6)%7))/7)).padStart(2,"0")}`}
+const plural=(k,w)=>`${k} ${w}${k>1?"s":""}`;
+const DEFIS=SITE+"defis.html";
+
+let proofs=[],claims=[],apps=[],grades={...DEFAULT_GRADES},webhook="",rs={...DEFAULT_RS};
+let filter="all",open=null; // open = {id, mode:"refuse"|"accept"|"msg"}
+const gradeName=k=>grades[k]||DEFAULT_GRADES[k];
+const ms=x=>ts(x)?.getTime()||Date.now();
+const unsubs=[];
+
+/* ================= ONGLETS ================= */
+const TABS=["todo","candidatures","reglages"];
+function route(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"todo";TABS.forEach(x=>$("p-"+x).hidden=x!==t);document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.t===t?"page":"false"))}
+addEventListener("hashchange",route);
+
+/* ================= À FAIRE ================= */
+function items(){
+  const openApps=apps.filter(a=>["new","seen","interview"].includes(a.status));
+  return [
+    ...proofs.map(d=>({type:"proof",id:d.id,t:ms(d.at),d})),
+    ...claims.map(c=>({type:"grade",id:c.id,t:ms(c.at),d:c})),
+    ...openApps.map(a=>({type:"app",id:a.id,t:ms(a.created),d:a})),
+  ].sort((a,b)=>a.t-b.t);
+}
+function render(){
+  const all=items();
+  const n={all:all.length,proof:all.filter(i=>i.type==="proof").length,grade:all.filter(i=>i.type==="grade").length,app:all.filter(i=>i.type==="app").length};
+  setTodoCount(n.all);$("t-count").hidden=!n.all;$("t-count").textContent=n.all;
+  $("hello").textContent=`Salut ${session.user?.pseudo||""} 👋`;
+  $("hello-sub").textContent=n.all?`${plural(n.all,"chose")} à faire. Les plus anciennes en premier.`:"Tout est à jour.";
+  $("filters").innerHTML=[["all","Tout"],["proof","✅ Preuves"],["grade","🎖️ Grades"],["app","✉️ Candidatures"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${l} <span class="muted">${n[k]}</span></button>`).join("");
+  if(document.activeElement?.closest("#todo .confirm"))return; // ne pas effacer ce qu'un officier écrit
+  const list=all.filter(i=>filter==="all"||i.type===filter);
+  $("todo").innerHTML=list.length?list.map(card).join(""):`<div class="allgood"><b>Rien à faire 🎉</b><span class="muted">Tout est validé. Reviens plus tard !</span></div>`;
+  renderArchive();
+}
+function confirmBox(i){
+  if(!open||open.id!==i.id)return "";
+  if(open.mode==="refuse"&&i.type==="proof")return `<div class="confirm"><b>Pourquoi tu refuses ? Le joueur verra ce motif.</b><div class="quick">${REASONS.map(r=>`<button type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join("")}</div><input type="text" id="cf-txt" maxlength="200" placeholder="Ou écris ton motif"><div class="cta"><button class="btn red" type="button" data-do="refuse-proof">Refuser la preuve</button><button class="btn ghost small" type="button" data-do="cancel">Annuler</button></div></div>`;
+  if(i.type==="app"){
+    const a=i.d,tpl={accept:`Bienvenue dans la guilde ! 🎉 Je t'envoie l'invitation en jeu, tape /g accept ${session.user?.pseudo||""} quand tu la reçois.`,refuse:"Merci pour ta candidature ! Ce n'est pas pour cette fois, mais tu pourras retenter plus tard.",interview:"Salut ! Viens en vocal sur Discord pour qu'on fasse connaissance, dis-nous quand tu es dispo.",msg:a.message||""}[open.mode];
+    const label={accept:"✔ Accepter et envoyer",refuse:"✖ Refuser et envoyer",interview:"💬 Envoyer",msg:"Envoyer le message"}[open.mode];
+    return `<div class="confirm"><b>Message pour ${esc(a.pseudo)} (il le lit sur son lien de suivi)</b><textarea id="cf-txt" maxlength="500" style="min-height:80px">${esc(tpl)}</textarea><div class="cta"><button class="btn ${open.mode==="refuse"?"red":"go"}" type="button" data-do="app-${open.mode}">${label}</button><button class="btn ghost small" type="button" data-do="cancel">Annuler</button></div></div>`;
+  }
+  return "";
+}
+function card(i){
+  const d=i.d;
+  if(i.type==="proof"){const t=TIERS[d.tier]||TIERS.facile;const pts=t.pts+((d.kind==="duel")?DUEL_BONUS:0);
+    return `<article class="item proof" data-id="${esc(i.id)}" data-type="proof"><div class="it-head"><img src="${head(d.pseudo,52)}" alt=""><div class="grow"><span class="type">Preuve à vérifier · ${KIND[d.kind||"daily"]}</span><b>${esc(d.pseudo)} a fait « ${esc(d.challengeName)} »</b><small>${t.label} · envoyée ${ago(d.at)}</small></div><span class="pill ${esc(d.tier)}">${t.label}</span></div>
+    <div class="it-acts"><span class="step">1. Vérifie</span>${/^https:\/\//.test(d.proof||"")?`<a class="btn small" href="${esc(d.proof)}" target="_blank" rel="noopener">🔗 Voir la preuve</a>`:""}<a class="btn small ghost" href="${sky(d.pseudo)}" target="_blank" rel="noopener">SkyCrypt</a><span class="sp"></span><span class="step">2. Décide</span><button class="btn go huge" type="button" data-do="ok-proof">✔ Valider (+${pts})</button><button class="btn red huge" type="button" data-do="ask-refuse">✖ Refuser</button></div>${confirmBox(i)}</article>`}
+  if(i.type==="grade")return `<article class="item grade" data-id="${esc(i.id)}" data-type="grade"><div class="it-head"><img src="${head(d.pseudo,52)}" alt=""><div class="grow"><span class="type">Grade à donner</span><b>Donne le rôle « ${esc(gradeName(d.palier))} » à ${esc(d.pseudo)}</b><small>Palier ${d.palier} défis atteint · demandé ${ago(d.at)}</small></div></div><div class="it-acts"><span class="step">Sur Discord, donne le rôle, puis</span><span class="sp"></span><button class="btn go huge" type="button" data-do="grade">✔ C'est fait</button></div></article>`;
+  const a=d;const low=rs.level&&a.level<rs.level;
+  return `<article class="item app" data-id="${esc(i.id)}" data-type="app"><div class="it-head"><img src="${head(a.uuid||a.pseudo,52)}" alt=""><div class="grow"><span class="type">Candidature · ${STEPS[a.status]}</span><b>${esc(a.pseudo)} veut rejoindre la guilde</b><small>reçue ${ago(a.created)}${a.ref?` · invité par ${esc(a.ref)}`:""}${a.byName?` · suivie par ${esc(a.byName)}`:""}</small></div><span class="pill ${esc(a.status)}">${STEPS[a.status]}</span></div>
+  <div class="it-body"><div class="facts"><span>Niveau <b>${esc(a.level)}</b>${low?" ⚠️":""}</span><span>Discord <b>${esc(a.discord)}</b> <button class="btn small ghost" style="padding:2px 6px;font-size:11px" type="button" data-copy="${esc(a.discord)}">copier</button></span><span>${esc({"-5":"< 5 h","5-10":"5-10 h","10-20":"10-20 h","20+":"20 h +"}[a.hours]||a.hours)} / semaine</span>${(a.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div><p class="quote">${esc(a.why)}</p>${a.reply?`<p class="reply"><b>Réponse du candidat · ${esc(ago(a.replyAt))}</b>${esc(a.reply)}</p>`:""}${a.message?`<p class="muted" style="margin:0;font-size:14px">Dernier message envoyé : « ${esc(a.message)} »</p>`:""}</div>
+  <div class="it-acts"><span class="step">1. Regarde</span><a class="btn small" href="${sky(a.pseudo)}" target="_blank" rel="noopener" data-seen>SkyCrypt</a><a class="btn small ghost" href="https://plancke.io/hypixel/player/stats/${encodeURIComponent(a.pseudo)}" target="_blank" rel="noopener" data-seen>Plancke</a><span class="sp"></span><span class="step">2. Décide</span>${a.status!=="interview"?`<button class="btn small" type="button" data-do="ask-interview">💬 Entretien</button>`:""}<button class="btn go huge" type="button" data-do="ask-accept">✔ Accepter</button><button class="btn red huge" type="button" data-do="ask-refuse">✖ Refuser</button><button class="btn small ghost" type="button" data-do="ask-msg">✉️</button></div>${confirmBox(i)}</article>`;
+}
+$("filters").onclick=e=>{const b=e.target.closest("[data-f]");if(b){filter=b.dataset.f;render()}};
+$("todo").addEventListener("click",async e=>{
+  const art=e.target.closest(".item");if(!art)return;const id=art.dataset.id,type=art.dataset.type;
+  const it=items().find(x=>x.id===id&&x.type===type);if(!it)return;
+  const r=e.target.closest("[data-reason]");if(r){$("cf-txt").value=r.dataset.reason;$("cf-txt").focus();return}
+  if(e.target.closest("[data-seen]")&&type==="app"&&it.d.status==="new"){updateDoc(doc(fb.db,"applications",id),{status:"seen",seenAt:serverTimestamp(),byName:officerName(),updated:serverTimestamp()}).catch(console.error);return}
+  const b=e.target.closest("[data-do]");if(!b)return;const act=b.dataset.do;
+  if(act==="cancel"){open=null;render();return}
+  if(act.startsWith("ask-")){open={id,mode:act.slice(4)};render();setTimeout(()=>{const t=$("cf-txt");if(t){t.focus();if(t.tagName==="TEXTAREA")t.setSelectionRange(t.value.length,t.value.length)}},0);return}
+  const txt=$("cf-txt")?.value.trim()||"";
+  art.classList.add("busy");document.activeElement?.blur();
+  try{
+    if(act==="ok-proof")await approve(it.d);
+    if(act==="refuse-proof"){if(!txt){art.classList.remove("busy");toast("Choisis ou écris un motif",true);return}await updateDoc(doc(fb.db,"completions",id),{status:"rejected",decidedBy:session.me.uid,decidedAt:serverTimestamp(),reason:txt.slice(0,200)});toast(`Refusé : ${it.d.pseudo}`)}
+    if(act==="grade")await giveGrade(it.d);
+    if(act.startsWith("app-"))await appDecide(it.d,act.slice(4),txt);
+    open=null;
+  }catch(x){console.error(x);toast("Action refusée",true);art.classList.remove("busy")}
+});
+function officerName(){return (session.user?.pseudo||session.me?.displayName||"Un officier").slice(0,30)}
+
+/* ---------- Valider une preuve (copie fidèle de la page Défis) ---------- */
+async function approve(d){
+  const id=d.id,kind=d.kind||"daily";let duel=null;
+  if(kind==="duel"){duel=(await getDoc(doc(fb.db,"duels",d.duelId))).data();if(duel?.status!=="accepted"){await updateDoc(doc(fb.db,"completions",id),{status:"rejected",decidedBy:session.me.uid,decidedAt:serverTimestamp(),reason:duel?.status==="done"?`Duel déjà gagné par ${duel.winnerPseudo}.`:"Ce duel n'est plus en cours."});toast("Duel déjà terminé : preuve refusée automatiquement");return}}
+  const u=(await getDoc(doc(fb.db,"users",d.uid))).data()||{};
+  const pts=TIERS[d.tier].pts+(kind==="duel"?DUEL_BONUS:0),wk=isoWeek(d.day);
+  const patch={ok:increment(1),[d.tier]:increment(1),points:increment(pts)};
+  if(u.weekKey===wk)Object.assign(patch,{weekPoints:increment(pts),weekCount:increment(1)});
+  else if(!u.weekKey||wk>u.weekKey)Object.assign(patch,{weekKey:wk,weekPoints:pts,weekCount:1});
+  if(kind==="quest")patch.quests=increment(1);
+  if(kind==="duel")patch.duelsWon=increment(1);
+  const last=u.lastDay||"";
+  if(!last||d.day>last){const s=last&&dayIndex(d.day)-dayIndex(last)===1?(u.streak||0)+1:1;Object.assign(patch,{streak:s,lastDay:d.day,best:Math.max(u.best||0,s)})}
+  let slam=false,perfect=false;
+  if(kind==="daily"){try{const same=(await getDocs(query(collection(fb.db,"completions"),where("uid","==",d.uid),where("day","==",d.day)))).docs.map(x=>({id:x.id,...x.data()}));const tiers=new Set(same.filter(x=>(x.kind||"daily")==="daily"&&x.status==="approved"&&x.id!==id).map(x=>x.tier));if(tiers.size===2&&!tiers.has(d.tier)){patch.slams=increment(1);slam=true}}catch(e){console.error(e)}}
+  if(kind==="quest"){try{const q=(await getDoc(doc(fb.db,"quests",`${d.uid}_${d.week}`))).data();const done=(await getDocs(query(collection(fb.db,"completions"),where("uid","==",d.uid),where("week","==",d.week)))).docs.filter(x=>x.id!==id&&x.data().kind==="quest"&&x.data().status==="approved").length;if(q&&done+1===q.ids.length){patch.questWeeks=increment(1);perfect=true}}catch(e){console.error(e)}}
+  const b=writeBatch(fb.db);
+  b.update(doc(fb.db,"completions",id),{status:"approved",decidedBy:session.me.uid,decidedAt:serverTimestamp(),points:pts});
+  b.update(doc(fb.db,"users",d.uid),patch);
+  if(duel)b.update(doc(fb.db,"duels",d.duelId),{status:"done",winner:d.uid,winnerPseudo:d.pseudo,finishedAt:serverTimestamp()});
+  await b.commit();
+  toast(`Validé : ${d.pseudo} (+${pts})`);
+  const okAfter=(u.ok||0)+1,next=PALIERS.find(k=>okAfter<k);
+  const lines=[`**${d.pseudo}** a réussi ${kind==="quest"?"la quête perso":kind==="duel"?"son duel sur":"le défi"} **${TIERS[d.tier].label} : ${d.challengeName}** (+${plural(pts,"point")})`];
+  if(slam)lines.push("🎯 **Grand chelem** : les 3 défis du jour !");
+  if(perfect)lines.push("📜 **Semaine parfaite** : 10 quêtes sur 10 !");
+  if(duel)lines.push(`⚔️ Victoire en duel contre **${duel.from===d.uid?duel.toPseudo:duel.fromPseudo}** !`);
+  if(PALIERS.includes(okAfter))lines.push(`🏅 **Palier ${okAfter} atteint** : grade **${gradeName(okAfter)}** à réclamer sur HyPass !`);
+  else if(next)lines.push(`Route HyPass : ${okAfter} / ${next} défis`);
+  announce(webhook,{title:PALIERS.includes(okAfter)?`🏅 Palier ${okAfter} !`:duel?"⚔️ Duel gagné":"✅ Défi réussi",description:lines.join("\n"),color:TIERS[d.tier].hex,url:DEFIS,footer:{text:"HyPass · 404 RNG not found"},thumbnail:{url:head(d.pseudo,64)}},"HyPass");
+}
+async function giveGrade(c){
+  await updateDoc(doc(fb.db,"claims",c.id),{status:"given",givenBy:session.me.uid,givenAt:serverTimestamp()});toast("Grade marqué comme donné");
+  announce(webhook,{title:"🎖️ Nouveau grade",description:`**${c.pseudo}** reçoit le grade **${gradeName(c.palier)}** (${c.palier} défis réussis sur HyPass) !`,color:0xffd23f,url:DEFIS,thumbnail:{url:head(c.pseudo,64)}},"HyPass");
+}
+async function appDecide(a,mode,msg){
+  const patch={message:msg,byName:officerName(),updated:serverTimestamp()};
+  if(mode==="interview"){patch.status="interview";if(!a.interviewAt)patch.interviewAt=serverTimestamp();if(!a.seenAt)patch.seenAt=serverTimestamp()}
+  if(mode==="accept"||mode==="refuse"){patch.status=mode==="accept"?"accepted":"refused";patch.decidedAt=serverTimestamp();if(!a.seenAt)patch.seenAt=serverTimestamp()}
+  if(mode==="accept"&&a.refUid&&!a.counted){try{await updateDoc(doc(fb.db,"users",a.refUid),{recruits:increment(1)});patch.counted=true}catch(x){console.error(x)}}
+  await updateDoc(doc(fb.db,"applications",a.id),patch);
+  if(mode==="accept"){toast(`${a.pseudo} accepté !`);confetti();announce(webhook,{title:`🎉 Bienvenue ${a.pseudo} !`,description:`**${a.pseudo}** rejoint la guilde 404 RNG not found.${a.ref?`\nInvité par **${a.ref}** 🎟️`:""}`,color:0x55ff55,url:SITE,thumbnail:{url:head(a.uuid||a.pseudo,128)}},"404 RNG · Recrutement")}
+  else toast(mode==="refuse"?"Candidature refusée":"Message envoyé au candidat");
+}
+
+/* ---------- Historique des candidatures ---------- */
+function renderArchive(){
+  $("arch").innerHTML=apps.length?apps.map(a=>`<tr><td><b>${esc(a.pseudo)}</b> <small class="muted">niv. ${esc(a.level)}</small></td><td><span class="pill ${esc(a.status)}">${STEPS[a.status]||a.status}</span></td><td>${esc(ago(a.created))}</td><td>${esc(a.ref||"–")}</td><td style="white-space:nowrap"><button class="btn small ghost" type="button" data-copy="${esc(SITE)}rejoindre.html?suivi=${esc(a.id)}#suivi">Lien de suivi</button> <button class="btn small ghost" type="button" data-del="${esc(a.id)}">Supprimer</button></td></tr>`).join(""):`<tr><td colspan="5" class="muted">Aucune candidature pour l'instant.</td></tr>`;
+}
+$("arch").onclick=async e=>{const b=e.target.closest("[data-del]");if(!b)return;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sûr ?";return}try{await deleteDoc(doc(fb.db,"applications",b.dataset.del));toast("Supprimée")}catch(x){console.error(x);toast("Action refusée",true)}};
+
+/* ---------- Réglages ---------- */
+function fillSettings(){
+  if(document.activeElement?.closest("#rs-form"))return;
+  $("rs-open").checked=rs.open!==false;$("rs-discord").value=rs.discord||"";$("rs-level").value=rs.level||"";$("rs-delay").value=rs.delay||"";$("rs-closed").value=rs.closed||"";$("rs-req").value=rs.req||DEFAULT_RS.req;
+}
+$("rs-form").addEventListener("submit",async e=>{
+  e.preventDefault();const d=$("rs-discord").value.trim();
+  if(d&&!DISCORD_INV.test(d))return $("rs-err").textContent="Le lien doit ressembler à https://discord.gg/xxxx";
+  $("rs-err").textContent="";
+  try{await setDoc(doc(fb.db,"settings","recruit"),{...rs,open:$("rs-open").checked,discord:d,level:Math.max(0,parseInt($("rs-level").value,10)||0),delay:$("rs-delay").value.trim(),closed:$("rs-closed").value.trim(),req:$("rs-req").value.trim()});document.activeElement?.blur();toast("Réglages enregistrés")}catch(x){console.error(x);toast("Enregistrement refusé",true)}
+});
+$("hook-form").addEventListener("submit",async e=>{e.preventDefault();const url=$("hook-url").value.trim();if(url&&!HOOK.test(url))return $("hook-err").textContent="Ce n'est pas une adresse de webhook Discord.";$("hook-err").textContent="";try{await setDoc(doc(fb.db,"private","discord"),{webhook:url});toast(url?"Webhook enregistré":"Annonces désactivées")}catch(x){console.error(x);toast("Enregistrement refusé",true)}});
+$("hook-test").onclick=async()=>{const url=$("hook-url").value.trim();if(!HOOK.test(url))return $("hook-err").textContent="Colle d'abord l'adresse du webhook.";const ok=await announce(url,{title:"Test réussi",description:"Le site **404 RNG not found** est bien relié à ce salon. 🎉",color:0x6cc24a});toast(ok?"Message de test envoyé":"L'envoi a échoué",!ok)};
+
+/* ================= DÉMARRAGE ================= */
+onSession(s=>{
+  unsubs.splice(0).forEach(f=>f());
+  $("gate").hidden=s.isOfficer;$("app").hidden=!s.isOfficer;
+  if(s.me&&!s.isOfficer)$("gate").innerHTML=`<h3>Réservé aux officiers</h3><p>Ce compte n'est pas officier. Demande à un administrateur de t'ajouter, avec ton identifiant : <code>${esc(s.me.uid)}</code></p>`;
+  if(!s.isOfficer)return;
+  unsubs.push(
+    onSnapshot(query(collection(fb.db,"completions"),where("status","==","pending")),q=>{proofs=q.docs.map(d=>({id:d.id,...d.data()}));render()},console.error),
+    onSnapshot(query(collection(fb.db,"claims"),where("status","==","requested")),q=>{claims=q.docs.map(d=>({id:d.id,...d.data()}));render()},console.error),
+    onSnapshot(query(collection(fb.db,"applications"),orderBy("created","desc"),limit(300)),q=>{apps=q.docs.map(d=>({id:d.id,...d.data()}));render()},console.error),
+    onSnapshot(doc(fb.db,"private","discord"),q=>{webhook=q.data()?.webhook||"";if(document.activeElement?.id!=="hook-url")$("hook-url").value=webhook},console.error),
+    onSnapshot(doc(fb.db,"settings","grades"),q=>{grades={...DEFAULT_GRADES,...(q.data()?.names||{})};render()},console.error),
+    onSnapshot(doc(fb.db,"settings","recruit"),q=>{rs={...DEFAULT_RS,...(q.data()||{})};fillSettings();render()},console.error),
+  );
+  route();render();
+});
+route();
+</script>
+</body>
+</html>
