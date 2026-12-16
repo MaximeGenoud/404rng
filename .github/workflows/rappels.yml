@@ -1,0 +1,37 @@
+# Rappels Discord de la guilde : toutes les 10 minutes, GitHub lance rappels/rappels.mjs.
+# À faire une fois : Settings › Secrets and variables › Actions › New repository secret
+#   Nom : DISCORD_WEBHOOK   Valeur : l'adresse du webhook du salon Discord
+name: Rappels Discord
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rappels
+  cancel-in-progress: false
+jobs:
+  rappels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: rappels
+      - uses: actions/cache/restore@v4
+        with:
+          path: rappels/state.json
+          key: rappels-${{ github.run_id }}
+          restore-keys: rappels-
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node rappels/rappels.mjs
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: rappels/state.json
+          key: rappels-${{ github.run_id }}
