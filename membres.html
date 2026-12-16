@@ -26,6 +26,21 @@
 .ev-info{margin:0;padding:12px 16px 14px 76px;display:flex;flex-direction:column;gap:6px;color:#e0e0e0;list-style:none}
 .ev-info li::before{content:"▸ ";color:#ffff55}
 @media (max-width:560px){.ev-info{padding-left:16px}}
+.ah-search{position:relative;max-width:520px}
+.ah-sug{position:absolute;left:0;right:0;top:100%;z-index:20;background:#100010;border:3px solid #2c0a5c;box-shadow:0 0 0 3px #100010,0 10px 20px rgba(0,0,0,.5);max-height:360px;overflow:auto}
+.ah-sug button{display:flex;justify-content:space-between;gap:10px;width:100%;appearance:none;background:none;border:0;border-bottom:1px solid #2a1a3a;padding:9px 12px;cursor:pointer;text-align:left;font:600 15px var(--f-body)}
+.ah-sug button:hover{background:#2a1040}.ah-sug small{font:500 11px var(--f-mono);color:#888}
+.ah-favs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.ah-chip{appearance:none;cursor:pointer;background:#000;border:2px solid #555;padding:6px 10px;font:600 14px var(--f-body)}
+.ah-chip:hover{border-color:#fff}
+.star-btn[aria-pressed="true"]{color:#ffd23f}
+h3.sub{font:700 18px var(--f-display);margin:8px 0 4px}
+.ah-list li{align-items:flex-start}.ah-list small{display:block;font:500 12px var(--f-mono);color:#999}
+.ah-list .price{font:700 15px var(--f-mono);color:#ffd23f;white-space:nowrap}
+.lg.band{background:rgba(255,210,63,.35);height:10px}
+.fl td small{display:block;font:500 12px var(--f-mono);color:#999;white-space:normal}
+.fl td{white-space:nowrap}.fl td:first-child{white-space:normal;min-width:220px}
+.fl-help{margin:0 0 12px;color:#ccc;max-width:80ch}
 .jac{margin:0 16px 16px 76px;background:rgba(0,0,0,.45);border:2px solid #000;padding:12px}
 .jac-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:8px}
 .jac-head b{font:700 17px var(--f-display);color:#ffff55}
@@ -127,6 +142,8 @@
     <a href="#calendrier" data-t="calendrier">📅 Calendrier</a>
     <a href="#sorties" data-t="sorties">🗓️ Sorties</a>
     <a href="#bazar" data-t="bazar">💰 Bazar</a>
+    <a href="#encheres" data-t="encheres">🔨 Enchères</a>
+    <a href="#flips" data-t="flips">📈 Flips</a>
     <a href="#maire" data-t="maire">🏛️ Maire</a>
     <a href="#inviter" data-t="inviter">🎟️ Inviter un ami</a>
   </div>
@@ -181,6 +198,40 @@
     <div class="tablebox"><table class="bz"><thead><tr><th>Objet</th><th>Achat immédiat</th><th>Vente immédiate</th><th>Marge</th><th class="hide-m">Volume semaine</th></tr></thead><tbody id="bz-body"><tr><td colspan="5" class="muted">Chargement…</td></tr></tbody></table></div>
   </section>
 
+  <!-- ============ HÔTEL DES VENTES ============ -->
+  <section id="p-encheres" hidden>
+    <div class="sec-head"><h2>Hôtel des ventes</h2><p>Cherche un objet : les BIN les moins chers, les dernières ventes et l'évolution du prix.</p></div>
+    <div class="ah-search"><input type="text" id="ah-q" placeholder="Chargement de la liste des objets…" disabled autocomplete="off" aria-label="Chercher un objet"><div class="ah-sug" id="ah-sug" hidden></div></div>
+    <div class="ah-favs" id="ah-favs"></div>
+    <div class="card" id="ah-item" hidden>
+      <div class="bz-ch-head"><div><span class="kicker">Objet</span><h3 id="ah-name"></h3></div>
+        <div class="tabs" style="margin:0" id="ah-range"><button type="button" data-r="week" aria-pressed="true">7 jours</button><button type="button" data-r="month" aria-pressed="false">30 jours</button></div>
+        <button class="btn small ghost star-btn" type="button" id="ah-star" aria-pressed="false">★ Favori</button></div>
+      <div class="bz-kpis" id="ah-kpis"></div>
+      <div class="bz-canvas"><canvas id="ah-canvas" height="300" aria-label="Évolution du prix"></canvas><div class="bz-tip" id="ah-tip" hidden></div></div>
+      <p class="bz-legend"><span class="lg buy"></span>Prix moyen <span class="lg band"></span>Plus bas / plus haut <span class="lg vol"></span>Nombre de ventes</p>
+      <div class="grid2">
+        <div><h3 class="sub">💰 BIN les moins chers</h3><ul class="list ah-list" id="ah-bins"></ul></div>
+        <div><h3 class="sub">🧾 Dernières ventes</h3><ul class="list ah-list" id="ah-sold"></ul></div>
+      </div>
+      <p class="bz-legend">Données : <a href="https://sky.coflnet.com" target="_blank" rel="noopener">Coflnet</a></p>
+    </div>
+  </section>
+
+  <!-- ============ FLIPS ============ -->
+  <section id="p-flips" hidden>
+    <div class="sec-head"><h2>Flips du moment</h2><p>Des idées pour gagner des coins, recalculées en direct. Vérifie toujours le prix en jeu avant d'acheter en gros.</p></div>
+    <div class="bz-head">
+      <div class="tabs" style="margin:0" id="fl-mode"><button type="button" data-m="npc" aria-pressed="true">🧑‍🌾 PNJ → Bazar</button><button type="button" data-m="fusion" aria-pressed="false">🔮 Fusions</button><button type="button" data-m="copper" aria-pressed="false">🟧 Copper</button></div>
+      <label class="muted" style="font:500 13px var(--f-mono);display:flex;gap:8px;align-items:center">Volume min. <select id="fl-vol" style="width:auto"><option value="0">aucun</option><option value="10000" selected>10 k</option><option value="100000">100 k</option><option value="1000000">1 M</option></select></label>
+      <button class="btn small ghost" type="button" id="fl-refresh">↻ Actualiser</button>
+      <span class="muted" id="fl-upd" style="font:500 13px var(--f-mono)"></span>
+    </div>
+    <p class="fl-help" id="fl-help">Achète l'objet chez le PNJ, revends-le au Bazar. Le classement tient compte du profit et du volume, pour éviter les objets qui ne se vendent pas.</p>
+    <div class="tablebox"><table class="bz fl"><thead id="fl-head"></thead><tbody id="fl-body"></tbody></table></div>
+    <p class="bz-legend" style="margin-top:10px">Données : <a href="https://sky.coflnet.com" target="_blank" rel="noopener">Coflnet</a></p>
+  </section>
+
   <!-- ============ MAIRE ============ -->
   <section id="p-maire" hidden>
     <div class="sec-head"><h2>Maire actuel</h2><p>Ses avantages changent les events et les bonus de toute la saison.</p></div>
@@ -224,13 +275,13 @@ import { fb, $, esc, head, fmt, ts, ago, toast, copy, session, onSession, mountS
 mountSite("membres.html");
 
 /* ================= ONGLETS ================= */
-const TABS=["calendrier","sorties","bazar","maire","inviter"];
+const TABS=["calendrier","sorties","bazar","encheres","flips","maire","inviter"];
 const loaded=new Set();
 function route(){
   const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"calendrier";
   TABS.forEach(x=>$("p-"+x).hidden=x!==t);
   document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.t===t?"page":"false"));
-  if(!loaded.has(t)){loaded.add(t);({bazar:loadBazaar,maire:loadElection,sorties:listenOutings}[t]||(()=>{}))()}
+  if(!loaded.has(t)){loaded.add(t);({bazar:loadBazaar,maire:loadElection,sorties:listenOutings,encheres:initAH,flips:loadFlips,calendrier:loadCalExtras}[t]||(()=>{}))()}
   if(t==="calendrier"&&!loaded.has("maire")){loaded.add("maire");loadElection()}
 }
 addEventListener("hashchange",route);
@@ -282,6 +333,8 @@ function events(now){
   if(/Mythological Ritual/i.test(perks))L.push({icon:"🏺",name:"Mythological Ritual",desc:"Burrows de Diana, toute la saison",start:now-1,end:termEnd});
   if(/Mining Fiesta/i.test(perks))L.push({icon:"⛏️",name:"Mining Fiesta",desc:"5 fiestas pendant le mandat de Cole (dates non publiées)",start:termEnd,end:termEnd,noTime:true});
   {const nx=nextJacob(now);L.push({icon:"🌾",name:"Jacob's Farming Contest",desc:nx.crops?nx.crops.map(c=>(CROP[c]||"")+" "+c).join(" · "):"Chaque heure à :15, pendant 20 minutes",start:nx.start,end:nx.end})}
+  fireSales.forEach(f=>L.push({icon:"🔥",name:"Fire Sale · "+itemName(f.item_id),desc:`${fmt(f.amount)} exemplaires · ${fmt(f.price)} gemmes`,start:f.start,end:f.end,info:["Une Fire Sale vend un objet cosmétique en quantité limitée, contre des SkyBlock Gems.",`Prix : ${fmt(f.price)} gemmes. Stock : ${fmt(f.amount)} exemplaires pour tout le serveur.`,"Elle se trouve dans le menu Community Shop (Elizabeth) pendant la vente."]}));
+  if(bingo&&bingo.end&&msT(bingo.end)>now)L.push({icon:"🎯",name:"Bingo"+(bingo.name?" · "+clean(bingo.name):""),desc:`${(bingo.goals||[]).length} objectifs${bingo.modifier&&bingo.modifier!=="NORMAL"?" · mode "+String(bingo.modifier).toLowerCase():""}`,start:msT(bingo.start),end:msT(bingo.end),info:["Événement mensuel sur un profil Bingo dédié : remplis la grille d'objectifs pour gagner des Bingo Points.",...(bingo.goals||[]).map(g=>`${clean(g.name)} : ${clean(g.lore).replace(/\s+/g," ")}`)]});
   if($("ev-hourly").checked){
     L.push({icon:"🕶️",name:"Dark Auction",desc:"Chaque heure, dans le Hub",...nextHourly(55,5*60000,now)});
     L.push({icon:"⭐",name:"Cult of the Fallen Star",desc:"Jours 7, 14, 21 et 28 de chaque mois",...nextMonthly([7,14,21,28],6*SBH,now)});
@@ -291,6 +344,14 @@ function events(now){
 function dur(ms){ms=Math.max(0,ms);const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);if(d)return `${d} j ${h} h`;if(h)return `${h} h ${String(m).padStart(2,"0")} min`;return `${m} min ${String(s).padStart(2,"0")} s`}
 const realDate=t=>new Date(t).toLocaleString("fr-CH",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 let evKey="";const evOpen=new Set();
+let fireSales=[],bingo=null;
+async function loadCalExtras(){
+  try{const [f,b]=await Promise.allSettled([getJSON("https://api.hypixel.net/v2/skyblock/firesales"),getJSON("https://api.hypixel.net/v2/resources/skyblock/bingo"),loadItems()]);
+    if(f.status==="fulfilled")fireSales=(f.value.sales||[]).filter(x=>x.end>Date.now());
+    if(b.status==="fulfilled"&&b.value.success)bingo=b.value;
+    evKey="";renderEvents()}catch(e){console.error(e)}
+}
+const msT=v=>{v=+v;return v&&v<1e12?v*1000:v};
 /* ---------- Concours de Jacob (données : jacobs.strassburger.dev) ---------- */
 const CROP={"Wheat":"🌾","Carrot":"🥕","Potato":"🥔","Pumpkin":"🎃","Melon":"🍉","Mushroom":"🍄","Cactus":"🌵","Sugar Cane":"🎋","Nether Wart":"🔴","Cocoa Beans":"🫘","Sunflower":"🌻","Moonflower":"🌙","Wild Rose":"🌹"};
 let jacob=[],jacobCrop=(()=>{try{return localStorage.getItem("rng.crop")||""}catch(e){return ""}})();
@@ -314,11 +375,11 @@ function renderEvents(){
   if($("p-calendrier").hidden)return;const now=Date.now();
   const seen=new Set();
   const list=events(now).filter(e=>!seen.has(e.name)&&seen.add(e.name)).map(e=>({...e,live:e.start<=now&&e.end>now&&!e.noTime}));
-  const key=list.map(e=>e.name+e.start+e.live).join("|")+"|"+jacob.length;
+  const key=list.map(e=>e.name+e.start+e.live).join("|")+"|"+jacob.length+"|"+(ITEMS?ITEMS.size:0);
   const when=e=>`${e.noTime?"–":e.live?"En cours":dur(e.start-now)}<small>${e.noTime?"":e.live?"encore "+dur(e.end-now):"avant le début"}</small>`;
   if(key!==evKey){
     evKey=key;
-    $("events").innerHTML=list.map((e,i)=>`<details class="ev ${e.live?"live":""}" data-name="${esc(e.name)}" ${evOpen.has(e.name)?"open":""}><summary><span class="ico">${e.icon}</span><div><b>${esc(e.name)}</b><small>${esc(e.desc)}${e.noTime?"":` · ${e.live?"jusqu'au "+realDate(e.end):realDate(e.start)}`}</small></div><div class="when" data-i="${i}">${when(e)}</div></summary>${INFO[e.name]?`<ul class="ev-info">${INFO[e.name].map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}${e.name==="Jacob's Farming Contest"?jacobTable(now):""}</details>`).join("");
+    $("events").innerHTML=list.map((e,i)=>`<details class="ev ${e.live?"live":""}" data-name="${esc(e.name)}" ${evOpen.has(e.name)?"open":""}><summary><span class="ico">${e.icon}</span><div><b>${esc(e.name)}</b><small>${esc(e.desc)}${e.noTime?"":` · ${e.live?"jusqu'au "+realDate(e.end):realDate(e.start)}`}</small></div><div class="when" data-i="${i}">${when(e)}</div></summary>${(e.info||INFO[e.name])?`<ul class="ev-info">${(e.info||INFO[e.name]).map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}${e.name==="Jacob's Farming Contest"?jacobTable(now):""}</details>`).join("");
     $("events").querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{d.open?evOpen.add(d.dataset.name):evOpen.delete(d.dataset.name)}));
   }else $("events").querySelectorAll(".when").forEach(w=>{w.innerHTML=when(list[+w.dataset.i])});
 }
@@ -347,8 +408,8 @@ if(!favs.size)["ENCHANTED_DIAMOND","BOOSTER_COOKIE","RECOMBOBULATOR_3000","HOT_P
 const pretty=id=>id.replace(/^ENCHANTMENT_(.+)_(\d+)$/,(m,a,b)=>a+" "+b).split("_").map(w=>w.charAt(0)+w.slice(1).toLowerCase()).join(" ").replace(/:(\d+)/," $1");
 const coins=n=>n>=1e6?(n/1e6).toFixed(2).replace(".",",")+" M":n>=1e3?(n/1e3).toFixed(1).replace(".",",")+" k":n.toFixed(1).replace(".",",");
 async function loadBazaar(){
-  try{const r=await fetch("https://api.hypixel.net/v2/skyblock/bazaar");const j=await r.json();if(!j.success)throw 0;
-    bz=Object.values(j.products).map(p=>{const q=p.quick_status;return {id:p.product_id,name:pretty(p.product_id),buy:q.buyPrice,sell:q.sellPrice,vol:Math.min(q.buyMovingWeek,q.sellMovingWeek)}}).filter(p=>p.buy>0||p.sell>0);
+  try{const [r]=await Promise.all([fetch("https://api.hypixel.net/v2/skyblock/bazaar"),loadItems()]);const j=await r.json();if(!j.success)throw 0;
+    bz=Object.values(j.products).map(p=>{const q=p.quick_status;return {id:p.product_id,name:itemName(p.product_id),buy:q.buyPrice,sell:q.sellPrice,vol:Math.min(q.buyMovingWeek,q.sellMovingWeek)}}).filter(p=>p.buy>0||p.sell>0);
     $("bz-upd").textContent="Mis à jour "+new Date(j.lastUpdated).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});renderBazaar()}
   catch(e){console.error(e);$("bz-body").innerHTML=`<tr><td colspan="5" class="muted">Impossible de joindre Hypixel pour l'instant. Réessaie plus tard.</td></tr>`}
 }
@@ -358,70 +419,132 @@ function renderBazaar(){
   else if(q)list=bz.filter(p=>p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)).slice(0,60);
   else list=bz.filter(p=>favs.has(p.id));
   if(bzMode!=="flip")list.sort((a,b)=>favs.has(b.id)-favs.has(a.id)||a.name.localeCompare(b.name));
-  $("bz-body").innerHTML=list.length?list.map(p=>{const m=p.buy-p.sell;return `<tr data-item="${esc(p.id)}" class="${p.id===bzSel?"sel":""}"><td><button class="star" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="Favori">★</button>${esc(p.name)}</td><td>${coins(p.buy)}</td><td>${coins(p.sell)}</td><td class="${m>0?"up":""}">${coins(Math.max(0,m))}${p.buy?` <small class="muted">${Math.round(Math.max(0,m)/p.buy*100)} %</small>`:""}</td><td class="hide-m">${fmt(Math.round(p.vol))}</td></tr>`}).join(""):`<tr><td colspan="5" class="muted">${q?"Aucun objet trouvé.":"Aucun favori. Cherche un objet et clique sur ★."}</td></tr>`;
+  $("bz-body").innerHTML=list.length?list.map(p=>{const m=p.buy-p.sell;return `<tr data-item="${esc(p.id)}" class="${p.id===bzSel?"sel":""}"><td><button class="star" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="Favori">★</button><span style="color:${itemCol(p.id)}">${esc(p.name)}</span></td><td>${coins(p.buy)}</td><td>${coins(p.sell)}</td><td class="${m>0?"up":""}">${coins(Math.max(0,m))}${p.buy?` <small class="muted">${Math.round(Math.max(0,m)/p.buy*100)} %</small>`:""}</td><td class="hide-m">${fmt(Math.round(p.vol))}</td></tr>`}).join(""):`<tr><td colspan="5" class="muted">${q?"Aucun objet trouvé.":"Aucun favori. Cherche un objet et clique sur ★."}</td></tr>`;
 }
 $("bz-q").addEventListener("input",()=>{if(bzMode==="flip"&&$("bz-q").value){bzMode="fav";syncMode()}renderBazaar()});
 $("bz-mode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;bzMode=b.dataset.m;syncMode();renderBazaar()};
 function syncMode(){document.querySelectorAll("#bz-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===bzMode))}
 $("bz-body").onclick=e=>{const b=e.target.closest("[data-fav]");if(!b){const tr=e.target.closest("[data-item]");if(tr)openChart(tr.dataset.item);return}const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);try{localStorage.setItem(FAV_KEY,JSON.stringify([...favs]))}catch(x){}renderBazaar()};
 
-/* ---------- Graphique (historique Coflnet) ---------- */
+/* ---------- Graphique générique (pixel, survol, volume) ---------- */
+function makeChart(canvas,tip,{lines,band,vol,fmtX,fmtY=coins}){
+  let S=null,geo=null;
+  function setup(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(300,r.width),h=300;canvas.width=w*dpr;canvas.height=h*dpr;const x=canvas.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);return {x,w,h}}
+  function msg(t){S=null;tip.hidden=true;const {x,w,h}=setup();x.fillStyle="#000";x.fillRect(0,0,w,h);x.fillStyle="#aaa";x.font='600 16px "JetBrains Mono",monospace';x.textAlign="center";x.fillText(t,w/2,h/2);x.textAlign="left"}
+  function draw(hover){
+    if(!S)return;const {x,w,h}=setup();
+    const L=64,R=12,T=14,B=28,pw=w-L-R,ph=h-T-B,vh=vol?50:0;
+    const keys=[...lines.map(l=>l.k),...(band||[])];const vals=S.flatMap(p=>keys.map(k=>p[k])).filter(v=>v>0);
+    let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.08||hi*.02||1;lo=Math.max(0,lo-pad);hi+=pad;
+    const t0=S[0].t,t1=S[S.length-1].t;const X=t=>L+(t-t0)/(t1-t0||1)*pw,Y=v=>T+(1-(v-lo)/(hi-lo))*(ph-vh);geo={X,t0,t1,L,pw};
+    x.fillStyle="#000";x.fillRect(0,0,w,h);x.strokeStyle="#1e1e24";x.lineWidth=1;x.fillStyle="#888";x.font='500 11px "JetBrains Mono",monospace';
+    for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillText(fmtY(v),4,y+4)}
+    for(let i=0;i<=6;i++){const t=t0+(t1-t0)*i/6;x.fillText(fmtX(t),Math.min(X(t)-16,w-70),h-8)}
+    if(vol){const vmax=Math.max(...S.map(p=>p[vol]||0))||1,bw=Math.max(1,pw/S.length-1);x.fillStyle="#2f3347";S.forEach(p=>{const v=(p[vol]||0)/vmax*(vh-6);x.fillRect(X(p.t)-bw/2,T+ph-v,bw,v)})}
+    if(band){x.fillStyle="rgba(255,210,63,.13)";x.beginPath();S.forEach((p,i)=>{const xx=X(p.t),yy=Y(p[band[1]]);i?x.lineTo(xx,yy):x.moveTo(xx,yy)});[...S].reverse().forEach(p=>x.lineTo(X(p.t),Y(p[band[0]])));x.closePath();x.fill()}
+    lines.forEach(l=>{x.strokeStyle=l.color;x.lineWidth=2.5;x.beginPath();let first=true,py=0;S.forEach(p=>{if(!(p[l.k]>0))return;const xx=Math.round(X(p.t)),yy=Math.round(Y(p[l.k]));if(first){x.moveTo(xx,yy);first=false}else{x.lineTo(xx,py);x.lineTo(xx,yy)}py=yy});x.stroke()});
+    if(hover!=null){const p=S[hover],xx=X(p.t);x.strokeStyle="rgba(255,255,255,.5)";x.setLineDash([4,4]);x.beginPath();x.moveTo(xx,T);x.lineTo(xx,T+ph);x.stroke();x.setLineDash([]);lines.forEach(l=>{if(p[l.k]>0){x.fillStyle=l.color;x.fillRect(xx-4,Y(p[l.k])-4,8,8);x.strokeStyle="#000";x.strokeRect(xx-4,Y(p[l.k])-4,8,8)}})}
+  }
+  canvas.addEventListener("pointermove",e=>{if(!S||!geo)return;const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,t=geo.t0+(mx-geo.L)/geo.pw*(geo.t1-geo.t0);let best=0,bd=Infinity;S.forEach((p,i)=>{const d=Math.abs(p.t-t);if(d<bd){bd=d;best=i}});draw(best);const p=S[best];tip.hidden=false;
+    tip.innerHTML=`${new Date(p.t).toLocaleString("fr-CH",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${lines.map(l=>`<br>${l.label} <b style="color:${l.color}">${p[l.k]>0?fmtY(p[l.k]):"–"}</b>`).join("")}${band?`<br>Min ${fmtY(p[band[0]])} · Max ${fmtY(p[band[1]])}`:""}${vol?`<br>Volume ${fmt(p[vol]||0)}`:""}`;
+    tip.style.left=Math.min(Math.max(8,geo.X(p.t)+12),r.width-tip.offsetWidth-8)+"px"});
+  canvas.addEventListener("pointerleave",()=>{tip.hidden=true;draw()});
+  addEventListener("resize",()=>draw());
+  return {set(points){S=points&&points.length>1?points:null;if(!S)msg("Pas assez d'historique pour cet objet.");else draw()},msg};
+}
+const xDay=t=>new Date(t).toLocaleString("fr-CH",{hour:"2-digit",minute:"2-digit"}),xWeek=t=>new Date(t).toLocaleString("fr-CH",{weekday:"short",day:"numeric"}),xMonth=t=>new Date(t).toLocaleString("fr-CH",{day:"numeric",month:"short"});
+const isoT=s=>Date.parse(/Z$|[+-]\d\d:\d\d$/.test(s)?s:s+"Z");
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json()}
+
+/* ---------- Bazar : graphique ---------- */
 let bzSel=null,bzRange="day",bzSeries=null;const bzCache=new Map();
+const bzChart=makeChart($("bz-canvas"),$("bz-tip"),{lines:[{k:"buy",color:"#ffd23f",label:"Achat"},{k:"sell",color:"#55ff55",label:"Vente"}],vol:"vol",fmtX:t=>bzRange==="day"?xDay(t):xWeek(t)});
 async function openChart(id){
-  bzSel=id;renderBazaar();$("bz-chart").hidden=false;$("bz-ch-name").textContent=pretty(id);
-  $("bz-kpis").innerHTML="";$("bz-tip").hidden=true;
-  const key=id+"|"+bzRange;const c=$("bz-canvas");
-  drawMsg("Chargement de l'historique…");
+  bzSel=id;renderBazaar();$("bz-chart").hidden=false;$("bz-ch-name").textContent=itemName(id);$("bz-kpis").innerHTML="";
+  const key=id+"|"+bzRange;bzChart.msg("Chargement de l'historique…");
   $("bz-chart").scrollIntoView({behavior:"smooth",block:"nearest"});
   try{
-    let data=bzCache.get(key);
-    if(!data){const r=await fetch(`https://sky.coflnet.com/api/bazaar/${encodeURIComponent(id)}/history/${bzRange}`);if(!r.ok)throw r.status;data=await r.json();bzCache.set(key,data)}
+    let data=bzCache.get(key);if(!data){data=await getJSON(`https://sky.coflnet.com/api/bazaar/${encodeURIComponent(id)}/history/${bzRange}`);bzCache.set(key,data)}
     if(bzSel!==id||key!==id+"|"+bzRange)return;
-    bzSeries=(Array.isArray(data)?data:[]).map(x=>({t:Date.parse(/Z$|[+-]\d\d:\d\d$/.test(x.timestamp)?x.timestamp:x.timestamp+"Z"),buy:+(x.buy??x.buyPrice??0),sell:+(x.sell??x.sellPrice??0),vol:(+x.buyVolume||0)+(+x.sellVolume||0)})).filter(p=>p.t&&(p.buy>0||p.sell>0)).sort((a,b)=>a.t-b.t);
-    if(bzSeries.length<2){drawMsg("Pas assez d'historique pour cet objet.");return}
-    kpis();drawChart();
-  }catch(e){console.error(e);bzSeries=null;drawMsg("Historique indisponible pour l'instant.")}
+    bzSeries=(Array.isArray(data)?data:[]).map(x=>({t:isoT(x.timestamp),buy:+(x.buy??0),sell:+(x.sell??0),vol:(+x.buyVolume||0)+(+x.sellVolume||0)})).filter(p=>p.t&&(p.buy>0||p.sell>0)).sort((a,b)=>a.t-b.t);
+    if(bzSeries.length>1){const S=bzSeries,last=S[S.length-1],first=S[0],ch=first.buy?((last.buy-first.buy)/first.buy*100):0,lo=Math.min(...S.map(p=>p.buy||Infinity)),hi=Math.max(...S.map(p=>p.buy));
+      $("bz-kpis").innerHTML=`<div><span>Achat immédiat</span><b>${coins(last.buy)}</b></div><div><span>Vente immédiate</span><b>${coins(last.sell)}</b></div><div><span>Variation ${bzRange==="day"?"24 h":"7 j"}</span><b class="${ch>=0?"up":"down"}">${ch>=0?"+":""}${ch.toFixed(1).replace(".",",")} %</b></div><div><span>Plus bas / haut</span><b>${coins(lo)} / ${coins(hi)}</b></div>`}
+    bzChart.set(bzSeries);
+  }catch(e){console.error(e);bzChart.msg("Historique indisponible pour l'instant.")}
 }
-function kpis(){
-  const S=bzSeries,last=S[S.length-1],first=S[0];
-  const ch=first.buy?((last.buy-first.buy)/first.buy*100):0;
-  const lo=Math.min(...S.map(p=>p.buy||Infinity)),hi=Math.max(...S.map(p=>p.buy));
-  $("bz-kpis").innerHTML=`<div><span>Achat immédiat</span><b>${coins(last.buy)}</b></div><div><span>Vente immédiate</span><b>${coins(last.sell)}</b></div><div><span>Variation ${bzRange==="day"?"24 h":"7 j"}</span><b class="${ch>=0?"up":"down"}">${ch>=0?"+":""}${ch.toFixed(1).replace(".",",")} %</b></div><div><span>Plus bas / haut</span><b>${coins(lo)} / ${coins(hi)}</b></div>`;
-}
-function setupCanvas(){const c=$("bz-canvas"),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(300,r.width)*dpr;c.height=300*dpr;const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);return {x,w:Math.max(300,r.width),h:300}}
-function drawMsg(t){const {x,w,h}=setupCanvas();x.fillStyle="#000";x.fillRect(0,0,w,h);x.fillStyle="#aaa";x.font='600 16px "JetBrains Mono",monospace';x.textAlign="center";x.fillText(t,w/2,h/2);x.textAlign="left"}
-let geo=null;
-function drawChart(hover){
-  if(!bzSeries)return;const {x,w,h}=setupCanvas();const S=bzSeries;
-  const L=64,R=12,T=14,B=28,pw=w-L-R,ph=h-T-B,vh=50;
-  const vals=S.flatMap(p=>[p.buy,p.sell]).filter(v=>v>0);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.08||hi*.02||1;lo-=pad;hi+=pad;
-  const t0=S[0].t,t1=S[S.length-1].t;const X=t=>L+(t-t0)/(t1-t0||1)*pw,Y=v=>T+(1-(v-lo)/(hi-lo))*(ph-vh);
-  geo={X,t0,t1,L,pw};
-  x.fillStyle="#000";x.fillRect(0,0,w,h);
-  // grille
-  x.strokeStyle="#1e1e24";x.lineWidth=1;x.fillStyle="#888";x.font='500 11px "JetBrains Mono",monospace';
-  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillText(coins(v),4,y+4)}
-  const steps=bzRange==="day"?6:7;for(let i=0;i<=steps;i++){const t=t0+(t1-t0)*i/steps,xx=X(t);x.fillText(new Date(t).toLocaleString("fr-CH",bzRange==="day"?{hour:"2-digit",minute:"2-digit"}:{weekday:"short",day:"numeric"}),Math.min(xx-16,w-60),h-8)}
-  // volume
-  const vmax=Math.max(...S.map(p=>p.vol))||1;const bw=Math.max(1,pw/S.length-1);x.fillStyle="#2f3347";
-  S.forEach(p=>{const vh2=p.vol/vmax*(vh-6);x.fillRect(X(p.t)-bw/2,T+ph-vh2,bw,vh2)});
-  // courbes (en escalier, façon pixel)
-  const line=(k,col)=>{x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();let first=true,py=0;S.forEach(p=>{if(!(p[k]>0))return;const xx=Math.round(X(p.t)),yy=Math.round(Y(p[k]));if(first){x.moveTo(xx,yy);first=false}else{x.lineTo(xx,py);x.lineTo(xx,yy)}py=yy});x.stroke()};
-  line("sell","#55ff55");line("buy","#ffd23f");
-  if(hover!=null){const p=S[hover],xx=X(p.t);x.strokeStyle="rgba(255,255,255,.5)";x.setLineDash([4,4]);x.beginPath();x.moveTo(xx,T);x.lineTo(xx,T+ph);x.stroke();x.setLineDash([]);
-    [["buy","#ffd23f"],["sell","#55ff55"]].forEach(([k,c])=>{if(p[k]>0){x.fillStyle=c;x.fillRect(xx-4,Y(p[k])-4,8,8);x.strokeStyle="#000";x.strokeRect(xx-4,Y(p[k])-4,8,8)}})}
-}
-$("bz-canvas").addEventListener("pointermove",e=>{
-  if(!bzSeries||!geo)return;const r=e.currentTarget.getBoundingClientRect(),mx=e.clientX-r.left;
-  const t=geo.t0+(mx-geo.L)/geo.pw*(geo.t1-geo.t0);let best=0,bd=Infinity;bzSeries.forEach((p,i)=>{const d=Math.abs(p.t-t);if(d<bd){bd=d;best=i}});
-  drawChart(best);const p=bzSeries[best],tip=$("bz-tip");tip.hidden=false;
-  tip.innerHTML=`${new Date(p.t).toLocaleString("fr-CH",{weekday:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}<br>Achat <b>${coins(p.buy)}</b><br>Vente <b style="color:#55ff55">${coins(p.sell)}</b><br>Volume ${fmt(p.vol)}`;
-  const tx=geo.X(p.t);tip.style.left=Math.min(Math.max(8,tx+12),r.width-tip.offsetWidth-8)+"px";
-});
-$("bz-canvas").addEventListener("pointerleave",()=>{$("bz-tip").hidden=true;drawChart()});
-addEventListener("resize",()=>{if(!$("bz-chart").hidden&&bzSeries)drawChart()});
 $("bz-range").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;bzRange=b.dataset.r;document.querySelectorAll("#bz-range button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(bzSel)openChart(bzSel)};
-$("bz-ch-x").onclick=()=>{bzSel=null;bzSeries=null;$("bz-chart").hidden=true;renderBazaar()};
+$("bz-ch-x").onclick=()=>{bzSel=null;$("bz-chart").hidden=true;renderBazaar()};
+
+/* ---------- Liste officielle des objets (vrais noms), gardée 7 jours sur l'appareil ---------- */
+let ITEMS=null;
+const TIER_COL={COMMON:"#ffffff",UNCOMMON:"#55ff55",RARE:"#5599ff",EPIC:"#c95cff",LEGENDARY:"#ffaa00",MYTHIC:"#ff55ff",DIVINE:"#55ffff",SPECIAL:"#ff5555",VERY_SPECIAL:"#ff5555"};
+async function loadItems(){
+  if(ITEMS)return ITEMS;
+  try{const c=JSON.parse(localStorage.getItem("rng.items")||"null");if(c&&Date.now()-c.at<7*864e5&&c.list?.length){ITEMS=new Map(c.list.map(([i,n,t])=>[i,{n,t}]));return ITEMS}}catch(e){}
+  try{const j=await getJSON("https://api.hypixel.net/v2/resources/skyblock/items");const list=(j.items||[]).map(i=>[i.id,clean(i.name),i.tier||"COMMON"]);ITEMS=new Map(list.map(([i,n,t])=>[i,{n,t}]));try{localStorage.setItem("rng.items",JSON.stringify({at:Date.now(),list}))}catch(e){}}
+  catch(e){console.error(e);ITEMS=new Map()}
+  return ITEMS;
+}
+const itemName=id=>ITEMS?.get(id)?.n||pretty(id);
+const itemCol=id=>TIER_COL[ITEMS?.get(id)?.t]||"#ffffff";
+
+/* ================= HÔTEL DES VENTES (Coflnet) ================= */
+let ahSel=null,ahRange="week";const AH_FAV="rng.ahfav";
+let ahFavs=(()=>{try{return JSON.parse(localStorage.getItem(AH_FAV)||"null")||["HYPERION","TERMINATOR","JUJU_SHORTBOW","GOLDEN_DRAGON","SHADOW_ASSASSIN_CHESTPLATE"]}catch(e){return []}})();
+const ahChart=makeChart($("ah-canvas"),$("ah-tip"),{lines:[{k:"avg",color:"#ffd23f",label:"Prix moyen"}],band:["min","max"],vol:"vol",fmtX:t=>ahRange==="week"?xWeek(t):xMonth(t)});
+async function initAH(){await loadItems();renderAHFavs();$("ah-q").disabled=false;$("ah-q").placeholder="Chercher un objet (ex. Hyperion)"}
+function renderAHFavs(){$("ah-favs").innerHTML=ahFavs.map(id=>`<button type="button" class="ah-chip" data-ah="${esc(id)}" style="color:${itemCol(id)}">${esc(itemName(id))}</button>`).join("")}
+$("ah-q").addEventListener("input",()=>{
+  const q=$("ah-q").value.trim().toLowerCase();if(q.length<2||!ITEMS){$("ah-sug").hidden=true;return}
+  const res=[];for(const [id,v] of ITEMS){if(v.n.toLowerCase().includes(q)||id.toLowerCase().includes(q)){res.push([id,v]);if(res.length>=12)break}}
+  $("ah-sug").innerHTML=res.length?res.map(([id,v])=>`<button type="button" data-ah="${esc(id)}"><b style="color:${TIER_COL[v.t]||"#fff"}">${esc(v.n)}</b><small>${esc(id)}</small></button>`).join(""):`<p class="muted" style="margin:8px">Aucun objet trouvé.</p>`;$("ah-sug").hidden=false;
+});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ah]");if(b){$("ah-sug").hidden=true;$("ah-q").value="";openAH(b.dataset.ah);return}if(!e.target.closest(".ah-search"))$("ah-sug").hidden=true});
+const ahCache=new Map();
+async function cached(url){if(!ahCache.has(url))ahCache.set(url,getJSON(url).catch(e=>{ahCache.delete(url);throw e}));return ahCache.get(url)}
+async function openAH(id){
+  ahSel=id;$("ah-item").hidden=false;$("ah-name").textContent=itemName(id);$("ah-name").style.color=itemCol(id);
+  $("ah-star").setAttribute("aria-pressed",ahFavs.includes(id));$("ah-kpis").innerHTML="";$("ah-bins").innerHTML=`<li class="muted">Chargement…</li>`;$("ah-sold").innerHTML=`<li class="muted">Chargement…</li>`;
+  ahChart.msg("Chargement de l'historique…");
+  const T=encodeURIComponent(id);
+  const [bins,sold,hist]=await Promise.allSettled([cached(`https://sky.coflnet.com/api/auctions/tag/${T}/active/bin`),cached(`https://sky.coflnet.com/api/auctions/tag/${T}/sold`),cached(`https://sky.coflnet.com/api/item/price/${T}/history/${ahRange}`)]);
+  if(ahSel!==id)return;
+  const B=bins.status==="fulfilled"&&Array.isArray(bins.value)?bins.value.filter(a=>a.bin!==false).sort((a,b)=>a.startingBid-b.startingBid):[];
+  const S=sold.status==="fulfilled"&&Array.isArray(sold.value)?sold.value.slice().sort((a,b)=>isoT(b.end)-isoT(a.end)).slice(0,10):[];
+  const H=hist.status==="fulfilled"&&Array.isArray(hist.value)?hist.value.map(p=>({t:isoT(p.time),avg:+p.avg||0,min:+p.min||0,max:+p.max||0,vol:+p.volume||0})).filter(p=>p.t&&p.avg>0).sort((a,b)=>a.t-b.t):[];
+  const tot=H.reduce((a,p)=>a+p.vol,0),avg=tot?H.reduce((a,p)=>a+p.avg*p.vol,0)/tot:0;
+  const days=H.length?Math.max(1,(H[H.length-1].t-H[0].t)/864e5):1;
+  $("ah-kpis").innerHTML=`<div><span>Lowest BIN</span><b>${B[0]?coins(B[0].startingBid):"–"}</b></div><div><span>2e BIN</span><b>${B[1]?coins(B[1].startingBid):"–"}</b></div><div><span>Prix moyen ${ahRange==="week"?"7 j":"30 j"}</span><b>${avg?coins(avg):"–"}</b></div><div><span>Ventes / jour</span><b>${H.length?fmt(Math.round(tot/days)):"–"}</b></div>`;
+  const ends=s=>{const ms=isoT(s)-Date.now();return ms>0?"finit dans "+dur(ms):"terminée"};
+  $("ah-bins").innerHTML=B.length?B.slice(0,6).map(a=>`<li><span class="grow"><b style="color:${TIER_COL[a.tier]||"#fff"}">${esc(a.itemName)}</b>${a.count>1?` ×${a.count}`:""}<small>${esc(ends(a.end))}</small></span><b class="price">${coins(a.startingBid)}</b></li>`).join(""):`<li class="muted">Aucun BIN en vente.</li>`;
+  $("ah-sold").innerHTML=S.length?S.map(a=>`<li><span class="grow"><b style="color:${TIER_COL[a.tier]||"#fff"}">${esc(a.itemName)}</b><small>${esc(ago(new Date(isoT(a.end))))}${a.bin?" · BIN":" · enchère"}</small></span><b class="price">${coins(a.highestBidAmount||a.startingBid)}</b></li>`).join(""):`<li class="muted">Pas de vente récente.</li>`;
+  if(hist.status!=="fulfilled")ahChart.msg("Historique indisponible pour l'instant.");else ahChart.set(H);
+  $("ah-item").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("ah-range").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;ahRange=b.dataset.r;document.querySelectorAll("#ah-range button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(ahSel)openAH(ahSel)};
+$("ah-star").onclick=()=>{if(!ahSel)return;ahFavs=ahFavs.includes(ahSel)?ahFavs.filter(x=>x!==ahSel):[ahSel,...ahFavs].slice(0,16);try{localStorage.setItem(AH_FAV,JSON.stringify(ahFavs))}catch(e){}$("ah-star").setAttribute("aria-pressed",ahFavs.includes(ahSel));renderAHFavs()};
+
+/* ================= FLIPS (Coflnet) ================= */
+let flipMode="npc";const flipData={};
+const FLIP_URL={npc:"https://sky.coflnet.com/api/flip/npc",fusion:"https://sky.coflnet.com/api/flip/fusion",copper:"https://sky.coflnet.com/api/flip/copper"};
+async function loadFlips(force){
+  const m=flipMode;$("fl-body").innerHTML=`<tr><td colspan="5" class="muted">Chargement…</td></tr>`;
+  try{if(force||!flipData[m]){await loadItems();flipData[m]={at:Date.now(),rows:await getJSON(FLIP_URL[m])}}renderFlips()}
+  catch(e){console.error(e);$("fl-body").innerHTML=`<tr><td colspan="5" class="muted">Impossible de joindre Coflnet pour l'instant. Réessaie plus tard.</td></tr>`}
+}
+function renderFlips(){
+  const m=flipMode,d=flipData[m];if(!d)return;const minVol=+$("fl-vol").value||0;let rows=Array.isArray(d.rows)?d.rows:[];
+  $("fl-upd").textContent="Mis à jour "+new Date(d.at).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"});
+  const head={npc:["Objet","Acheter au PNJ","Revendre (Bazar)","Profit / unité","Volume"],fusion:["Fusion","Coût des shards","Valeur obtenue","Profit","Volume"],copper:["Objet à analyser","Prix","Copper obtenu","Coins par copper","Volume"]}[m];
+  $("fl-head").innerHTML=`<tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>`;
+  if(m==="npc")rows=rows.filter(r=>r.profit>0&&(r.volume||0)>=minVol).sort((a,b)=>b.profit*Math.min(b.volume||0,1e6)-a.profit*Math.min(a.volume||0,1e6)).slice(0,40).map(r=>`<tr><td><b style="color:${itemCol(r.itemId)}">${esc(r.itemName||itemName(r.itemId))}</b><small>chez ${esc(r.npcName||"PNJ")}</small></td><td>${r.npcBuyPrice!=null?coins(r.npcBuyPrice):(r.costs||[]).map(c=>esc(c.itemName)).join(", ")||"–"}</td><td>${coins(r.sellPrice||0)}</td><td class="up">+${coins(r.profit)}${r.profitMargin?` <small>${Math.round(r.profitMargin*100)/100}×</small>`:""}</td><td>${fmt(Math.round(r.volume||0))}</td></tr>`);
+  if(m==="fusion")rows=rows.map(r=>({...r,profit:(r.outputValue||0)-(r.inputCost||0)})).filter(r=>r.profit>0&&(r.volume||0)>=minVol).sort((a,b)=>b.profit-a.profit).slice(0,40).map(r=>`<tr><td><b>${Object.entries(r.inputs||{}).map(([k,n])=>`${n}× ${esc(itemName(k))}`).join(" + ")}</b><small>→ ${r.outputCount||1}× ${esc(itemName(r.output))}</small></td><td>${coins(r.inputCost||0)}</td><td>${coins(r.outputValue||0)}</td><td class="up">+${coins(r.profit)}</td><td>${fmt(Math.round(r.volume||0))}</td></tr>`);
+  if(m==="copper")rows=rows.filter(r=>r.copperPerCoin>0&&(r.volume||0)>=minVol).sort((a,b)=>b.copperPerCoin-a.copperPerCoin).slice(0,40).map(r=>`<tr><td><b style="color:${itemCol(r.itemTag)}">${esc(itemName(r.itemTag))}</b><small>analyse : ${coins(r.analyzeCost||0)}</small></td><td>${coins(r.buyPrice||0)}</td><td>${fmt(r.copperYield||0)}</td><td class="up">${coins(1/r.copperPerCoin)}</td><td>${fmt(Math.round(r.volume||0))}</td></tr>`);
+  $("fl-body").innerHTML=rows.length?rows.join(""):`<tr><td colspan="5" class="muted">Aucun flip avec ce volume minimum.</td></tr>`;
+}
+$("fl-mode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;flipMode=b.dataset.m;document.querySelectorAll("#fl-mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("fl-help").textContent=FLIP_HELP[flipMode];loadFlips()};
+$("fl-vol").onchange=renderFlips;$("fl-refresh").onclick=()=>loadFlips(true);
+const FLIP_HELP={npc:"Achète l'objet chez le PNJ, revends-le au Bazar. Le classement tient compte du profit et du volume, pour éviter les objets qui ne se vendent pas.",fusion:"Fusionne des shards à la Fusion Machine : coût des shards au Bazar contre la valeur des shards obtenus.",copper:"Le copper sert dans le Garden (SkyMart). Plus le chiffre « coins par copper » est bas, mieux c'est : c'est le prix payé pour chaque copper gagné."};
 
 /* ================= SORTIES ================= */
 const ACTS={dungeons:["💀","Dungeons"],kuudra:["🔥","Kuudra"],slayers:["⚔️","Slayers"],diana:["🏺","Diana"],mining:["⛏️","Mining"],fishing:["🎣","Pêche"],autre:["🎲","Autre"]};
